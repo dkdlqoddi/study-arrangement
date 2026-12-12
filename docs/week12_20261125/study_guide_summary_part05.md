@@ -1,7 +1,7 @@
 <!-- 자동 생성 파일: tools/convert_sources.py 가 원본에서 변환. 직접 수정하지 말고 원본/스크립트를 고치세요. -->
 # 12차시 학습자료 (HTML 학습자료 변환본) (5/6)
 
-> 원본: `machine_learning_for_health_science/20261125/20261125_학습자료.html` · 변환 방식: html-guide · 생성일: 2026-12-12 · 수식 724개 · 객관식 16문항 · 플래시카드 40장
+> 원본: `machine_learning_for_health_science/20261125/20261125_학습자료.html` · 변환 방식: html-guide · 생성일: 2026-12-12 · 수식 684개 · 객관식 16문항 · 플래시카드 40장
 > ⚠️ HTML 자습 자료를 Markdown으로 옮긴 것입니다. 슬라이드·칠판·필기 이미지는 빠졌고 그림 설명만 남겼습니다. 녹음 전사 원문은 비공개로 분리했습니다. 'Claude 해설·정리·출제'와 '(Claude 보충)'은 AI가 쓴 설명입니다(교수님 말씀 아님).
 > [◀ 이전 부분](study_guide_summary_part04.md) · [다음 부분 ▶](study_guide_summary_part06.md) · [주차 인덱스](README.md) · [전체 인덱스](../../INDEX.md)
 
@@ -11,23 +11,23 @@
 [그림: Input Noise as a Ridge Penalty (교수님 덱) · 1 / 5 결론 한 줄: 덧셈 잡음에 대한 기댓값 = ridge, λ = nσ²]
 
 $$
-\E_{\boldsymbol\varepsilon}\!\left[\sum_{i=1}^n \big(y_i-\tilde{\x}_i^\top\bb\big)^2 \,\Big|\, \X,\y\right] \;=\; \|\y-\X\bb\|^2 + n\sigma^2\|\bb\|^2
+\mathbb{E}_{\boldsymbol\varepsilon}\!\left[\sum_{i=1}^n \big(y_i-\tilde{\mathbf{x}}_i^\top\boldsymbol{\beta}\big)^2 \,\Big|\, \mathbf{X},\mathbf{y}\right] \;=\; \|\mathbf{y}-\mathbf{X}\boldsymbol{\beta}\|^2 + n\sigma^2\|\boldsymbol{\beta}\|^2
 $$
 
 ##### Setup — 공변량에만 잡음을 더한다
 
 [그림: Input Noise as a Ridge Penalty (교수님 덱) · 2 / 5 Setup: 교란 x̃ = x + ε, 잡음 적률, noisy loss, 목적함수]
 
-- $\tilde{\x}_i=\x_i+\boldsymbol\varepsilon_i$,  $\E[\boldsymbol\varepsilon_i]=\mathbf 0$,  $\Cov(\boldsymbol\varepsilon_i)=\E[\boldsymbol\varepsilon_i\boldsymbol\varepsilon_i^\top]=\sigma^2\mathbf I_p$
+- $\tilde{\mathbf{x}}_i=\mathbf{x}_i+\boldsymbol\varepsilon_i$,  $\mathbb{E}[\boldsymbol\varepsilon_i]=\mathbf 0$,  $\operatorname{Cov}(\boldsymbol\varepsilon_i)=\mathbb{E}[\boldsymbol\varepsilon_i\boldsymbol\varepsilon_i^\top]=\sigma^2\mathbf I_p$
 - 잡음은 데이터와 독립, 행끼리 독립. $y$는 그대로. **잡음의 평균과 공분산만** 사용 (정규분포일 필요 없음).
-- 목적함수 $L_\sigma(\bb)=\E_{\boldsymbol\varepsilon}[\widetilde{\RSS}(\bb)\mid\X,\y]$.
+- 목적함수 $L_\sigma(\boldsymbol{\beta})=\mathbb{E}_{\boldsymbol\varepsilon}[\widetilde{\operatorname{RSS}}(\boldsymbol{\beta})\mid\mathbf{X},\mathbf{y}]$.
 
 ##### Step 1 — 잡음이 섞인 잔차를 쪼갠다
 
 [그림: Input Noise as a Ridge Penalty (교수님 덱) · 3 / 5 Step 1: 보통 잔차 r_i 와 잡음 항으로 분해]
 
 $$
-y_i-\tilde{\x}_i^\top\bb = \underbrace{(y_i-\x_i^\top\bb)}_{r_i\ (\text{보통 잔차})} - \underbrace{\boldsymbol\varepsilon_i^\top\bb}_{\text{잡음 항}},\qquad (r_i-\boldsymbol\varepsilon_i^\top\bb)^2 = r_i^2-2r_i\boldsymbol\varepsilon_i^\top\bb+(\boldsymbol\varepsilon_i^\top\bb)^2
+y_i-\tilde{\mathbf{x}}_i^\top\boldsymbol{\beta} = \underbrace{(y_i-\mathbf{x}_i^\top\boldsymbol{\beta})}_{r_i\ (\text{보통 잔차})} - \underbrace{\boldsymbol\varepsilon_i^\top\boldsymbol{\beta}}_{\text{잡음 항}},\qquad (r_i-\boldsymbol\varepsilon_i^\top\boldsymbol{\beta})^2 = r_i^2-2r_i\boldsymbol\varepsilon_i^\top\boldsymbol{\beta}+(\boldsymbol\varepsilon_i^\top\boldsymbol{\beta})^2
 $$
 
 Key observation: $r_i$는 데이터와 계수만의 함수 → 데이터에 조건부로 보면 **고정된 숫자**. 랜덤한 것은 잡음 항뿐.
@@ -36,10 +36,10 @@ Key observation: $r_i$는 데이터와 계수만의 함수 → 데이터에 조�
 
 [그림: Input Noise as a Ridge Penalty (교수님 덱) · 4 / 5 Step 2: Term1 = r², Term2 = 0, Term3 = σ²‖β‖² (모든 행에 같은 벌점)]
 
-- Term 1: $\E[r_i^2\mid\x_i,y_i]=r_i^2$
-- Term 2: $-2r_i\E[\boldsymbol\varepsilon_i]^\top\bb=0$ (잡음이 데이터와 독립이고 평균 0)
-- Term 3: $\bb^\top\E[\boldsymbol\varepsilon_i\boldsymbol\varepsilon_i^\top]\bb=\bb^\top(\sigma^2\mathbf I_p)\bb=\sigma^2\|\bb\|^2$
-- **행 i**: $r_i^2+\sigma^2\|\bb\|^2$ — dropout과 달리 **모든 행에 똑같은 벌점**.
+- Term 1: $\mathbb{E}[r_i^2\mid\mathbf{x}_i,y_i]=r_i^2$
+- Term 2: $-2r_i\mathbb{E}[\boldsymbol\varepsilon_i]^\top\boldsymbol{\beta}=0$ (잡음이 데이터와 독립이고 평균 0)
+- Term 3: $\boldsymbol{\beta}^\top\mathbb{E}[\boldsymbol\varepsilon_i\boldsymbol\varepsilon_i^\top]\boldsymbol{\beta}=\boldsymbol{\beta}^\top(\sigma^2\mathbf I_p)\boldsymbol{\beta}=\sigma^2\|\boldsymbol{\beta}\|^2$
+- **행 i**: $r_i^2+\sigma^2\|\boldsymbol{\beta}\|^2$ — dropout과 달리 **모든 행에 똑같은 벌점**.
 
 **Caution (슬라이드 하단)**: Term 1이 등식인 것은 데이터에 조건부로 봤기 때문. 데이터까지 평균하면 “기대 잔차제곱”이 되고, 관측된 잔차제곱은 그것의 추정치일 뿐 같지 않다.
 
@@ -48,11 +48,11 @@ Key observation: $r_i$는 데이터와 계수만의 함수 → 데이터에 조�
 [그림: Input Noise as a Ridge Penalty (교수님 덱) · 5 / 5 Step 3: L_σ = ‖y − Xβ‖² + nσ²‖β‖², 해는 ridge 추정량]
 
 $$
-L_\sigma(\bb)=\sum_{i=1}^n\big(r_i^2+\sigma^2\|\bb\|^2\big)=\|\y-\X\bb\|^2+n\sigma^2\|\bb\|^2
+L_\sigma(\boldsymbol{\beta})=\sum_{i=1}^n\big(r_i^2+\sigma^2\|\boldsymbol{\beta}\|^2\big)=\|\mathbf{y}-\mathbf{X}\boldsymbol{\beta}\|^2+n\sigma^2\|\boldsymbol{\beta}\|^2
 $$
 
 $$
-\nabla_{\bb}L_\sigma=-2\X^\top(\y-\X\bb)+2n\sigma^2\bb=\mathbf 0 \;\Longrightarrow\; (\X^\top\X+n\sigma^2\mathbf I_p)\bb=\X^\top\y \;\Longrightarrow\; \hat{\bb}_{\text{ridge}}=(\X^\top\X+n\sigma^2\mathbf I_p)^{-1}\X^\top\y
+\nabla_{\boldsymbol{\beta}}L_\sigma=-2\mathbf{X}^\top(\mathbf{y}-\mathbf{X}\boldsymbol{\beta})+2n\sigma^2\boldsymbol{\beta}=\mathbf 0 \;\Longrightarrow\; (\mathbf{X}^\top\mathbf{X}+n\sigma^2\mathbf I_p)\boldsymbol{\beta}=\mathbf{X}^\top\mathbf{y} \;\Longrightarrow\; \hat{\boldsymbol{\beta}}_{\text{ridge}}=(\mathbf{X}^\top\mathbf{X}+n\sigma^2\mathbf I_p)^{-1}\mathbf{X}^\top\mathbf{y}
 $$
 
 → **λ = nσ²**인 ridge. 역시 “잡음 한 번 뽑아 푼 해 ≠ ridge 해”, 같아지는 건 평균 손실.
@@ -73,25 +73,25 @@ $$
 
 |  | Dropout (곱셈형 잡음) | Input noise (덧셈형 잡음) |
 | --- | --- | --- |
-| 교란 | $\tilde x_{ij}=\frac{m_{ij}}{1-q}x_{ij}$, $m_{ij}\sim\text{Bern}(1-q)$ | $\tilde{\x}_i=\x_i+\boldsymbol\varepsilon_i$, $\Cov=\sigma^2\mathbf I$ |
+| 교란 | $\tilde x_{ij}=\frac{m_{ij}}{1-q}x_{ij}$, $m_{ij}\sim\text{Bern}(1-q)$ | $\tilde{\mathbf{x}}_i=\mathbf{x}_i+\boldsymbol\varepsilon_i$, $\operatorname{Cov}=\sigma^2\mathbf I$ |
 | 잡음 평균 | 0 (1/(1−q) 재척도화 덕분) | 0 (가정) |
 | 잡음 분산 | $\frac{q}{1-q}x_{ij}^2$ — 값 크기에 비례 | $\sigma^2$ — 상수 |
-| 행 i의 벌점 | $\frac{q}{1-q}\sum_j x_{ij}^2\beta_j^2$ (행마다 다름) | $\sigma^2\Vert \bb\Vert ^2$ (모든 행 동일) |
-| 기대 손실 | $\Vert \y-\X\bb\Vert ^2+\frac{q}{1-q}\bb^\top\mathbf D\bb$ | $\Vert \y-\X\bb\Vert ^2+n\sigma^2\Vert \bb\Vert ^2$ |
-| 해 | $(\X^\top\X+\frac{q}{1-q}\mathbf D)^{-1}\X^\top\y$ (가중 ridge) | $(\X^\top\X+n\sigma^2\mathbf I)^{-1}\X^\top\y$ (ridge) |
+| 행 i의 벌점 | $\frac{q}{1-q}\sum_j x_{ij}^2\beta_j^2$ (행마다 다름) | $\sigma^2\Vert \boldsymbol{\beta}\Vert ^2$ (모든 행 동일) |
+| 기대 손실 | $\Vert \mathbf{y}-\mathbf{X}\boldsymbol{\beta}\Vert ^2+\frac{q}{1-q}\boldsymbol{\beta}^\top\mathbf D\boldsymbol{\beta}$ | $\Vert \mathbf{y}-\mathbf{X}\boldsymbol{\beta}\Vert ^2+n\sigma^2\Vert \boldsymbol{\beta}\Vert ^2$ |
+| 해 | $(\mathbf{X}^\top\mathbf{X}+\frac{q}{1-q}\mathbf D)^{-1}\mathbf{X}^\top\mathbf{y}$ (가중 ridge) | $(\mathbf{X}^\top\mathbf{X}+n\sigma^2\mathbf I)^{-1}\mathbf{X}^\top\mathbf{y}$ (ridge) |
 | 표준화 시 λ | $n\,q/(1-q)$ | $n\sigma^2$ |
 
 **▸ Dropout에서 살아남은 값을 왜 $1/(1-q)$ 배 하나요? 안 하면 어떻게 되나요?**
 
-$\E[m_{ij}]=1-q$이므로 $\E[\tilde x_{ij}]=\frac{1-q}{1-q}x_{ij}=x_{ij}$ — 평균을 보존해서 잡음 $\delta_{ij}$의 평균이 0이 됩니다. 재척도화를 안 하면 $\E[\tilde x_{ij}]=(1-q)x_{ij}$로 공변량이 체계적으로 줄어들어, 교차항이 0이 되지 않고 기대손실이 “잔차 + 벌점” 꼴로 깔끔하게 정리되지 않습니다(계수 추정에 편향이 생김).
+$\mathbb{E}[m_{ij}]=1-q$이므로 $\mathbb{E}[\tilde x_{ij}]=\frac{1-q}{1-q}x_{ij}=x_{ij}$ — 평균을 보존해서 잡음 $\delta_{ij}$의 평균이 0이 됩니다. 재척도화를 안 하면 $\mathbb{E}[\tilde x_{ij}]=(1-q)x_{ij}$로 공변량이 체계적으로 줄어들어, 교차항이 0이 되지 않고 기대손실이 “잔차 + 벌점” 꼴로 깔끔하게 정리되지 않습니다(계수 추정에 편향이 생김).
 
-**▸ 교차항 $-2r_i\boldsymbol\delta_i^\top\bb$ 의 기댓값이 0이 되는 이유를 정확히 말해 보세요.**
+**▸ 교차항 $-2r_i\boldsymbol\delta_i^\top\boldsymbol{\beta}$ 의 기댓값이 0이 되는 이유를 정확히 말해 보세요.**
 
-데이터 $(\x_i,y_i)$에 조건부로 보면 $r_i$와 $\bb$는 상수이고, 마스크가 데이터와 독립이며 $\E[\boldsymbol\delta_i\mid\x_i]=\mathbf 0$이기 때문입니다. 즉 $\E[-2r_i\boldsymbol\delta_i^\top\bb\mid\x_i,y_i]=-2r_i\,\E[\boldsymbol\delta_i\mid\x_i]^\top\bb=0$.
+데이터 $(\mathbf{x}_i,y_i)$에 조건부로 보면 $r_i$와 $\boldsymbol{\beta}$는 상수이고, 마스크가 데이터와 독립이며 $\mathbb{E}[\boldsymbol\delta_i\mid\mathbf{x}_i]=\mathbf 0$이기 때문입니다. 즉 $\mathbb{E}[-2r_i\boldsymbol\delta_i^\top\boldsymbol{\beta}\mid\mathbf{x}_i,y_i]=-2r_i\,\mathbb{E}[\boldsymbol\delta_i\mid\mathbf{x}_i]^\top\boldsymbol{\beta}=0$.
 
-**▸ $\Var(\delta_{ij}\mid x_{ij})=\frac{q}{1-q}x_{ij}^2$ 을 유도해 보세요.**
+**▸ $\operatorname{Var}(\delta_{ij}\mid x_{ij})=\frac{q}{1-q}x_{ij}^2$ 을 유도해 보세요.**
 
-$\delta_{ij}=\big(\frac{m_{ij}}{1-q}-1\big)x_{ij}$이고 상수 −1은 분산에 영향이 없으므로 $\Var(\delta_{ij}\mid x_{ij})=\frac{x_{ij}^2}{(1-q)^2}\Var(m_{ij})=\frac{x_{ij}^2}{(1-q)^2}q(1-q)=\frac{q}{1-q}x_{ij}^2$.
+$\delta_{ij}=\big(\frac{m_{ij}}{1-q}-1\big)x_{ij}$이고 상수 −1은 분산에 영향이 없으므로 $\operatorname{Var}(\delta_{ij}\mid x_{ij})=\frac{x_{ij}^2}{(1-q)^2}\operatorname{Var}(m_{ij})=\frac{x_{ij}^2}{(1-q)^2}q(1-q)=\frac{q}{1-q}x_{ij}^2$.
 
 **▸ 표준화된 공변량(각 열의 제곱합 = n)에서 q = 0.2로 dropout하면 어떤 ridge와 같나요? 같은 효과를 내는 덧셈 잡음의 σ²는?**
 
@@ -150,8 +150,8 @@ $\lambda=n\cdot\frac{0.2}{0.8}=0.25n$인 ridge. 등가 잡음분산 $\sigma^2=q/
 **③ 규제 = ridge**
 
 - Ridge: $\hat\beta=(X^\top X+\lambda I)^{-1}X^\top y$.
-- Dropout(탈락 확률 q, 남은 값 ×1/(1−q)): $\E\|y-\tilde X\beta\|^2=\|y-X\beta\|^2+\frac{q}{1-q}\beta^\top D\beta$, $D=\diag(\sum_ix_{ij}^2)$ → $\hat\beta=(X^\top X+\frac q{1-q}D)^{-1}X^\top y$. 표준화($\sum_ix_{ij}^2=n$)면 $\lambda=n\frac q{1-q}$.
-- 입력 잡음 $\tilde x_i=x_i+\varepsilon_i$, $\varepsilon_i\sim(0,\sigma^2I)$: $\E\|y-\tilde X\beta\|^2=\|y-X\beta\|^2+n\sigma^2\|\beta\|^2$ → $\lambda=n\sigma^2$.
+- Dropout(탈락 확률 q, 남은 값 ×1/(1−q)): $\mathbb{E}\|y-\tilde X\beta\|^2=\|y-X\beta\|^2+\frac{q}{1-q}\beta^\top D\beta$, $D=\operatorname{diag}(\sum_ix_{ij}^2)$ → $\hat\beta=(X^\top X+\frac q{1-q}D)^{-1}X^\top y$. 표준화($\sum_ix_{ij}^2=n$)면 $\lambda=n\frac q{1-q}$.
+- 입력 잡음 $\tilde x_i=x_i+\varepsilon_i$, $\varepsilon_i\sim(0,\sigma^2I)$: $\mathbb{E}\|y-\tilde X\beta\|^2=\|y-X\beta\|^2+n\sigma^2\|\beta\|^2$ → $\lambda=n\sigma^2$.
 - 핵심 원리: 교차항은 기댓값 0(잡음 평균 0), 남는 건 잡음의 **분산 항** = penalty.
 - 대응: $\sigma^2\leftrightarrow q/(1-q)$. q = 0.5면 $q/(1-q)=1$.
 
@@ -220,17 +220,17 @@ Convolution: 작은 필터를 이미지 위로 밀며 국소 패치와 내적 �
 
 **▸ 9. 선형회귀에서 dropout의 기대 손실이 ridge가 됨을 보이세요.**
 
-$\tilde x_{ij}=\frac{m_{ij}}{1-q}x_{ij}$, $m_{ij}\sim\text{Bernoulli}(1-q)$ 독립. $\delta_i=\tilde x_i-x_i$는 $\E[\delta_i]=0$, $\Cov(\delta_i)=\frac q{1-q}\diag(x_{i1}^2,\dots,x_{ip}^2)$. $r_i=y_i-x_i^\top\beta$로 두면
+$\tilde x_{ij}=\frac{m_{ij}}{1-q}x_{ij}$, $m_{ij}\sim\text{Bernoulli}(1-q)$ 독립. $\delta_i=\tilde x_i-x_i$는 $\mathbb{E}[\delta_i]=0$, $\operatorname{Cov}(\delta_i)=\frac q{1-q}\operatorname{diag}(x_{i1}^2,\dots,x_{ip}^2)$. $r_i=y_i-x_i^\top\beta$로 두면
 
 $$
-\E(y_i-\tilde x_i^\top\beta)^2=r_i^2-2r_i\E[\delta_i]^\top\beta+\beta^\top\Cov(\delta_i)\beta=r_i^2+\frac q{1-q}\sum_jx_{ij}^2\beta_j^2
+\mathbb{E}(y_i-\tilde x_i^\top\beta)^2=r_i^2-2r_i\mathbb{E}[\delta_i]^\top\beta+\beta^\top\operatorname{Cov}(\delta_i)\beta=r_i^2+\frac q{1-q}\sum_jx_{ij}^2\beta_j^2
 $$
 
-i에 대해 더하면 $\|y-X\beta\|^2+\frac q{1-q}\beta^\top D\beta$, $D=\diag(\sum_ix_{ij}^2)$ — 열마다 가중치가 다른 ridge. 표준화하면 $\lambda=n\,q/(1-q)$.
+i에 대해 더하면 $\|y-X\beta\|^2+\frac q{1-q}\beta^\top D\beta$, $D=\operatorname{diag}(\sum_ix_{ij}^2)$ — 열마다 가중치가 다른 ridge. 표준화하면 $\lambda=n\,q/(1-q)$.
 
 **▸ 10. 입력에 가우시안 잡음을 더해 학습하는 것이 ridge와 같음을 보이고, λ를 σ로 나타내세요.**
 
-$\tilde x_i=x_i+\varepsilon_i$, $\E\varepsilon_i=0$, $\Cov\varepsilon_i=\sigma^2I$, y는 그대로. $(y_i-\tilde x_i^\top\beta)^2=(r_i-\varepsilon_i^\top\beta)^2$의 기댓값 $=r_i^2-0+\beta^\top(\sigma^2I)\beta=r_i^2+\sigma^2\|\beta\|^2$. 합하면 $\|y-X\beta\|^2+n\sigma^2\|\beta\|^2$ → $\hat\beta=(X^\top X+n\sigma^2I)^{-1}X^\top y$, 즉 $\lambda=n\sigma^2$. 잡음이 클수록 강한 축소. 데이터 증강(슬라이드 40–41)의 이론적 근거.
+$\tilde x_i=x_i+\varepsilon_i$, $\mathbb{E}\varepsilon_i=0$, $\operatorname{Cov}\varepsilon_i=\sigma^2I$, y는 그대로. $(y_i-\tilde x_i^\top\beta)^2=(r_i-\varepsilon_i^\top\beta)^2$의 기댓값 $=r_i^2-0+\beta^\top(\sigma^2I)\beta=r_i^2+\sigma^2\|\beta\|^2$. 합하면 $\|y-X\beta\|^2+n\sigma^2\|\beta\|^2$ → $\hat\beta=(X^\top X+n\sigma^2I)^{-1}X^\top y$, 즉 $\lambda=n\sigma^2$. 잡음이 클수록 강한 축소. 데이터 증강(슬라이드 40–41)의 이론적 근거.
 
 **▸ 11. Double descent 현상을 설명하고 “최소 노름 해”의 역할을 쓰세요.**
 

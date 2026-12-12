@@ -13,7 +13,7 @@ $\hat{p}_A = 0.75, \hat{p}_B = 0.25$
 
 - 오류율 $E = 1 − 0.75 = 0.25$
 - Gini $= 2(0.75)(0.25) = 0.375$
-- Entropy $= −(0.75 ln 0.75 + 0.25 ln 0.25) = 0.216 + 0.347 ≈ 0.562$
+- Entropy $= −(0.75 \ln 0.75 + 0.25 \ln 0.25) = 0.216 + 0.347 ≈ 0.562$
 
 **▸ B2. 부모 노드 (400, 400). 분할 A → (300,100) | (100,300), 분할 B → (200,400) | (200,0). 오류율과 Gini(노드 크기로 가중)로 각각 비교하라.**
 
@@ -24,7 +24,7 @@ $\hat{p}_A = 0.75, \hat{p}_B = 0.25$
 
 **▸ B3. 분산이 $σ^2 = 1$ 인 예측값 $B = 100$ 개를 평균낸다. 쌍별 상관이 $ρ = 0$ , $0.1$ , $0.5$ 일 때 평균의 분산은?**
 
-$Var(\bar{Z}) = ρσ^2 + \frac{1 − ρ}{B}σ^2$
+$\operatorname{Var} (\bar{Z}) = ρσ^2 + \frac{1 − ρ}{B}σ^2$
 
 - $ρ = 0$: $0.01$
 - $ρ = 0.1$: $0.1 + 0.009 = 0.109$
@@ -32,7 +32,7 @@ $Var(\bar{Z}) = ρσ^2 + \frac{1 − ρ}{B}σ^2$
 
 $B$를 아무리 키워도 $ρσ^2$ 아래로는 못 내려간다 → bagging 트리들은 강한 변수(예: 늘 맨 위에 나오는 $X_1$) 때문에 상관이 높고, random forest는 분할 후보를 $m$개로 제한해 $ρ$를 낮춘다.
 
-유도: $Var (\frac{1}{B} ∑ Z_b) = \frac{1}{B^2}[Bσ^2 + B(B − 1)ρσ^2] = ρσ^2 + \frac{1−ρ}{B}σ^2$
+유도: $\operatorname{Var} (\frac{1}{B} ∑ Z_b) = \frac{1}{B^2}[Bσ^2 + B(B − 1)ρσ^2] = ρσ^2 + \frac{1−ρ}{B}σ^2$
 
 **▸ B4. 크기 $n$ 인 데이터에서 bootstrap 표본(복원추출 $n$ 개)에 특정 관측치가 한 번도 뽑히지 않을 확률은? $n = 10$ 과 $n → ∞$ 일 때 값은?**
 
@@ -59,7 +59,7 @@ $f(3, 3) = 6 + 3 − 4 = 5 > 0$ → 양(+)의 쪽. 거리 $= \frac{∣5∣}{\sqr
 **▸ B8. $p = 2, d = 2$ 인 polynomial kernel $K(x, z) = (1 + x_1z_1 + x_2z_2)^2$ 이 어떤 특징 사상 $ϕ$ 의 내적 $⟨ϕ(x), ϕ(z)⟩$ 임을 보여라. 기저함수는 몇 개인가?**
 
 $$
-\begin{aligned} (1 + x_1z_1 + x_2z_2)^2 & = 1 + 2x_1z_1 + 2x_2z_2 \\ & + x_1^2z_1^2 + x_2^2z_2^2 + 2x_1x_2z_1z_2 \end{aligned}
+\begin{aligned} (1 + x_1z_1 + x_2z_2)^2 & = 1 + 2x_1z_1 + 2x_2z_2 \\ & \quad + x_1^2z_1^2 + x_2^2z_2^2 + 2x_1x_2z_1z_2 \end{aligned}
 $$
 
 $ϕ(x) = (1, \sqrt{2}x_1, \sqrt{2}x_2, x_1^2, x_2^2, \sqrt{2}x_1x_2)$로 두면 정확히 $⟨ϕ(x), ϕ(z)⟩$. 기저 6개 $= \binom{p+d}{d} = \binom{4}{2}$. Kernel은 6차원 특징을 만들지 않고도 그 공간의 내적을 계산한다.
@@ -68,7 +68,7 @@ $ϕ(x) = (1, \sqrt{2}x_1, \sqrt{2}x_2, x_1^2, x_2^2, \sqrt{2}x_1x_2)$로 두면 
 
 OVA: 4개, OVO: $\binom{4}{2} = 6$개.
 
-**▸ B10. Hinge loss $max[0, 1 − y_if(x_i)]$ 를 $y_if(x_i) = 2, 1, 0.5, −1$ 일 때 계산하고, 어떤 점이 해에 영향을 주는지 말하라.**
+**▸ B10. Hinge loss $\max [0, 1 − y_if(x_i)]$ 를 $y_if(x_i) = 2, 1, 0.5, −1$ 일 때 계산하고, 어떤 점이 해에 영향을 주는지 말하라.**
 
 각각 0, 0, 0.5, 2. $y_if(x_i) ≥ 1$인 점(앞의 둘)은 손실이 0이라 해에 영향이 없고, margin 위($= 1$, 경계)·안쪽·반대쪽 점이 support vector로서 해를 결정한다.
 
@@ -100,11 +100,11 @@ MMC: 분리 가능한 데이터에서 margin을 최대화하는 separating hyper
 
 **▸ C6. Maximal margin classifier가 내적만 필요하다는 것을 primal → dual 유도로 보여라.**
 
-Primal $min \frac{1}{2}∥w∥^2 \text{s.t.} y_i(w^⊤x_i + b) ≥ 1$. Lagrangian $L = \frac{1}{2}∥w∥^2 − ∑ α_i[y_i(w^⊤x_i + b) − 1]$. 정상성: $w = ∑ α_iy_ix_i$, $∑ α_iy_i = 0$. 대입하면 dual $max_α ∑ α_i − \frac{1}{2} ∑_{i,j} α_iα_jy_iy_j⟨x_i, x_j⟩$ ($α_i ≥ 0, ∑ α_iy_i = 0$) — 데이터는 Gram matrix로만 등장. KKT로 $α_i > 0$인 점은 margin 위(support vector)뿐이고, $b = y_s − ∑_{i∈S} α_iy_i⟨x_i, x_s⟩$, 예측 $f(x) = ∑_{i∈S} α_iy_i⟨x_i, x⟩ + b$. 모든 곳에서 내적만 쓰므로 $k(x_i, x_j) = ⟨ϕ(x_i), ϕ(x_j)⟩$로 바꾸는 kernel trick이 가능하다.
+Primal $\min \frac{1}{2}∥w∥^2 \text{s.t.} y_i(w^⊤x_i + b) ≥ 1$. Lagrangian $L = \frac{1}{2}∥w∥^2 − ∑ α_i[y_i(w^⊤x_i + b) − 1]$. 정상성: $w = ∑ α_iy_ix_i$, $∑ α_iy_i = 0$. 대입하면 dual $\max _α ∑ α_i − \frac{1}{2} ∑_{i,j} α_iα_jy_iy_j⟨x_i, x_j⟩$ ($α_i ≥ 0, ∑ α_iy_i = 0$) — 데이터는 Gram matrix로만 등장. KKT로 $α_i > 0$인 점은 margin 위(support vector)뿐이고, $b = y_s − ∑_{i∈S} α_iy_i⟨x_i, x_s⟩$, 예측 $f(x) = ∑_{i∈S} α_iy_i⟨x_i, x⟩ + b$. 모든 곳에서 내적만 쓰므로 $k(x_i, x_j) = ⟨ϕ(x_i), ϕ(x_j)⟩$로 바꾸는 kernel trick이 가능하다.
 
 **▸ C7. Support vector classifier를 loss + penalty 형태로 쓰고, 로지스틱 회귀와 비교하라. 언제 무엇을 쓰나?**
 
-$min ∑_i max[0, 1 − y_if(x_i)] + λ ∑_j β_j^2$ = hinge loss + ridge penalty. Hinge loss는 $y_if(x_i) ≥ 1$이면 0이라 support vector만 해에 영향을 주고, 로지스틱 손실(음의 로그우도)은 모양이 비슷하지만 0이 되지 않는다. 클래스가 (거의) 분리 가능하면 SVM이 유리, 아니면 ridge LR과 비슷, 확률이 필요하면 LR, 비선형 경계는 kernel SVM이 흔히 쓰인다.
+$\min ∑_i \max [0, 1 − y_if(x_i)] + λ ∑_j β_j^2$ = hinge loss + ridge penalty. Hinge loss는 $y_if(x_i) ≥ 1$이면 0이라 support vector만 해에 영향을 주고, 로지스틱 손실(음의 로그우도)은 모양이 비슷하지만 0이 되지 않는다. 클래스가 (거의) 분리 가능하면 SVM이 유리, 아니면 ridge LR과 비슷, 확률이 필요하면 LR, 비선형 경계는 kernel SVM이 흔히 쓰인다.
 
 **▸ C8. (보건의료 맥락) 랜덤 포레스트로 질병 위험을 예측한 결과를 임상 연구자에게 설명할 때 주의할 점은?**
 
@@ -132,7 +132,7 @@ $2p(1 − p)$는 $p = \frac{1}{2}$에서 최대, $p = 0$이나 $1$에서 0. Gini
 
 **▸ D5. 두 클래스를 가르는 직선이 수백 개 있다. 가장 좋은 것을 고르고 그 이유를 수학적으로 표현하라. 녹음3 07:35**
 
-각 점과 직선 사이 거리의 **최솟값(margin)**을 **최대화**하는 직선 — 가장 가까운 점이 가장 멀리 떨어지게. 계수의 상수배는 같은 직선이므로 $∑ β_j^2 = 1$로 정규화해 유일하게 만들면 $max M \text{s.t.} y_i(β_0 + β^⊤x_i) ≥ M$.
+각 점과 직선 사이 거리의 **최솟값(margin)**을 **최대화**하는 직선 — 가장 가까운 점이 가장 멀리 떨어지게. 계수의 상수배는 같은 직선이므로 $∑ β_j^2 = 1$로 정규화해 유일하게 만들면 $\max M \text{s.t.} y_i(β_0 + β^⊤x_i) ≥ M$.
 
 **▸ D6. 슬랙을 줘도 안 되는 경우(+가 가운데, −가 바깥)는 어떻게 풀까? 녹음3 14:05**
 
@@ -191,17 +191,17 @@ Convolution: 작은 필터를 이미지 위로 밀며 국소 패치와 내적 �
 
 **▸ 9. 선형회귀에서 dropout의 기대 손실이 ridge가 됨을 보이세요.**
 
-$\tilde x_{ij}=\frac{m_{ij}}{1-q}x_{ij}$, $m_{ij}\sim\text{Bernoulli}(1-q)$ 독립. $\delta_i=\tilde x_i-x_i$는 $\E[\delta_i]=0$, $\Cov(\delta_i)=\frac q{1-q}\diag(x_{i1}^2,\dots,x_{ip}^2)$. $r_i=y_i-x_i^\top\beta$로 두면
+$\tilde x_{ij}=\frac{m_{ij}}{1-q}x_{ij}$, $m_{ij}\sim\text{Bernoulli}(1-q)$ 독립. $\delta_i=\tilde x_i-x_i$는 $\mathbb{E}[\delta_i]=0$, $\operatorname{Cov}(\delta_i)=\frac q{1-q}\operatorname{diag}(x_{i1}^2,\dots,x_{ip}^2)$. $r_i=y_i-x_i^\top\beta$로 두면
 
 $$
-\E(y_i-\tilde x_i^\top\beta)^2=r_i^2-2r_i\E[\delta_i]^\top\beta+\beta^\top\Cov(\delta_i)\beta=r_i^2+\frac q{1-q}\sum_jx_{ij}^2\beta_j^2
+\mathbb{E}(y_i-\tilde x_i^\top\beta)^2=r_i^2-2r_i\mathbb{E}[\delta_i]^\top\beta+\beta^\top\operatorname{Cov}(\delta_i)\beta=r_i^2+\frac q{1-q}\sum_jx_{ij}^2\beta_j^2
 $$
 
-i에 대해 더하면 $\|y-X\beta\|^2+\frac q{1-q}\beta^\top D\beta$, $D=\diag(\sum_ix_{ij}^2)$ — 열마다 가중치가 다른 ridge. 표준화하면 $\lambda=n\,q/(1-q)$.
+i에 대해 더하면 $\|y-X\beta\|^2+\frac q{1-q}\beta^\top D\beta$, $D=\operatorname{diag}(\sum_ix_{ij}^2)$ — 열마다 가중치가 다른 ridge. 표준화하면 $\lambda=n\,q/(1-q)$.
 
 **▸ 10. 입력에 가우시안 잡음을 더해 학습하는 것이 ridge와 같음을 보이고, λ를 σ로 나타내세요.**
 
-$\tilde x_i=x_i+\varepsilon_i$, $\E\varepsilon_i=0$, $\Cov\varepsilon_i=\sigma^2I$, y는 그대로. $(y_i-\tilde x_i^\top\beta)^2=(r_i-\varepsilon_i^\top\beta)^2$의 기댓값 $=r_i^2-0+\beta^\top(\sigma^2I)\beta=r_i^2+\sigma^2\|\beta\|^2$. 합하면 $\|y-X\beta\|^2+n\sigma^2\|\beta\|^2$ → $\hat\beta=(X^\top X+n\sigma^2I)^{-1}X^\top y$, 즉 $\lambda=n\sigma^2$. 잡음이 클수록 강한 축소. 데이터 증강(슬라이드 40–41)의 이론적 근거.
+$\tilde x_i=x_i+\varepsilon_i$, $\mathbb{E}\varepsilon_i=0$, $\operatorname{Cov}\varepsilon_i=\sigma^2I$, y는 그대로. $(y_i-\tilde x_i^\top\beta)^2=(r_i-\varepsilon_i^\top\beta)^2$의 기댓값 $=r_i^2-0+\beta^\top(\sigma^2I)\beta=r_i^2+\sigma^2\|\beta\|^2$. 합하면 $\|y-X\beta\|^2+n\sigma^2\|\beta\|^2$ → $\hat\beta=(X^\top X+n\sigma^2I)^{-1}X^\top y$, 즉 $\lambda=n\sigma^2$. 잡음이 클수록 강한 축소. 데이터 증강(슬라이드 40–41)의 이론적 근거.
 
 **▸ 11. Double descent 현상을 설명하고 “최소 노름 해”의 역할을 쓰세요.**
 
@@ -286,7 +286,7 @@ n = 60,000, 미니배치 128로 30 epoch 학습하면 대략 몇 번 기울기 �
 
 ### 4-5. 객관식 퀴즈
 
-1. MMC의 dual 문제에서 데이터가 들어가는 형태는?
+Q1. MMC의 dual 문제에서 데이터가 들어가는 형태는?
 
 1. 각 관측의 노름 $\|x_i\|$만
 2. 모든 쌍의 내적 $\langle x_i,x_j\rangle$만
@@ -297,7 +297,7 @@ n = 60,000, 미니배치 128로 30 epoch 학습하면 대략 몇 번 기울기 �
 
 해설: dual 목적함수 $\sum\alpha_i-\frac12\sum\alpha_i\alpha_jy_iy_j\langle x_i,x_j\rangle$ — Gram 행렬만 필요. 그래서 커널로 치환 가능.
 
-2. KKT 조건에 따라 $\alpha_i>0$일 수 있는 관측은?
+Q2. KKT 조건에 따라 $\alpha_i>0$일 수 있는 관측은?
 
 1. 모든 관측
 2. 마진 밖에서 정분류된 관측
@@ -308,7 +308,7 @@ n = 60,000, 미니배치 128로 30 epoch 학습하면 대략 몇 번 기울기 �
 
 해설: 상보성 $\alpha_i[y_i(w^\top x_i+b)-1]=0$ → 제약이 느슨하면 $\alpha_i=0$.
 
-3. p = 2, d = 2 다항 커널 $(1+\langle x,x'\rangle)^2$에 대응하는 특징공간의 차원은?
+Q3. p = 2, d = 2 다항 커널 $(1+\langle x,x'\rangle)^2$에 대응하는 특징공간의 차원은?
 
 1. 2
 2. 3
@@ -319,7 +319,7 @@ n = 60,000, 미니배치 128로 30 epoch 학습하면 대략 몇 번 기울기 �
 
 해설: $\binom{p+d}{d}=\binom42=6$: 1, √2x₁, √2x₂, x₁², x₂², √2x₁x₂.
 
-4. Radial 커널에 대한 설명으로 옳은 것은?
+Q4. Radial 커널에 대한 설명으로 옳은 것은?
 
 1. 암묵적 특징공간이 무한 차원이며, γ가 클수록 경계가 더 국소적·유연해진다
 2. 특징공간이 p차원으로 원래 공간과 같다
@@ -330,7 +330,7 @@ n = 60,000, 미니배치 128로 30 epoch 학습하면 대략 몇 번 기울기 �
 
 해설: $\exp(-\gamma\|x-x'\|^2)$ — 거리 기반, 무한 차원. γ는 중요한 튜닝 모수.
 
-5. Hinge loss $\max(0,1-y_if(x_i))$가 0이 되는 조건은?
+Q5. Hinge loss $\max(0,1-y_if(x_i))$가 0이 되는 조건은?
 
 1. $y_if(x_i)=0$
 2. $y_if(x_i)\ge1$
@@ -341,7 +341,7 @@ n = 60,000, 미니배치 128로 30 epoch 학습하면 대략 몇 번 기울기 �
 
 해설: 마진 밖에서 정분류 → 손실 0 → 해에 영향 없음(support vector 아님).
 
-6. K = 4 클래스에 OVO를 쓰면 적합하는 2-클래스 SVM 수는?
+Q6. K = 4 클래스에 OVO를 쓰면 적합하는 2-클래스 SVM 수는?
 
 1. 3
 2. 4
@@ -352,7 +352,7 @@ n = 60,000, 미니배치 128로 30 epoch 학습하면 대략 몇 번 기울기 �
 
 해설: $\binom42=6$. OVA라면 4개.
 
-7. 은닉층 활성함수 g가 항등함수(선형)이면?
+Q7. 은닉층 활성함수 g가 항등함수(선형)이면?
 
 1. 신경망 전체가 선형회귀와 같아진다
 2. 기울기 소실이 심해진다
@@ -363,7 +363,7 @@ n = 60,000, 미니배치 128로 30 epoch 학습하면 대략 몇 번 기울기 �
 
 해설: 선형의 합성은 선형 — 슬라이드 3의 “What if g( ) is linear?”
 
-8. sigmoid 도함수의 최댓값은?
+Q8. sigmoid 도함수의 최댓값은?
 
 1. 1
 2. 1/4
@@ -374,7 +374,7 @@ n = 60,000, 미니배치 128로 30 epoch 학습하면 대략 몇 번 기울기 �
 
 해설: $\sigma'=\sigma(1-\sigma)$, σ = 1/2에서 1/4 → 깊은 망에서 기울기 소실.
 
-9. 2×2 max pooling의 효과가 아닌 것은?
+Q9. 2×2 max pooling의 효과가 아닌 것은?
 
 1. 가로·세로를 각각 절반으로
 2. 작은 위치 변화에 둔감
@@ -385,7 +385,7 @@ n = 60,000, 미니배치 128로 30 epoch 학습하면 대략 몇 번 기울기 �
 
 해설: pooling에는 학습 모수가 없다.
 
-10. IMDB 감성분석 결과로 옳은 것은?
+Q10. IMDB 감성분석 결과로 옳은 것은?
 
 1. 단순 RNN이 가장 좋았다(95%)
 2. LSTM이 lasso보다 10%p 높았다
@@ -396,7 +396,7 @@ n = 60,000, 미니배치 128로 30 epoch 학습하면 대략 몇 번 기울기 �
 
 해설: RNN 76%, LSTM 87%, glmnet 88% — 단순 모형이 충분히 강하다.
 
-11. RNN의 “recurrent”가 뜻하는 것은?
+Q11. RNN의 “recurrent”가 뜻하는 것은?
 
 1. 시점마다 다른 가중치를 쓴다
 2. 모든 시점에서 같은 W, U, B를 쓰고 이전 은닉상태를 다시 입력한다
@@ -407,18 +407,18 @@ n = 60,000, 미니배치 128로 30 epoch 학습하면 대략 몇 번 기울기 �
 
 해설: 가중치 공유 → 모수 수가 순서열 길이와 무관.
 
-12. 선형회귀에서 dropout(탈락 확률 q)의 기대 손실에 더해지는 penalty는?
+Q12. 선형회귀에서 dropout(탈락 확률 q)의 기대 손실에 더해지는 penalty는?
 
-1. $\frac q{1-q}\beta^\top D\beta$, $D=\diag(\sum_ix_{ij}^2)$
+1. $\frac q{1-q}\beta^\top D\beta$, $D=\operatorname{diag}(\sum_ix_{ij}^2)$
 2. $q\sum|\beta_j|$
 3. $\frac{1-q}{q}\|\beta\|^2$
 4. penalty가 생기지 않는다
 
-**정답: 1번 ($\frac q{1-q}\beta^\top D\beta$ , $D=\diag(\sum_ix_{ij}^2)$)**
+**정답: 1번 ($\frac q{1-q}\beta^\top D\beta$ , $D=\operatorname{diag}(\sum_ix_{ij}^2)$)**
 
 해설: Part 3-1. 표준화하면 $\lambda=n\,q/(1-q)$.
 
-13. 입력에 분산 σ²인 잡음을 더해 학습하는 것과 동치인 ridge의 λ는? (n개 관측, 합 손실)
+Q13. 입력에 분산 σ²인 잡음을 더해 학습하는 것과 동치인 ridge의 λ는? (n개 관측, 합 손실)
 
 1. σ
 2. σ²
@@ -429,7 +429,7 @@ n = 60,000, 미니배치 128로 30 epoch 학습하면 대략 몇 번 기울기 �
 
 해설: $\|y-X\beta\|^2+n\sigma^2\|\beta\|^2$.
 
-14. Double descent에서 d > n일 때 선택하는 해는?
+Q14. Double descent에서 d > n일 때 선택하는 해는?
 
 1. 잔차 제곱합이 가장 큰 해
 2. 임의의 0-잔차 해
@@ -440,7 +440,7 @@ n = 60,000, 미니배치 128로 30 epoch 학습하면 대략 몇 번 기울기 �
 
 해설: 최소 노름 = λ → 0⁺ ridge. d가 커질수록 노름이 작아져 덜 구불구불.
 
-15. 딥러닝이 단순 모형보다 크게 유리한 상황은?
+Q15. 딥러닝이 단순 모형보다 크게 유리한 상황은?
 
 1. 표본이 작고 잡음이 많은 tabular 데이터
 2. signal-to-noise ratio가 높고 데이터가 큰 경우(이미지 인식, 번역)
@@ -451,7 +451,7 @@ n = 60,000, 미니배치 128로 30 epoch 학습하면 대략 몇 번 기울기 �
 
 해설: 슬라이드 33, 46. 아니면 Occam's razor.
 
-16. 커널 방법이 아주 큰 n에서 불리한 이유(교수님 설명)는?
+Q16. 커널 방법이 아주 큰 n에서 불리한 이유(교수님 설명)는?
 
 1. 커널은 이미지에 정의할 수 없어서
 2. 항상 과소적합해서
@@ -461,12 +461,3 @@ n = 60,000, 미니배치 128로 30 epoch 학습하면 대략 몇 번 기울기 �
 **정답: 3번 (n×n 커널 행렬의 역행렬 계산이 필요하고 GPU로 잘 가속되지 않아서)**
 
 해설: GPU는 단순한 곱셈·덧셈의 대규모 병렬에 강하지만 역행렬은 그렇게 풀리지 않는다.
-
-
-## 13차시 (2026-12-02) — Ch10 딥러닝 정리(신경망·CNN·RNN·역전파·정규화 요령·double descent) · Ch11 생존분석(중도절단, S(t)·h(t), Kaplan–Meier, log-rank, Cox PH, partial likelihood, C-index) · Ch13 다중검정(FWER·Bonferroni·Holm·FDR·BH·permutation)
-
-_출처: [study_guide_summary_part01.md](../week13_20261202/study_guide_summary_part01.md) · [주차 인덱스](../week13_20261202/README.md)_
-
-### 계산 연습문제 (풀이 포함)
-
-강의 예제와 같은 유형의 숫자를 바꾼 문제들입니다. 종이에 먼저 풀고 ▸ 풀이를 펼쳐 확인하세요. 계산기 위젯(KM, 다중검정)으로도 검산할 수 있습니다.

@@ -1,8 +1,8 @@
 <!-- 자동 생성 파일: tools/convert_sources.py 가 원본에서 변환. 직접 수정하지 말고 원본/스크립트를 고치세요. -->
-# 13차시 학습자료 (HTML 학습자료 변환본) (1/7)
+# 13차시 학습자료 (HTML 학습자료 변환본) (1/6)
 
-> 원본: `machine_learning_for_health_science/20261202/20261202_study_guide.html` · 변환 방식: html-guide · 생성일: 2026-12-12 · 수식 585개 · 객관식 49문항 · 플래시카드 56장
-> ⚠️ HTML 자습 자료를 Markdown으로 옮긴 것입니다. 슬라이드·칠판·필기 이미지는 빠졌고 그림 설명만 남겼습니다. 녹음 전사 원문은 비공개로 분리했습니다. 'Claude 해설·정리·출제'와 '(Claude 보충)'은 AI가 쓴 설명입니다(교수님 말씀 아님).
+> 원본: `machine_learning_for_health_science/20261202/20261202_study_guide.html` · 변환 방식: html-guide · 생성일: 2026-12-12 · 수식 522개 · 객관식 49문항 · 플래시카드 56장
+> ⚠️ HTML 자습 자료를 Markdown으로 옮긴 것입니다. 슬라이드·칠판·필기 이미지는 빠졌고 그림 설명만 남겼습니다. 'Claude 해설·정리·출제'와 '(Claude 보충)'은 AI가 쓴 설명입니다(교수님 말씀 아님).
 > [다음 부분 ▶](study_guide_summary_part02.md) · [주차 인덱스](README.md) · [전체 인덱스](../../INDEX.md)
 
 ---
@@ -46,7 +46,7 @@ Ch11
 - S(t)=P(T>t), hazard h(t) (순간 위험률)
 - **Kaplan–Meier**: 사건 시점마다 (r−q)/r 를 곱함
 - **Log-rank test**: Σ(관측−기대)/√분산 ~ N(0,1)
-- **Cox PH**: h(t|x)=h₀(t)exβ, HR=eβ, partial likelihood
+- **Cox PH**: h(t|x)=h₀(t)e^{xβ}, HR=e^β, partial likelihood
 - 평가: C-index, risk group KM / 정규화 Cox (glmnet)
 
 Ch13
@@ -74,7 +74,7 @@ CHAPTER 10 · HANDOUT Ch10_DeepL.pdf (47 slides)
 
 #### 10.1 단일 은닉층 신경망 (slides 2–4)
 
-📑 핸드아웃 slides 2–4 · 3장 · 클릭하면 크게 보기
+📑 핸드아웃 slides 2–4
 
 입력 $X_1,\dots,X_p$의 **선형결합**을 만들고, 그것에 **비선형 함수 g**를 씌운 값(activation)을 새로운 설명변수처럼 쓰는 모형.
 
@@ -109,7 +109,7 @@ $g(z)=z$이면 $f(X)=\beta_0+\sum_k\beta_k\big(w_{k0}+\sum_j w_{kj}X_j\big)=\und
 
 #### 10.2 다층 신경망과 MNIST (slides 5–8)
 
-📑 핸드아웃 slides 5–8 · 4장 · 클릭하면 크게 보기
+📑 핸드아웃 slides 5–8
 
 **MNIST 손글씨 숫자**
 
@@ -159,7 +159,7 @@ MNIST도 결국 출력 확률에 cross-entropy(또는 squared loss)를 걸고 **
 
 #### 10.3 CNN (Convolutional Neural Network) (slides 9–15)
 
-📑 핸드아웃 slides 9–15 · 7장 · 클릭하면 크게 보기
+📑 핸드아웃 slides 9–15
 
 이미지 분류의 대표 architecture. CIFAR100 예: 32×32 컬러 이미지 → 각 이미지는 **32×32×3** 배열(*feature map*, 3 = R·G·B channel), 100 class, train 50K / test 10K.
 
@@ -181,8 +181,7 @@ $$
 
 그림 가운데 수평성분, 수직성분을 잘 잡거나 갑작스럽게(edge) 변하는 걸 잘 잡는 필터가 있음. 내적 형태를 쭉 움직이면서. Filter를 몇 칸씩 옮겨 나갈 것이냐 같은 hyperparameter tuning. 필터를 통과하면 원래 호랑이 사진이 호랑이 윤곽만 남는 식으로 특정 필터에 의해 highlight된다.
 
-##### Max pooling (slide 13) — 마우스를 올려 보세요
-
+##### Max pooling (slide 13)
 🧮 2×2 max pooling 데모
 
 겹치지 않는 2×2 블록마다 **최댓값**만 남김 → 차원이 1/4(가로·세로 각 1/2)로 줄고, 위치가 조금 바뀌어도 결과가 같다(**locational invariance**).
@@ -210,7 +209,7 @@ $$
 
 #### 10.4 문서 분류와 RNN (slides 16–24)
 
-📑 핸드아웃 slides 16–24 · 9장 · 클릭하면 크게 보기
+📑 핸드아웃 slides 16–24
 
 ##### Bag-of-words (slides 16–18)
 
@@ -251,7 +250,7 @@ RNN의 A는 단어 자체가 아니라 **단어 밑에 숨어 있는 감성 상�
 
 #### 10.5 시계열 예측: RNN vs AR (slides 25–32)
 
-📑 핸드아웃 slides 25–32 · 8장 · 클릭하면 크게 보기
+📑 핸드아웃 slides 25–32
 
 - NYSE 데이터(1962-12-03 ~ 1986-12-31, 6,051 거래일): `log trading volume`($v_t$), `Dow Jones return`($r_t$), `log volatility`($z_t$). 목표: 내일의 $v_t$ 예측.
 - **Autocorrelation**: lag ℓ만큼 떨어진 쌍 $(v_t, v_{t-\ell})$의 상관 → 과거값이 미래 예측에 도움. 반응변수 $v_t$가 동시에 feature $v_{t-\ell}$이기도 한 특이한 문제.
@@ -274,7 +273,7 @@ RNN의 A는 단어 자체가 아니라 **단어 밑에 숨어 있는 감성 상�
 
 #### 10.6 언제 딥러닝을 써야 하나? (slide 33)
 
-📑 핸드아웃 slide 33 · 1장 · 클릭하면 크게 보기
+📑 핸드아웃 slide 33
 
 - CNN: 이미지 분류·모델링에서 대성공, 의료 진단(디지털 mammography, 안과, MRI, X-ray)으로 확산. RNN: 음성, 번역, 예측.
 - 큰 성공은 **signal-to-noise ratio(SNR)가 높을 때** (이미지 인식, 번역) — 데이터가 크고 overfitting이 큰 문제가 아님.
@@ -296,7 +295,7 @@ RNN의 A는 단어 자체가 아니라 **단어 밑에 숨어 있는 감성 상�
 
 #### 10.7 신경망 적합: 경사하강법과 역전파 (slides 34–37)
 
-📑 핸드아웃 slides 34–37 · 4장 · 클릭하면 크게 보기
+📑 핸드아웃 slides 34–37
 
 $$
 \underset{\{w_k\}_1^K,\ \beta}{\text{minimize}}\ \frac12\sum_{i=1}^{n}\big(y_i-f(x_i)\big)^2,\qquad f(x_i)=\beta_0+\sum_{k=1}^K\beta_k\, g\Big(w_{k0}+\sum_{j=1}^p w_{kj}x_{ij}\Big)
@@ -354,7 +353,7 @@ Layer를 계속 누적하면서 쌓아올리는 형태라 chain rule을 써야 �
 
 #### 10.8 Tricks of the trade: 정규화 요령 (slides 38–41)
 
-📑 핸드아웃 slides 38–41 · 4장 · 클릭하면 크게 보기
+📑 핸드아웃 slides 38–41
 
 **Slow learning + Early stopping**
 
@@ -391,7 +390,7 @@ Augmentation에서 noise는 **입력 x에만** 넣는다 (y를 바꾸면 안 됨
 
 #### 10.9 Double descent (slides 42–47)
 
-📑 핸드아웃 slides 42–47 · 6장 · 클릭하면 크게 보기
+📑 핸드아웃 slides 42–47
 
 - 신경망은 hidden unit·layer가 **적은 것보다 많은 것이 나은** 경우가 많고, SGD로 **training error 0**까지 돌려도 test error가 좋은 경우가 많다 — 고전적 bias-variance trade-off는 어디로? (Belkin et al. 2018)
 - 시뮬레이션: $y=\sin(x)+\varepsilon$, $x\sim U[-5,5]$, sd=0.3, **n=20**. 자유도 d의 natural spline 적합.
@@ -418,7 +417,7 @@ CHAPTER 11 · HANDOUT Ch11_Survival.pdf (52 slides)
 
 #### 11.1 생존분석이란? (slides 2–3)
 
-📑 핸드아웃 slides 2–3 · 2장 · 클릭하면 크게 보기
+📑 핸드아웃 slides 2–3
 
 결과변수가 **"어떤 사건(event)이 일어날 때까지의 시간"**인 분석. 회귀처럼 보이지만, 연구 종료까지 사건이 안 일어난 사람(**censored**)이 있다는 결정적 차이가 있다.
 
@@ -442,3 +441,55 @@ CHAPTER 11 · HANDOUT Ch11_Survival.pdf (52 slides)
 - 실제 연구에서 가장 어려운 것: **time zero를 어디로 잡을지**. 건강보험·심평원 데이터에서 “암이 발생했다/재발했다”를 어떻게 정의하나? outcome, time zero, 사건 시점, 노출 변수의 **정의 자체가 어렵다**. 정의만 되면 그다음 분석은 루틴.
 - 나이를 연속형으로 볼지 5세·10세 단위로 끊을지, BMI를 연속으로 볼지 25·30 기준으로 코딩할지 — 이런 선택이 **연구자의 색깔**이고 이전보다 훨씬 중요. 가능한 조합이 1,000개라면 LLM이 검토해 주는 건 “절반의 절반도 안 되는” 수준.
 - 결국 보려는 것: **어떤 factor 때문에 사건 시점이 앞당겨지느냐, 늦춰지느냐**.
+
+#### 11.2 생존시간·중도절단 시간과 데이터 표현 (slides 4–7)
+
+📑 핸드아웃 slides 4–7
+
+T = 진짜 생존(사건) 시간 (failure/event time), C = 진짜 중도절단 시간 (censoring time: 환자가 연구에서 이탈하거나 연구가 끝나는 시점).
+
+$$
+Y=\min(T,C),\qquad \delta=\begin{cases}1 & \text{if } T\le C\ \ (\text{사건 관측})\\ 0 & \text{if } T\gt C\ \ (\text{censored})\end{cases}
+$$
+
+데이터는 n개의 쌍 $(y_1,\delta_1),\dots,(y_n,\delta_n)$ — 칠판: **(Y, δ)를 묶어서 n×2**. R에서는 `Surv(time, status)`, glmnet에서는 "time"과 "status"(1=failure, 0=censoring) 두 열의 행렬.
+
+**🧑🏫 칠판 (19:44)**
+
+$Y=\min(T,C)$, $\delta=1(T\le C)$ 를 동그라미로 묶고 아래에 "n × 2".
+
+**Illustration (slide 6)**: 환자 1, 3은 사건 관측(●), 환자 2는 연구 종료 시점까지 생존(○, administrative censoring), 환자 4는 중도 이탈(○, loss to follow-up).
+
+##### Censoring의 종류
+
+- **Right censoring**: 사건이 "그 시점 이후"에 일어난다는 것만 앎 — 교재 대부분이 다루는 형태. 보통은 연구 종료에 의한 **administrative censoring**.
+- **Left censoring**: 사건이 "그 시점 이전"에 이미 일어났다는 것만 앎.
+- **Interval censoring**: 두 관찰 시점 사이 어딘가에서 일어났다는 것만 앎.
+
+**📝 내 노트 (slide 3 뒤)**
+
+예를 들면 담배(흡연 시작 시점 등): censoring이 왼쪽에 있을 수도, 오른쪽에 있을 수도, 양쪽에 있을 수도 있고 → interval censoring으로 바꿔야 함. 거의 모든 교재가 right censoring을 함. 보통 admin censoring.
+
+##### 독립 중도절단 가정 (independent censoring) — slide 7
+
+특징(feature)이 주어졌을 때 **사건 시간 T가 중도절단 시간 C와 독립**이어야 한다. 위반 예:
+
+- 아주 아픈 환자들이 일찍 연구에서 빠지면 → 이유를 고려하지 않은 분석은 평균 생존시간을 **과대추정**.
+- 아픈 남성이 아픈 여성보다 더 잘 빠지면 → 남성이 더 오래 사는 것처럼 **잘못** 보일 수 있다.
+
+**📝 내 노트 (slide 6 뒤) — 교수님 강조**
+
+몸이 안 좋은 사람들만 잠적했다면? 노란 점(사건) 부근이니까 censoring 처리하면 **다 틀리게 됨**. 많은 연구 문맥에 따라 **저 사람이 왜 도망갔을까를 아주 심각하게 고민**해야 함 — 왜냐하면 (그 사람의) 데이터가 없으니까. 가정: **센서링이 되는 순간 이후의 분포는, 그 시점에 센서링되지 않은 사람과 같은 분포를 따른다** — 현재 의료보건 쪽의 standard.
+
+**🎓 교수님 강조 — 녹음① 48:39–56:01 (19:22~)**
+
+- 회귀 문제이지만 outcome이 스칼라가 아니라 **벡터(2차원)**. 연구에는 항상 time horizon의 한계가 있다: 5년 추적 연구에서 3년째에 연락을 끊고 떠나면 “이 사람은 3년까지는 살았다”가 가장 정직한 표현 → **“3+”**. 관측된 시간 + 그게 사건인지 censoring인지 구별하는 지시변수.
+- X와 Y를 동시에 조사하는 cross-sectional 연구에는 없는 문제 — 반복측정·종단연구의 drop-out, compliance 문제와 비슷.
+- 이름은 원래 death analysis가 맞지만 부정적이라 survival. 제품 수명에도 쓴다: 수명 10년짜리 타이어를 10년 기다리지 않고 **가속 수명 실험**(사포 위에서 돌려 1개월에 망가지면 ×100), 형광등은 강한 전압으로(×20). 기업이 상장 후 망할 때까지의 시간도 — “관심 이벤트와 시작 시점을 정할 수 있으면 다 survival.”
+- 현실은 censoring과 truncation의 조합이라 더 복잡. 청소년 흡연 시작 연구에서 찾아갔더니 이미 피우고 있다 → **left censoring**; 6개월 뒤 방문에서 발병 확인 → **interval censoring**(HIV 연구). 거의 모든 교재는 처음부터 끝까지 right censoring만 설명.
+
+**🎓 교수님 강조 — 녹음② 00:00–04:14 (19:42~)**
+
+연구 기간이 끝나서 더 쫓아가지 않는 **administrative(행정적) censoring**과 연락을 끊는 **자발적 censoring**은 다르다. 약이 몸에 안 받아 힘들어서 잠적한 사람들이라면 사실 곧 사건이 일어날 사람들이므로 “censoring 처리하고 분석하면 **다 틀립니다**.”
+
+KM, log-rank, Cox는 모두 **non-informative censoring** 가정 위에 있다 — “censoring된 순간 이후의 분포는 그 시점에 censoring되지 않은 사람과 같다.” 교수님도 “너무 어색합니다. 싫습니다 — 그럴 수 있어요”라고 하셨지만, 도망간 사람은 데이터가 없어 확인이 어렵기 때문에 현재 의료보건의 **standard**는 이 가정이다 (대안 도구도 있음).

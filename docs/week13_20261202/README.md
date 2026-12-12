@@ -14,7 +14,7 @@ hazard는 확률이 아니라 순간 사망률, HR = e^β(PH 가정) · censorin
 
 | 유형 | 문서 | 파트 | 분량(tokens) | 원본 | 비고 |
 |---|---|---|---|---|---|
-| 시험대비 학습자료(요약본) | 13차시 학습자료 (HTML 학습자료 변환본) | [목차](study_guide_summary.md) · [1부](study_guide_summary_part01.md) · [2부](study_guide_summary_part02.md) · [3부](study_guide_summary_part03.md) · [4부](study_guide_summary_part04.md) · [5부](study_guide_summary_part05.md) · [6부](study_guide_summary_part06.md) · [7부](study_guide_summary_part07.md) | 58,513 | `20261202_study_guide.html` |  |
+| 시험대비 학습자료(요약본) | 13차시 학습자료 (HTML 학습자료 변환본) | [목차](study_guide_summary.md) · [1부](study_guide_summary_part01.md) · [2부](study_guide_summary_part02.md) · [3부](study_guide_summary_part03.md) · [4부](study_guide_summary_part04.md) · [5부](study_guide_summary_part05.md) · [6부](study_guide_summary_part06.md) | 57,872 | `20261202_study_guide.html` |  |
 
 ## 비공개 자료
 

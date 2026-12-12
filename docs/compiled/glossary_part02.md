@@ -181,7 +181,7 @@ _출처: [study_guide_summary_part01.md](../week09_20261104/study_guide_summary_
 | 절단 거듭제곱 기저 (truncated power basis) | (x − ξ)₊³ = max(0, x − ξ)³ — 매듭에서 2계 도함수까지 연속인 3차 스플라인을 만든다 | B708 |
 | 자연 스플라인 (natural spline) | 경계 매듭 바깥에서 선형인 3차 스플라인 — 꼬리가 안정, 자유도 K | B709–B711 |
 | 평활 스플라인 (smoothing spline) | RSS + λ∫g″(t)²dt 최소화 — 모든 xᵢ에 매듭, 매끄러움은 λ로 조절 | B712–B714, 녹음 55:05 |
-| 유효 자유도 df_λ | tr(S_λ) = Σᵢ{S_λ}ᵢᵢ — λ가 커질수록 n에서 2로 | B713 |
+| 유효 자유도 df_λ | tr(S_λ) = Σᵢ{S_λ}ᵢᵢ — λ가 커질수록 n에서 2로 | B713, 교재 p.278 |
 | 국소회귀 (local regression, loess)와 span | 목표점 근처만 가중해 선형 적합을 반복 — span s = k/n이 조절모수 | B715 |
 | 일반화 가법 모형 (GAM)과 역적합 (backfitting) | 변수별 비선형 함수의 합. `s()`·`lo()` 항은 하나씩 번갈아 다시 맞추는 역적합으로 적합, 로지스틱 GAM도 가능 | B716–B718 |
 

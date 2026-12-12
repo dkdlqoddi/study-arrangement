@@ -1,88 +1,14 @@
 <!-- 자동 생성 파일: tools/convert_sources.py 가 원본에서 변환. 직접 수정하지 말고 원본/스크립트를 고치세요. -->
-# 13차시 학습자료 (HTML 학습자료 변환본) (3/7)
+# 13차시 학습자료 (HTML 학습자료 변환본) (3/6)
 
-> 원본: `machine_learning_for_health_science/20261202/20261202_study_guide.html` · 변환 방식: html-guide · 생성일: 2026-12-12 · 수식 585개 · 객관식 49문항 · 플래시카드 56장
-> ⚠️ HTML 자습 자료를 Markdown으로 옮긴 것입니다. 슬라이드·칠판·필기 이미지는 빠졌고 그림 설명만 남겼습니다. 녹음 전사 원문은 비공개로 분리했습니다. 'Claude 해설·정리·출제'와 '(Claude 보충)'은 AI가 쓴 설명입니다(교수님 말씀 아님).
+> 원본: `machine_learning_for_health_science/20261202/20261202_study_guide.html` · 변환 방식: html-guide · 생성일: 2026-12-12 · 수식 522개 · 객관식 49문항 · 플래시카드 56장
+> ⚠️ HTML 자습 자료를 Markdown으로 옮긴 것입니다. 슬라이드·칠판·필기 이미지는 빠졌고 그림 설명만 남겼습니다. 'Claude 해설·정리·출제'와 '(Claude 보충)'은 AI가 쓴 설명입니다(교수님 말씀 아님).
 > [◀ 이전 부분](study_guide_summary_part02.md) · [다음 부분 ▶](study_guide_summary_part04.md) · [주차 인덱스](README.md) · [전체 인덱스](../../INDEX.md)
 
 ---
-#### 11.9 Cox 결과 해석: BrainCancer · Publication · R 출력 (slides 35–40, 48)
-
-📑 핸드아웃 slides 35–40, 48 · 7장 · 클릭하면 크게 보기
-
-##### BrainCancer (slide 35)
-
-|  | Coefficient | Std. error | z | p-value | eβ (HR) |
-| --- | --- | --- | --- | --- | --- |
-| `sex[Male]` | 0.18 | 0.36 | 0.51 | 0.61 | 1.20 |
-| `diagnosis[LG Glioma]` | 0.92 | 0.64 | 1.43 | 0.15 | 2.51 |
-| `diagnosis[HG Glioma]` | 2.15 | 0.45 | 4.78 | 0.00 | 8.58 |
-| `diagnosis[Other]` | 0.89 | 0.66 | 1.35 | 0.18 | 2.44 |
-| `loc[Supratentorial]` | 0.44 | 0.70 | 0.63 | 0.53 | 1.55 |
-| `ki` | −0.05 | 0.02 | −3.00 | <0.01 | 0.95 |
-| `gtv` | 0.03 | 0.02 | 1.54 | 0.12 | 1.03 |
-| `stereo[SRT]` | 0.18 | 0.60 | 0.30 | 0.77 | 1.20 |
-
-- **ki**: Karnofsky index 1 증가 → 순간 사망 위험이 $\exp(-0.05)=0.95$배 (약 5% 감소). 즉 ki가 높을수록 어느 시점에서든 사망 위험이 낮다. 매우 유의(p=0.0027).
-- **HG glioma**: 기준범주(meningioma) 대비 hazard가 $e^{2.15}\approx8.6$배 (나머지 변수 고정).
-- (마지막 열 HR은 학습용으로 계산해 넣은 값입니다.)
-
-**📝 내 노트 (slide 35 뒤)**
-
-Cox 모델 돌리면 나오는 형태. 실제 해석은 여기다 exponential을 취해서 나옴. index가 1 score 증가 → (위험 감소). 그 시점까지 살았을 때 다음 시점까지 살 확률, 그런 것들이.
-
-##### Publication 데이터 (slides 36–40)
-
-- NHLBI 지원 임상시험 244건의 **논문 출판까지 걸린 시간**(개월). 156건만 연구기간 중 출판, 나머지 censored. 공변량: `clinend`(임상 endpoint), `multi`(다기관), `mech`(NIH 내 funding 방식), `sampsize`, `budget`, `impact`(인용 수 관련), `posres`(positive/유의한 결과).
-- 여기서 "사건" = 출판. **hazard가 크다 = 더 빨리 출판**된다.
-- `posres`로 나눈 KM 곡선: 약간의 차이, **log-rank p = 0.36** (인상적이지 않음).
-- 모든 변수를 넣은 Cox: `posres[Yes]` β=0.55 (SE 0.18, z=3.02, p≈0.00) → 다른 공변량을 고정했을 때 positive 결과 연구의 출판 "hazard"가 $e^{0.55}\approx$ **1.74배**. `impact` β=0.06 (z=8.23)도 매우 유의.
-- 다른 변수를 보정한 **adjusted survival curves**(baseline hazard 추정 + 다른 변수는 평균값, `mech`는 최빈범주 R01)에서는 positive vs negative 차이가 뚜렷 — *"What has happened?"* → 단변량(log-rank)에서는 다른 변수들(특히 impact 등)의 영향에 효과가 가려져 있었고, **다변량 보정 후** 드러난 것.
-
-**📝 내 노트 (slides 36–39 뒤)**
-
-저널에 publication될 때까지의 시간 — 몇 년 만에 실리냐. 요새는 이런 주제가 중요하다, 주제만 잘 잡으면 서바이벌 모델. end point를 뭘로 잡았냐, 기관 간의 승인(행정적으로 버거운 일), 어디서 fund를 받았냐, 예산, 트라이얼의 결과가 유의했냐. Result가 positive하면 대략 1.74 — Hazard가 높으면 출간이 빠름, **출간 가능성이 당겨졌다**는 것. 함수 2~3개로 모든 분석 진행 가능.
-
-##### R 출력 읽기 (교수님 추가 slide 48)
-
-```
-> fit.cox <- coxph(Surv(time, status) ~ sex)
-> summary(fit.cox)
-  n= 88, number of events= 35
-          coef exp(coef) se(coef)     z Pr(>|z|)
-sexMale 0.4077    1.5033   0.3420 1.192    0.233
-
-        exp(coef) exp(-coef) lower .95 upper .95
-sexMale     1.503     0.6652     0.769     2.939
-
-Concordance= 0.565  (se = 0.045 )
-Likelihood ratio test= 1.44  on 1 df,   p=0.23
-Wald test            = 1.42  on 1 df,   p=0.233
-Score (logrank) test = 1.44  on 1 df,   p=0.23
-```
-
-- `exp(coef)=1.503`: 남성의 hazard가 여성의 1.5배 — 그러나 95% CI(0.769, 2.939)가 **1을 포함** → 유의하지 않음(p=0.233).
-- CI = $\exp(\hat\beta\pm1.96\,\mathrm{SE})=\exp(0.4077\pm1.96\times0.342)=(e^{-0.263},e^{1.078})=(0.769,\,2.939)$.
-- Wald 통계량 1.42 = $z^2=1.192^2$. LRT 1.44 ≈ Wald 1.42 ≈ Score 1.44 → **세 검정이 거의 같은 값**(점근적 동치), 그리고 **Score = log-rank**.
-- `Concordance=0.565` = 이 모형의 C-index (11.11 참고).
-
-**💡 R 함수 정리**
-
-`survfit(Surv(time,status) ~ sex)` → KM 곡선 · `survdiff(Surv(time,status) ~ sex)` → log-rank 검정 · `coxph(Surv(time,status) ~ ...)` → Cox PH · `glmnet(x, y, family="cox")` → 정규화 Cox. (Python: `scikit-survival`)
-
-**🎓 교수님 강조 — 녹음③ 11:02–20:47 (20:50~)**
-
-- Cox 모형에는 **intercept가 없다** — $h_0(t)$에 흡수되어 있다. “intercept 안 나왔다고 모니터 긁어 봤자 더 보이는 거 없습니다.”
-- **동점(ties)**은 데이터 해상도의 문제(월·분기 단위 기록 → 한 시점에 여러 명 사망). coxph 옵션: Breslow(가장 거친 근사·가장 빠름) · **Efron(중간·기본값)** · exact(가장 정확·느림). “Efron이 디폴트인 거 충분하다. 논문에서도 무방합니다.” 교수님은 Efron과 exact를 항상 둘 다 돌려 보는데 크게 벌어진 적이 없었고, Breslow는 동시 사망이 많으면 근사가 나빠져 “추천하기 좀 어렵습니다.”
-- 교수님 질문 **“여러 명이 동시에 죽으면 그 시점의 likelihood는 어떻게 만들까요?”** → A가 먼저·B가 다음, B가 먼저·A가 다음 — 가능한 순서의 확률을 모두 더한다(exact). 10명이 동시에 죽으면 10! 개의 항 → 그래서 근사가 필요하다.
-- baseline hazard는 β와 함께 **Breslow estimator**로 이미 계산되어 있다 → $\hat S(t\mid x)$를 유도할 수 있고, survival curve로 보고하려는 (인과추론) 사람들에게 매우 중요한 루트.
-- BrainCancer: ki의 $e^{-0.05}=0.95$ — Karnofsky 점수(0 = 사망 … 100 = 완전 정상)가 1점 오르면 hazard가 약 5% 줄어든다.
-- Publication 데이터, 교수님 질문 **“여기서 제일 중요한 변수는 뭘까요?”** → **posres**(결과가 유의했나): 유의하면 확 당겨서 출간, 아니면 지연. $e^{0.55}\approx1.74$ — 여기서는 사건이 **출간**이라 hazard가 큰 게 좋은 것(더 빨리 출간). 사망이 아닌 사건에서는 HR의 방향 해석에 주의!
-- R survival 패키지: `Surv` 객체 + `coxph` + `survfit` — “함수 2–3개로 이 모든 분석을 다 진행할 수 있습니다.”
-
 #### 11.10 Cox 모형의 축소추정(shrinkage) (slides 41–42, 49–50)
 
-📑 핸드아웃 slides 41–42, 49–50 · 4장 · 클릭하면 크게 보기
+📑 핸드아웃 slides 41–42, 49–50
 
 $$
 \underset{\beta}{\text{minimize}}\quad -\log\left(\prod_{i:\delta_i=1}\frac{\exp\big(\sum_{j=1}^{p}x_{ij}\beta_j\big)}{\sum_{i':y_{i'}\ge y_i}\exp\big(\sum_{j=1}^{p}x_{i'j}\beta_j\big)}\right)+\lambda P(\beta)
@@ -117,7 +43,7 @@ Cox lasso·ridge = partial likelihood 뒤에 penalty를 붙인 것 (loss로 쓰�
 
 #### 11.11 모형 평가: 위험군 분류와 C-index (slides 43–45, 50)
 
-📑 핸드아웃 slides 43–45, 50 · 4장 · 클릭하면 크게 보기
+📑 핸드아웃 slides 43–45, 50
 
 ##### 방법 1 — 위험군(risk group)으로 나눠 KM 비교 (Fig 11.8)
 
@@ -162,7 +88,7 @@ partial likelihood 값으로도 좋은/나쁜 모델을 가를 수는 있지만 
 
 #### 11.12 추가 주제와 머신러닝 확장 (slides 46–47, 51–52)
 
-📑 핸드아웃 slides 46–47, 51–52 · 4장 · 클릭하면 크게 보기
+📑 핸드아웃 slides 46–47, 51–52
 
 - 다른 censoring: left, interval censoring.
 - **시간 척도(time scale)** 선택: 달력 시간? 진단 후 시간? 나이?
@@ -192,7 +118,7 @@ CHAPTER 13 · HANDOUT Ch13_MultipleTesting.pdf (39 slides)
 
 #### 13.1 가설검정 빠른 복습 (slides 2–9)
 
-📑 핸드아웃 slides 2–9 · 8장 · 클릭하면 크게 보기
+📑 핸드아웃 slides 2–9
 
 가설검정은 "예/아니오" 질문에 답한다: 회귀계수 $\beta_j=0$인가? 처치군과 대조군 쥐의 기대 혈압이 같은가?
 
@@ -222,7 +148,7 @@ CHAPTER 13 · HANDOUT Ch13_MultipleTesting.pdf (39 slides)
 
 #### 13.2 다중검정의 문제와 FWER (slides 10–14)
 
-📑 핸드아웃 slides 10–14 · 5장 · 클릭하면 크게 보기
+📑 핸드아웃 slides 10–14
 
 - **동전 사고실험**: 공정한 동전을 10번 던지면 p-value는 작지 않다. 그런데 공정한 동전 **1,024개**를 각각 10번씩 던지면 평균적으로 1개는 10번 모두 뒷면($1024\times2^{-10}=1$) → 그 동전의 p-value는 0.002 미만 → 공정한데도 $H_0$ 기각! **가설을 많이 검정하면 우연히 아주 작은 p-value가 거의 확실히 나온다.**
 - m개의 귀무가설이 모두 참이고 p < 0.01이면 기각하면 → 약 $0.01\times m$개를 잘못 기각. m = 10,000이면 **100개의 false positive**!
@@ -245,7 +171,7 @@ $$
 
 **Family-wise error rate**: m개의 검정에서 **적어도 하나의** Type I error를 범할 확률.
 
-📈 FWER = 1 − (1 − α)m 곡선
+📈 FWER = 1 − (1 − α)^m 곡선
 
 m 직접 입력
 
@@ -258,13 +184,13 @@ p<0.05로 이런 가설 검정을 동시에 1000개를 한다 — 그러면 각�
 **🎓 교수님 강조 — 녹음③ 37:56–41:46 (21:17~)**
 
 - 가설 하나를 볼 때는 문제가 없지만, 여러 가설을 동시에 p < 0.05로 이진 판정하면 문제가 된다.
-- 결과표(m, R, V, S, U, W, m0) — 교수님 질문 **“V하고 S는 볼 수 있다? 없다?”** → **없다**. 어느 가설이 진짜 귀무인지 모르니 우리가 아는 건 R과 m − R뿐.
+- 결과표(m, R, V, S, U, W, m_0) — 교수님 질문 **“V하고 S는 볼 수 있다? 없다?”** → **없다**. 어느 가설이 진짜 귀무인지 모르니 우리가 아는 건 R과 m − R뿐.
 - Type I error = “무죄인 사람에게 감옥 보내는 거”, Type II = 유죄인데 석방. α = 0.05는 “귀무가설이 맞을 때 100번 중에 5번 틀리는 거 봐줄게”.
 - 100개를 각각 0.05로 검정하면 하나라도 틀릴 확률이 거의 1 — “무조건 하나는 뭔가 틀렸을 거예요” → 개별이 아니라 **집단적인 error control**: 역사적으로 먼저 나온 **FWER** = P(V ≥ 1) (하나라도 잘못 기각할 확률), 그리고 FDR.
 
 #### 13.3 Bonferroni 보정 (slides 15–17)
 
-📑 핸드아웃 slides 15–17 · 3장 · 클릭하면 크게 보기
+📑 핸드아웃 slides 15–17
 
 $$
 \mathrm{FWER}=\Pr\Big(\bigcup_{j=1}^{m}A_j\Big)\le\sum_{j=1}^{m}\Pr(A_j)\le\sum_{j=1}^{m}\frac{\alpha}{m}=m\times\frac{\alpha}{m}=\alpha
@@ -298,7 +224,7 @@ $A_j$ = j번째 귀무가설을 잘못 기각하는 사건. **p-value가 α/m보
 
 #### 13.4 Holm의 방법 (slides 18–23)
 
-📑 핸드아웃 slides 18–23 · 6장 · 클릭하면 크게 보기
+📑 핸드아웃 slides 18–23
 
 1. m개 귀무가설의 p-value $p_1,\dots,p_m$ 계산.
 2. 오름차순 정렬: $p_{(1)}\le p_{(2)}\le\dots\le p_{(m)}$.
@@ -325,7 +251,7 @@ Bonferroni는 단순(α/m 하나), Holm은 약간 복잡하지만 **FWER을 통�
 
 #### 13.5 FDR과 Benjamini–Hochberg 절차 (slides 24–28)
 
-📑 핸드아웃 slides 24–28 · 5장 · 클릭하면 크게 보기
+📑 핸드아웃 slides 24–28
 
 $$
 \mathrm{FDR}=E\Big(\frac{V}{R}\Big)=E\Big(\frac{\text{number of false rejections}}{\text{total number of rejections}}\Big)\qquad(R=0\text{이면 }V/R=0)
@@ -382,7 +308,7 @@ p-value들 (쉼표/공백 구분)
 
 #### 13.6 Re-sampling (permutation) p-value (slides 29–34)
 
-📑 핸드아웃 slides 29–34 · 6장 · 클릭하면 크게 보기
+📑 핸드아웃 slides 29–34
 
 지금까지는 $H_0$ 하에서 검정통계량 T의 분포(예: N(0,1))를 안다고 가정했다. **이론적 귀무분포를 모르면?** (예: $n_X, n_Y$가 작아 t-통계량의 분포를 모름) → **permutation / re-sampling**.
 
@@ -399,7 +325,7 @@ p-value들 (쉼표/공백 구분)
 
 #### 13.7 연구 사례: 고차원 데이터의 발견과 재현성 (slides 35–39)
 
-📑 핸드아웃 slides 35–39 · 5장 · 클릭하면 크게 보기
+📑 핸드아웃 slides 35–39
 
 - **Estimating the number of true discoveries in genome-wide association studies** (Statistics in Medicine, 2011): 상위 SNP들 중 진짜 연관된 것의 수(TDN, true discovery number)를 신뢰하한과 함께 추정하는 모형-무관(model-free) 절차. 귀무 상황(연관 SNP 없음)과 비귀무 상황(10개 연관) 시뮬레이션, AMD 데이터 적용.
 - **Nonparametric estimation of the rediscovery rate** (Statistics in Medicine, 2016): **RDR**(rediscovery rate) = 한 연구에서 유의한 발견 중 검증(validation) 연구에서 재현될 것으로 기대되는 비율, 검증연구의 FDR(vFDR). RDR과 FDR의 연결이 **"FDR이 낮아도 유의한 결과의 재현이 어려울 수 있는 이유"**를 설명.
@@ -432,3 +358,135 @@ Ch10 딥러닝 → Ch11 생존분석 → Ch13 다중검정 (비지도 학습 Ch1
 다음 주 = **조별 프로젝트 발표**, 그다음 주 = **기말고사** (같은 요일이면 12/9, 12/16).
 
 각 절 끝의 **🎓 교수님 강조** 상자에 녹음 위치(예: 녹음① 37:15)를 달아 두었습니다. Ch13은 강의 시간이 약 13분으로 짧았고 교수님이 “FDR과 FWER 정도의 개념”을 핵심으로 정리했으니, Holm·permutation·연구 사례는 핸드아웃으로 보충하세요.
+
+#### 강의 타임라인
+
+시각 = 녹음 시작 시각 + 녹음 안의 위치(분:초), 분 단위 반올림. 오른쪽 링크로 본문 해당 절로 이동합니다.
+
+18:33 · 녹음① 00:02
+
+**오늘 계획 · 딥러닝 복습** — 비지도 학습을 제외하고 책을 다 커버할 계획 — 오늘은 10·11·13장, “오늘 일단 달려야 될 것 같고”. 오늘의 딥러닝은 생성형 AI가 아닌 **supervised learning의 딥러닝**: 설명변수를 스스로 만들고 마지막은 선형모형, 비선형 g가 핵심. 10.1
+
+18:40 · 녹음① 06:35
+
+**MNIST** — 결국 loss function을 minimize — “새로운 건 없다”. 정규화로 test error 1.8%, 사람 수준과의 비교. 10.2
+
+18:44 · 녹음① 11:30
+
+**CNN** — convolution + pooling, 필터도 학습되는 파라미터, max pooling의 위치 불변성, data augmentation, Vision Transformer까지. 10.3
+
+18:54 · 녹음① 20:35
+
+**RNN · 문서 분류** — hidden state가 앞의 정보를 넘겨주는 구조. “RNN은 많이 죽어 있다” → attention·transformer. 시계열 예측(10.5)은 생략. 10.4 10.5
+
+19:02 · 녹음① 29:00
+
+**언제 딥러닝을 쓰나** — SNR이 높고 데이터가 클 때. 엑셀 같은 tabular 데이터에서는 아직 전통 모형과 접전. 10.6
+
+19:06 · 녹음① 32:54
+
+**신경망 적합** — 비볼록 → 시작점과 learning rate가 중요, chain rule(backprop), 기울기 소실 → skip connection. 10.7
+
+19:10 · 녹음① 37:15
+
+**정규화 요령** — early stopping = ridge 효과(증명 가능), slow learning, minibatch·epoch, 입력 noise = ridge, augmentation. 10.8
+
+19:13 · 녹음① 39:49
+
+**Double descent · 실습 환경** — 학기 초 내용과 연결, R vs Python, ISLP lab 추천, LLM에게 잘 묻는 법. 10.9
+
+19:16 · 녹음① 42:42
+
+**Ch11 시작** — “단일 모델 가운데 의료보건 영역에서 가장 중요한 게 뭐냐 — survival.” 실제 연구에서 가장 어려운 것은 time zero·outcome·노출의 정의. 11.1
+
+19:22 · 녹음① 48:39
+
+**(Y, δ) — outcome이 2차원** — 숫자 “3+”의 의미, 제품 수명과 가속 수명 실험(타이어·형광등), left·interval censoring. 11.2
+
+19:29 – 19:42
+
+☕ 휴식
+
+19:42 · 녹음② 00:00
+
+**censoring의 종류와 가정** — 행정적 vs 자발적 censoring. KM·log-rank·Cox 모두 non-informative censoring 가정 위에 있다. 11.2
+
+19:46 · 녹음② 04:14
+
+**S(t) = 1 − CDF** — “새로운 건 없습니다.” 11.3
+
+19:48 · 녹음② 05:42
+
+**Kaplan–Meier** — BrainCancer(ki = Karnofsky), 1958년 공동 논문 일화, 5명 예제 손계산, censoring은 떨어지는 폭에만 영향, Greenwood 신뢰구간. 11.4
+
+19:54 · 녹음② 12:14
+
+**Log-rank test** — “t-test의 survival 버전.” 사건 시점마다 2×2 표, 기댓값 = 합친 사망률 × 그룹 1의 at-risk 수, 표준화 → N(0, 1). 11.5
+
+20:02 · 녹음② 20:24
+
+**검정 3대장** — “저는 log-rank를 따로 안 해요” — Cox의 score test와 정확히 같다. 질문: 가설검정 세 종류를 다 아나요? 11.6
+
+20:05 · 녹음② 22:26
+
+**Cox PH 모형** — 평균 대신 hazard에 회귀(1972). hazard는 “양보할 수 없는” 개념, ‘위험률’ 번역 주의, HR = e^β, PH 가정, semi-parametric. 11.3 11.7
+
+20:17 · 녹음② 35:03
+
+**Hazard ratio 논쟁** — HR은 인과 효과의 측도가 아니다 → survival curve로 비교하자는 흐름. AFT·암종별 모형 — “Cox는 원형”. 11.7
+
+20:21 · 녹음② 38:27
+
+**교차하는 생존곡선** — PH 위배의 대표 증상. 질문: “그럼 저렇게 생기면?” → log-rank는 상쇄되어 기각하지 못한다. 11.5
+
+20:24 · 녹음② 41:36
+
+**Partial likelihood** — censoring 때문에 squared error를 쓸 수 없다 → “누가 죽었는지”의 조건부 확률을 곱한다, h_0 소거. 11.8
+
+20:28 · 녹음② 46:18
+
+**휴식 전 숙제** — Cox lasso는 어떻게? LOOCV는? random survival forest·boosting은 무엇을 최적화하나? 11.10 11.12
+
+20:32 – 20:42
+
+☕ 휴식
+
+20:42 · 녹음③ 03:10
+
+**Ch11 마무리 ① — loss로서의 partial likelihood** — censored 데이터의 prediction·평가가 핵심 문제. PL = survival의 loss function, martingale 이론, “공짜일까요?” → Weibull과의 trade-off. 11.8
+
+20:50 · 녹음③ 11:02
+
+**Ch11 마무리 ② — R 출력 읽기** — intercept 없음, ties(Breslow·Efron·exact), Breslow estimator, ki의 HR 0.95, Publication의 posres(HR 1.74). 11.9
+
+21:00 · 녹음③ 20:47
+
+**Cox 정규화** — partial likelihood + penalty(부호 뒤집어 loss로), λ는 CV — 단 LOOCV 불가, fold마다 사건이 충분해야. 11.10
+
+21:02 · 녹음③ 22:17
+
+**C-index** — PL 크기는 해석이 어려워 별도 지표 → Harrell’s C-index(AUC의 survival 확장), censoring 쌍 처리, 최근 Uno’s C-index로의 이동. 큰 그림: loss = PL + regularization, 평가 = C-index. 11.11
+
+21:07 · 녹음③ 28:04
+
+**“맛보기” 너머** — time scale(나이), time-dependent covariate, 질문: 이식군 vs 비이식군 비교의 문제 → immortal time bias. RSF·boosting·DeepSurv. 11.12
+
+21:14 · 녹음③ 35:06
+
+**Ch13 시작 — p-value와 귀무분포** — “이질적인 챕터”. 질문: p-value를 구하는 분포의 이름은? bootstrap 꼬리 확률은 “100% 틀린” 방법 → permutation. 13.1 13.6
+
+21:17 · 녹음③ 37:56
+
+**다중검정의 문제 · FWER** — 결과표에서 V, S는 관측 불가. Type I = 무죄인 사람을 감옥에. 100개 검정이면 하나라도 틀릴 확률 ≈ 1 → 집단적 error control. 13.2
+
+21:21 · 녹음③ 41:46
+
+**Bonferroni** — p × m < 0.05 ⟺ p < 0.05/m. 너무 보수적 — 유전체 연구(수만~수억 개 검정)에서 “다 날아간다”. 13.3
+
+21:23 · 녹음③ 44:09
+
+**FDR · Benjamini–Hochberg** — 기각한 것 중 틀린 비율을 q 이하로. 역사: FWER → FDR → 재현성 문제로 다시 FWER → 합의 p < 5×10⁻⁸. 13.5
+
+21:27 · 녹음③ 47:37
+
+**마무리 · 공지** — “필요한 얘기는 FDR과 FWER 정도의 개념.” 재현성 측도(13.7). **다음 주 조별 프로젝트 발표, 그다음 주 기말고사.** 13.7

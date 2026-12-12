@@ -5,6 +5,14 @@
 > [◀ 이전 부분](key_points_part01.md) · [다음 부분 ▶](key_points_part03.md) · [주차 인덱스](../../INDEX.md) · [전체 인덱스](../../INDEX.md)
 
 ---
+## 6차시 (2026-10-07) — 분류기 성능 심화(c-통계량=AUC 증명·discrimination vs calibration·PPV/NPV) · Naive Bayes 재정리 · Bootstrap(원리·CI·회귀·OOB) · Cross-Validation 시작(검증셋·k-fold·LOOCV)
+
+_출처: [study_guide_summary_part01.md](../week06_20261007/study_guide_summary_part01.md) · [주차 인덱스](../week06_20261007/README.md)_
+
+### 5. 교수님이 강조한 포인트 (녹음 기반)
+
+녹음 3개(총 140분)에서 교수님이 반복·강조했거나 학생에게 직접 물은 것, 그리고 시험·평가·과제에 관한 발언을 모았다. 시각은 각 녹음 파일 기준 mm:ss. 받아쓰기 전문은 강의 폴더의 20261007-k 받아쓰기(자동).txt .
+
 #### 5-0. 시험·평가·과제 관련 발언 (가장 먼저 볼 것)
 
 | 녹음 시각 | 발언 | 비고 |

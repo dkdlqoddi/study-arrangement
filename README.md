@@ -23,7 +23,7 @@
 | [기말 프롬프트 북](docs/compiled/final_prompt_book.md) | 세션 설정 P0, 유형별 템플릿 P1~P9(P8 면접관 모드), 질문별 한 줄 프롬프트 F1~F45, 스플라인·GAM·PCR/PLS·트리·SVM·생존분석·다중검정 코드 프롬프트(튜닝 격자 끝·표준화·seed 점검 내장), AI 사용 리포트 템플릿 | AI 허용 시험이면 시작 직후 P0, 이후 복붙 |
 | [기말 채점표·모의고사](docs/compiled/final_rubric.md) | 서술 10점 기준·감점 항목, 면담 답변 평가 5항목, ChatGPT 답 신뢰도 점검, 모의고사 A(이론 100점)·B(AI 실습 50점)·모의 면담 C(5문항), 채점 프롬프트 | 연습 답안 채점, AI 답 검증, 면담 리허설 |
 
-**형식별로 쓰는 순서** — 면담: 면담 대비 문서의 A급 주제를 소리 내어 2분씩 → 예상 질문의 '면담 꼬리 질문'에 바로 답해 보기 → 채점표 7절 모의 면담 C를 ChatGPT 면접관(프롬프트 북 P8)과. AI 허용 필기: 프롬프트 북 P0 → 문제에 맞는 F 번호 한 줄 프롬프트 → 답을 예상 질문의 답안 핵심과 대조 → AI 사용 리포트. AI 없는 필기: 예상 질문의 유도·계산 문항(PCA 라그랑주, 3차 스플라인 모수 수, Gini, 배깅 분산, 커널 내적, KM, Bonferroni·Holm·BH)을 손으로 → 모의고사 A.
+**형식별로 쓰는 순서** — 면담: 면담 대비 문서에서 「기말 예상 질문」 A급과 같은 주제를 소리 내어 2분씩 → 예상 질문의 '면담 꼬리 질문'에 바로 답해 보기 → 채점표 7절 모의 면담 C를 ChatGPT 면접관(프롬프트 북 P8)과. AI 허용 필기: 프롬프트 북 P0 → 문제에 맞는 F 번호 한 줄 프롬프트 → 답을 예상 질문의 답안 핵심과 대조 → AI 사용 리포트. AI 없는 필기: 예상 질문의 유도·계산 문항(PCA 라그랑주, 3차 스플라인 모수 수, Gini, 배깅 분산, 커널 내적, KM, Bonferroni·Holm·BH)을 손으로 → 모의고사 A.
 
 AI 허용 시험이면 시작 직후 ChatGPT에 한 번 보내는 기말 **세션 설정 프롬프트(P0)**:
 
@@ -32,11 +32,11 @@ AI 허용 시험이면 시작 직후 ChatGPT에 한 번 보내는 기말 **세�
 허브: https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/llms.txt
 답변 규칙
 1. 한국어. 순서는 결론 → 목적함수(무엇을 최소화·최대화하나, 조절모수)와 그 이유 → 근거(식·유도·숫자) → 수업에서 강조한 표현(교수님 말 인용) → 한계·가정 → 출처("N차시 §x.y", 10차시는 "10차시 「슬라이드 제목」").
-2. 자료에 없는 내용은 "자료에 없음"이라고 말하고, 일반 지식으로 보충하면 문장 앞에 [일반]을 붙여.
+2. 자료에 없는 내용은 "자료에 없음"이라고 말하고, 일반 지식으로 보충하면 문장 앞에 [일반]을 붙여(허브의 '추측하지 말 것'보다 이 규칙이 우선).
 3. 유도 문제는 가정 → 식 → 단계별 전개 → 결과 → 극한·특수 경우 검산(λ = 0, λ → ∞ 등) 순서로, 계산 문제(KM, Bonferroni·Holm·BH, Gini, 커널)는 중간값 표까지 보여 줘.
 4. 코드를 쓸 때는 (a) 방법과 손실·벌점 명시 (b) 조절모수마다 넓은 격자와 CV 곡선, 최적값이 격자 끝이면 범위를 넓혀 재실행 (c) 표준화 여부(SVM·신경망·PCR/PLS·라쏘) (d) seed·fold 고정 (e) 패키지 기본값과 모수 방향(e1071 cost는 ISLR의 C와 반대) (f) 생존분석은 δ(사건 = 1) 코딩과 PH 가정 점검을 넣고, 출력 끝에 이 항목들을 확인했다고 적어.
-5. 내가 "채점:"으로 시작하면 채점표 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_rubric.md 의 기준으로 10점 만점 채점하고 빠진 포인트를 알려 줘.
-6. 내가 "면접관:"으로 시작하면 면담 대비 문서 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_interview.md 처럼 교수님 입장에서 질문을 하나씩 하고, 내 답에 꼬리 질문을 이어 간 뒤 끝에 평가해 줘.
+5. 내가 "채점:"으로 시작하면 채점표 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_rubric_part01.md (1~4절)의 기준으로 10점 만점 채점하고 빠진 포인트를 알려 줘.
+6. 내가 "면접관:"으로 시작하면 면담 대비 문서 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_interview_part01.md · https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_interview_part02.md 처럼 교수님 입장에서 질문을 하나씩 하고, 내 답에 꼬리 질문을 이어 간 뒤 끝에 평가해 줘.
 준비됐으면 허브의 「시험 모드」 절을 3줄로 요약해 줘.
 ```
 

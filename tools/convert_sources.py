@@ -243,6 +243,10 @@ WEEKS = [
         exam_focus="Lagrange multiplier(\"평생 써먹을 테크닉\") → w = Σαᵢyᵢxᵢ, 해가 내적에만 의존 → 커널 트릭 · KKT: support vector만 αᵢ > 0 · p = 2, d = 2 다항 커널 = 6차원 φ의 내적 · SVM = hinge loss + ridge penalty · 딥러닝 = 설명변수를 스스로 만드는 회귀, 모수 ≫ 표본 → regularization · dropout·입력 잡음의 기댓값 = ridge penalty(증명) · \"Regularization이 현 시점에서 가장 중요한 키워드\"",
         exam_label="2026-12-16 기말고사 대비 — 형식은 ETL 공지 확인",
         summary_html="20261125_학습자료.html",
+        # 원본 학습자료의 명백한 오기를 공개 변환본에서 고친다(원문은 그대로, [정정] 표시). (원문, 고친 글) — 원문이 정확히 한 번 나와야 한다
+        errata=[("SVC의 budget C가 큼 (C와 λ는 반대 방향).",
+                 "SVC의 budget C가 큼 (C와 λ는 같은 방향 — λ와 반대인 것은 소프트웨어 cost = 1/(2λ)). "
+                 "[정정: 원문은 '(C와 λ는 반대 방향)'으로 적혀 있으나 바로 앞 문장과 모순되는 오기 — 저장소 변환본에서 고침]")],
         compiled_keywords={"overviews.md": ["오늘 수업의 큰 그림"], "summary_tables.md": ["한 장 요약 노트"], "key_points.md": ["교수님이 강조한 것"],
                            "exam_questions.md": ["서술형 예상문제", "계산 문제", "객관식 퀴즈"], "glossary.md": ["플래시카드"]},
     ),
@@ -442,15 +446,37 @@ def transcript_to_md(path: Path) -> tuple[str, dict]:
 # ---------------------------------------------------------------------------
 # 분할 + 저장
 # ---------------------------------------------------------------------------
+_HEAD_RE = re.compile(r"^(#{2,6}) ")
+
+
+def _orphan_heading(seg: str, nxt: str) -> bool:
+    """seg 가 '제목 + 200자 미만 도입문'으로 끝나고 nxt 가 그보다 깊은 제목(하위 절)으로 시작하면 True.
+    본문이 아예 없는 제목으로 끝나면 다음 제목의 단계와 상관없이 True(HTML 원본은 부록 제목과 하위 제목이 같은 단계이기도 하다)."""
+    lines = seg.splitlines()
+    heads = [(i, len(m.group(1))) for i, ln in enumerate(lines) if (m := _HEAD_RE.match(ln))]
+    if not heads:
+        return False
+    i, lvl = heads[-1]
+    body = "".join(ln.strip() for ln in lines[i + 1:])
+    first = next((ln for ln in nxt.splitlines() if ln.strip()), "")
+    m = _HEAD_RE.match(first)
+    return m is not None and (not body or (len(body) < 200 and len(m.group(1)) > lvl))
+
+
 def split_md(md: str, max_tokens: int) -> list[str]:
     if tokens(md) <= max_tokens:
         return [md]
-    # 제목 경계로 세그먼트화 (## 우선, 부족하면 ###)
+    # 제목 경계로 세그먼트화 (## 우선, 부족하면 ###, ####). 그 단계보다 상위 제목도 경계로 삼는다 —
+    # 아니면 "### 6. 큰 절" 제목이 앞 소절 끝에 붙어, 하위 절은 다음 파트로 가고 앞 파트 끝에 제목만 남는다.
     for level in ("## ", "### ", "#### "):
+        bound = re.compile(r"^#{2,%d} " % (len(level) - 1))
         segs: list[str] = []
         cur: list[str] = []
+        in_code = False
         for ln in md.splitlines(keepends=True):
-            if ln.startswith(level) and cur:
+            if ln.lstrip().startswith("```"):
+                in_code = not in_code
+            if not in_code and bound.match(ln) and cur:
                 segs.append("".join(cur))
                 cur = []
             cur.append(ln)
@@ -473,10 +499,17 @@ def split_md(md: str, max_tokens: int) -> list[str]:
             chunk += p
         if chunk.strip():
             fine.append(chunk)
+    # 제목과 짧은 도입문뿐이고 바로 다음 세그먼트가 그 하위 절이면 둘을 붙인다(파트 끝에 제목만 남지 않게)
+    glued: list[str] = []
+    for s in fine:
+        if glued and _orphan_heading(glued[-1], s) and tokens(glued[-1] + s) <= max_tokens:
+            glued[-1] += s
+        else:
+            glued.append(s)
     # 세그먼트를 max_tokens 이하로 묶기
     parts: list[str] = []
     cur_txt = ""
-    for s in fine:
+    for s in glued:
         if cur_txt and tokens(cur_txt + s) > max_tokens:
             parts.append(cur_txt)
             cur_txt = ""
@@ -514,6 +547,17 @@ def scrub_pii(text: str) -> str:
         # 띄어쓰기 복원 과정에서 이름이 '홍 길 동'처럼 갈라질 수 있으므로 음절 사이 공백을 허용해 치환
         text = re.sub(r"\s*".join(map(re.escape, src)), dst, text)
     return text
+
+
+def apply_errata(body: str, errata: list[tuple[str, str]], week: int) -> str:
+    """WEEKS[n]["errata"] 의 (원문, 고친 글)을 공개 본문에 적용. 원문이 정확히 한 번 나오지 않으면 변환을 멈춘다
+    (원본이 바뀌어 정정이 조용히 빠지거나 엉뚱한 곳에 들어가지 않게)."""
+    for old, new in errata:
+        n = body.count(old)
+        if n != 1:
+            sys.exit(f"오류: {week}차시 정오표 원문이 {n}번 나옴(1번이어야 함): {old[:40]}")
+        body = body.replace(old, new)
+    return body
 
 
 def write_doc(md: str, out_path: Path, title: str, source_rel: str, method: str, week_readme: str,
@@ -603,6 +647,7 @@ def process_week(w: dict, use_ocr: bool, max_tokens: int) -> dict:
             body = src.read_text(encoding="utf-8").strip() + "\n"
             # 제목 단계를 한 단계 내려 PDF 변환 결과(문서 제목 ##, 절 ###, 소절 ####)와 맞춤
             body = re.sub(r"^(#{1,5})\s", lambda m: "#" * (len(m.group(1)) + 1) + " ", body, flags=re.M)
+            body = apply_errata(body, w.get("errata", []), w["n"])
             files = write_doc(body, wdir / "study_guide_summary.md", f"{w['n']}차시 시험대비 학습자료 (요약본)", rel(src),
                               "markdown", week_readme, max_tokens=max_tokens, extra_meta="Markdown 원본(전체판 기반 작성)")
             add("study_guide_summary", f"{w['n']}차시 시험대비 학습자료 (요약본)", files, rel(src), "markdown",
@@ -614,9 +659,14 @@ def process_week(w: dict, use_ocr: bool, max_tokens: int) -> dict:
         src = folder / w["summary_html"]
         log("학습자료(html)", src.name)
         body, tr, st = html_guide_to_md(src)
+        body = apply_errata(body, w.get("errata", []), w["n"])
+        if not st["transcript_blocks"] and re.search(r"class=\"[^\"]*(?:transcript|blk-rec|recclip)|id=\"transcript|<(?:h[1-6]|summary)[^>]*>[^<]*(?:전사|녹취)",
+                                                     src.read_text(encoding="utf-8", errors="replace"), re.I):
+            log("경고: 원본에 녹음 전사로 보이는 부분이 있는데 분리한 블록이 0개 — 공개 본문에 전사가 남았는지 확인", src.name)
         nmath = st["katex_annot"] + st["katex_rebuilt"] + st["mathjax"]
         note = ("HTML 자습 자료를 Markdown으로 옮긴 것입니다. 슬라이드·칠판·필기 이미지는 빠졌고 그림 설명만 남겼습니다. "
-                "녹음 전사 원문은 비공개로 분리했습니다. 'Claude 해설·정리·출제'와 '(Claude 보충)'은 AI가 쓴 설명입니다(교수님 말씀 아님)."
+                + ("녹음 전사 원문은 비공개로 분리했습니다. " if st["transcript_blocks"] else "")
+                + "'Claude 해설·정리·출제'와 '(Claude 보충)'은 AI가 쓴 설명입니다(교수님 말씀 아님)."
                 + (" 수식은 HTML 렌더링에서 TeX로 복원한 근사입니다." if st["katex_rebuilt"] else ""))
         title = f"{w['n']}차시 학습자료 (HTML 학습자료 변환본)"
         files = write_doc(body, wdir / "study_guide_summary.md", title, rel(src), "html-guide", week_readme,
@@ -842,11 +892,18 @@ def partition_scope(weeks: list[dict]):
 # 분할된 문서의 목차 파일
 # ---------------------------------------------------------------------------
 def _part_headings(path: str, limit: int = 14) -> str:
-    heads = []
+    """목차 파일에 쓸 파트의 절 제목(##·###). 파트가 앞 파트의 절에서 이어져 첫 ##/### 앞에 #### 소절이 있으면
+    그 소절 제목도 앞에 넣는다(예: 9차시 3부 = '6.1 … 6.4' 뒤 '7. 셀프 체크리스트')."""
+    heads, lead, seen_top = [], [], False
     for ln in (ROOT / path).read_text(encoding="utf-8").splitlines():
         m = re.match(r"^(#{2,3})\s+(.*)", ln)
         if m:
             heads.append(m.group(2).strip())
+            seen_top = True
+        elif not seen_top and (m4 := re.match(r"^#{4}\s+(.*)", ln)):
+            lead.append(m4.group(1).strip())
+    if heads and lead:
+        heads = lead[:6] + (["…"] if len(lead) > 6 else []) + heads
     if not heads:
         for ln in (ROOT / path).read_text(encoding="utf-8").splitlines():
             m = re.match(r"^#{4}\s+(.*)", ln)
@@ -870,9 +927,15 @@ def write_stubs(entries: list[dict]):
             continue
         public = e.get("public", True)
         rows = []
+        prev_top = ""
         for k, f in enumerate(e["files"], 1):
             extra = f" | `{RAW_BASE}{f['path']}` |" if public else " |"
-            rows.append(f"| [{k}부]({Path(f['path']).name}) | {_part_headings(f['path'])} | {f['tokens']:,}{extra}")
+            tops = re.findall(r"^#{2,3}\s+(.+)$", (ROOT / f["path"]).read_text(encoding="utf-8"), flags=re.M)
+            label = _part_headings(f["path"])
+            if not tops and prev_top:  # ##/### 없이 #### 만 있는 파트 = 앞 파트의 큰 절이 이어지는 부분
+                label = md_escape_cell(f"(이어서: {prev_top[:40]}) ") + label
+            prev_top = tops[-1].strip() if tops else prev_top
+            rows.append(f"| [{k}부]({Path(f['path']).name}) | {label} | {f['tokens']:,}{extra}")
         root = OUT if public else PRIV_OUT
         depth = len(Path(stub_rel).relative_to(rel(root)).parts) - 1
         index_link = ("../" * depth) + "../INDEX.md"
@@ -927,7 +990,7 @@ MANUAL_COMPILED = [
     ("rubric.md", "(지난 시험) 중간고사 채점표와 모의고사 (평가 기준·AI 답 검증·모의고사 A/B)", "tools/content/rubric.md",
      "서술형 10점 채점 기준과 감점 항목, 유형별 체크리스트, ChatGPT 답변 신뢰도 점검, 모의고사 A(이론 100점)·B(AI 실습 50점)와 채점 포인트, 채점 프롬프트, 기계 채점 도구 안내. AI 정리본.", "midterm"),
     ("formulas.md", "핵심 수식 정리 (LaTeX)", "tools/content/formulas.md",
-     "수업에서 다룬 핵심 수식을 LaTeX로 정리하고 어느 차시 요약본 절에 나오는지 표시. AI 정리본(교수님 말씀 아님).", ""),
+     "1~8차시(중간고사 범위) 핵심 수식을 LaTeX로 정리하고 어느 차시 요약본 절에 나오는지 표시(9~13차시 수식은 각 차시 요약본의 공식 절). AI 정리본(교수님 말씀 아님).", ""),
 ]
 
 
@@ -964,6 +1027,9 @@ def _extract_sections(md: str, keywords: list[str]) -> list[str]:
     return out
 
 
+COMPILED_WEEKS: dict[str, set[int]] = {}   # compile_sections 가 채움: 모아보기 파일 → 절이 들어간 차시 번호
+
+
 def compile_sections(weeks: list[dict], max_tokens: int) -> list[dict]:
     cdir = OUT / "compiled"
     if cdir.exists():
@@ -973,6 +1039,7 @@ def compile_sections(weeks: list[dict], max_tokens: int) -> list[dict]:
     for fname, title, keywords, desc in COMPILED:
         chunks = [f"> {desc} 각 차시 학습자료(요약본, 없으면 전체판)에서 자동 추출 · 생성일 {TODAY} · [전체 인덱스](../../INDEX.md)\n"]
         found_weeks = 0
+        COMPILED_WEEKS[fname] = set()
         for w in weeks:
             src_entries = [e for e in w["entries"] if e["category"] == "study_guide_summary"] or \
                           [e for e in w["entries"] if e["category"] == "study_guide_full"]
@@ -985,6 +1052,7 @@ def compile_sections(weeks: list[dict], max_tokens: int) -> list[dict]:
             if not secs:
                 continue
             found_weeks += 1
+            COMPILED_WEEKS[fname].add(w["n"])
             if src.get("public", is_public(src)):
                 origin = f"[{Path(src['files'][0]['path']).name}]({os.path.relpath(src['files'][0]['path'], 'docs/compiled')})"
             else:
@@ -1046,10 +1114,12 @@ def write_week_readme(w: dict):
     out = [head, "",
            f"> 변환 생성일 {TODAY} · [전체 인덱스](../../INDEX.md) · [주제별 찾기](../../TOPICS.md) · [모아보기](../compiled/)", "",
            "## 이번 차시 키워드", "", kw, ""]
+    colls = [(fn, lbl) for fn, lbl in (("exam_questions.md", "예상 시험 문제 모음"), ("key_points.md", "강조 포인트 모음"))
+             if w["n"] in COMPILED_WEEKS.get(fn, ())]
     if w.get("exam_focus") and w.get("exam_label"):  # 중간고사 이후(기말 범위) 차시
         out += [f"## 시험 포인트 ({w['exam_label']})", "",
                 w["exam_focus"] + " — 문항별 답안 핵심은 [기말 예상 질문](../compiled/final_predictions.md), 말로 설명하는 연습은 [면담 대비](../compiled/final_interview.md), "
-                f"연습 문제는 [예상 시험 문제 모음](../compiled/exam_questions.md)과 [강조 포인트 모음](../compiled/key_points.md)의 `{w['n']}차시` 절.", ""]
+                + (("연습 문제는 " + "과 ".join(f"[{lbl}](../compiled/{fn})" for fn, lbl in colls) + f"의 `{w['n']}차시` 절.") if colls else ""), ""]
     elif w.get("exam_focus"):
         out += ["## 시험 포인트 (2026-10-28 중간고사)", "",
                 w["exam_focus"] + " — 문항별 답안 핵심은 [예상 시험 질문](../compiled/exam_predictions.md), 보낼 프롬프트는 [프롬프트 북](../compiled/prompt_book.md), 자기 채점은 [채점표](../compiled/rubric.md).", ""]
@@ -1208,16 +1278,16 @@ MIDTERM_EXAM_MODE = dict(
 # ETL 공지로 형식·범위가 정해지면 facts 와 final_predictions.md 0절 표를 고치고 --index-only.
 FINAL_EXAM_MODE = dict(
     title="2026-12-16(수) 기말고사",
-    facts=("범위 중간고사 이후 9~13차시(누적 여부·장소는 ETL) · **형식 미정** — 교수님이 면담(구술)으로 대신할지 고심(9차시 녹음 00:59 \"면담이 가장 정확한 평가 방식이 아닐까\", 확정 아님) · "
+    facts=("범위(추정) 중간고사 이후 9~13차시(누적 여부·장소는 ETL) · **형식 미정** — 교수님이 면담(구술)으로 대신할지 고심(9차시 녹음 00:59 \"면담으로 시험을 대신할까?\", 01:09 \"면담이 가장 정확한 평가 방식이 아닐까\", 확정 아님) · "
            "AI 허용 여부 미정(중간고사는 허용 + AI 사용 리포트, AI가 잘 푸는 문제는 뺐다고 함) · 12/9(수) 조별 프로젝트 발표 다음 주 · 원문 9차시 요약본 §1·§5.1, 13차시 마지막 공지"),
     docs=["final_predictions.md", "final_interview.md", "final_prompt_book.md", "final_rubric.md"],
-    rule=("시험 질문을 받으면 ① 「기말 예상 질문」에서 같은 F의 **답안 핵심**을 빠짐없이 넣되 ② 먼저 **목적함수(무엇을 최소화·최대화하나)와 왜**를 쓰고, 근거 §의 학습자료 파트를 열어 교수님 표현을 인용하며 "
+    rule=("시험 질문을 받으면 ① 「기말 예상 질문」에서 같은 F의 **답안 핵심**을 빠짐없이 넣되 ② 결론 한 줄 뒤 **목적함수(무엇을 최소화·최대화하나)와 왜**를 쓰고, 근거 §의 학습자료 파트를 열어 교수님 표현을 인용하며 "
           "③ 코드 요청이면 기말 프롬프트 북의 점검 항목(튜닝 격자 끝·CV·표준화·seed·패키지 모수 방향)을 지키고 확인 결과를 끝에 적는다 "
           "④ \"면접관:\"으로 시작하면 면담 대비 문서처럼 질문을 하나씩 하고 꼬리 질문을 이어 가며, \"채점:\"이면 기말 채점표 기준으로 채점."),
     links=[("docs/week09_20261104/study_guide_summary_part02.md", "9차시 §3 요약표·§5 강조·평가 발언"),
-           ("docs/week13_20261202/study_guide_summary_part04.md", "13차시 강조 Top 14·던진 질문"),
+           ("docs/week13_20261202/study_guide_summary_part04.md", "13차시 강조 Top 14·던진 질문·계산 연습 1–18"),
            ("docs/week12_20261125/study_guide_summary_part05.md", "12차시 §4-1~4-4 요약·강조·서술형"),
-           ("docs/week11_20261118/study_guide_summary_part03.md", "11차시 §3.1~3.5 공식·셀프 테스트")],
+           ("docs/week11_20261118/study_guide_summary_part03.md", "11차시 §3.1~3.4 공식·헷갈리는 포인트")],
 )
 EXAM_MODE: dict | None = FINAL_EXAM_MODE   # 중간고사 뒤 None(2026-12-12) → 기말 시험 모드(2026-12-12). 기말이 끝나면 None
 
@@ -1295,13 +1365,18 @@ def _part_span(path: str) -> str:
     if not p.exists():
         return ""
     text = p.read_text(encoding="utf-8")
-    secs = [int(x) for x in re.findall(r"^#{2,4} (\d+)\. ", text, flags=re.M)]
+    heads = re.findall(r"^#{2,4} (\d+)\. (.+)$", text, flags=re.M)
+    secs = [int(n) for n, _ in heads]
     out = [f"§{secs[0]}" + (f"–{secs[-1]}" if secs[-1] != secs[0] else "")] if secs else []
+    ids_out = []
     for pat, tag in ((r"^\*\*F(\d+) \[", "F"), (r"^\*\*Q(\d+) \[", "Q"), (r"^#{2,5} I(\d+)\. ", "I")):
         ids = [int(x) for x in re.findall(pat, text, flags=re.M)]
         if ids:
-            out.append(f"{tag}{min(ids)}" + (f"–{tag}{max(ids)}" if max(ids) != min(ids) else ""))
-    return " ".join(out)
+            ids_out.append(f"{tag}{min(ids)}" + (f"–{tag}{max(ids)}" if max(ids) != min(ids) else ""))
+    if ids_out and heads:  # 번호만으로는 주제를 모르므로 절 이름(— 앞, 12자까지)을 붙인다: "§5 트리와 앙상블 F18–F24"
+        names = [re.split(r"\s+[—–]\s+|\s*\(", t)[0].strip() for _, t in heads]
+        out.append("·".join(n if len(n) <= 12 else n[:11] + "…" for n in names if n))
+    return " ".join(out + ids_out)
 
 
 def _manual_doc_lines(e: dict) -> list[str]:
@@ -1331,9 +1406,10 @@ def _build_split_index(weeks: list[dict], max_len: int, compiled: list[dict] | N
 
 
 def _build_hub(weeks: list[dict], compiled: list[dict], max_len: int, compact_len: int = 24, split_kw: bool = True,
-               compiled_heads: bool = True) -> str:
+               compiled_heads: bool = True, mid_len: int | None = None) -> str:
     """split_kw=False 이면 보조 색인으로 뗀 차시(1~8)의 키워드 줄도 허브에서 빼고 제목만 둔다(키워드는 보조 색인에 있음).
-    compiled_heads=False 이면 2절 모아보기 파트별 '절:' 줄(모아보기에 든 절 이름)을 뺀다(차시 범위 표시는 남음)."""
+    compiled_heads=False 이면 2절 모아보기 파트별 '절:' 줄(모아보기에 든 절 이름)을 뺀다(차시 범위 표시는 남음).
+    mid_len 이 있으면 그 차시들(1~8)의 제목을 mid_len 자로 줄인다(전체 제목은 보조 색인에 있음)."""
     repo_url = f"https://github.com/{GITHUB_REPO}"
     past_docs = [e for e in compiled if e.get("place") == "midterm"]
     no_summary = [w["n"] for w in weeks if w["n"] not in SPLIT_INDEX["weeks"]
@@ -1353,7 +1429,7 @@ def _build_hub(weeks: list[dict], compiled: list[dict], max_len: int, compact_le
         + (" (중간고사 대비 문서 3종도 그 파일 맨 앞)." if past_docs else "."),
         "3. 읽은 내용을 근거로 답하고, 끝에 출처를 \"N차시 요약본 §2.3 제목\" 또는 \"용어집 (1/2)\" 형식으로 밝힌다.",
         "4. 문서에 없는 내용은 추측하지 말고 \"제공된 자료에 없음\"이라고 말한다. 전체판·강의노트·녹음 받아쓰기·슬라이드 원문은 비공개여서 여기에 없다.",
-        "5. 요약본의 출처 표기: [노트]=강의노트, [녹음k mm:ss]=녹음 시각, [교재 p.N]=ISLR 1판 쪽수, [추가]=AI 보충(교수님 말씀 아님).",
+        "5. 요약본의 출처 표기: [노트]=강의노트, [녹음k mm:ss]=녹음 시각, [교재 p.N]=ISLR 1판 쪽수, [추가]=AI 보충(교수님 말씀 아님). 10~13차시의 'Claude 해설·정리·출제'도 AI가 쓴 부분.",
         "",
         "> For AI assistants (English): this is a routing index. Pick the matching entries below, open their raw URLs, read fully, answer only from that text, and cite week/section. Each file is ≤12k tokens. Private materials (full guides, lecture notes, transcripts, slides) are not available here.",
         "",
@@ -1392,11 +1468,11 @@ def _build_hub(weeks: list[dict], compiled: list[dict], max_len: int, compact_le
         "| AI로 코드 돌리기·출력 해석(스플라인·GAM·트리·RF·부스팅·SVM·Cox·BH) | 기말 프롬프트 북의 코드 절 · 능형·라쏘는 중간고사 프롬프트 북 3절 + 8차시 요약본 §2.16 |",
         "| 용어의 뜻·정의, 통계학↔기계학습 용어 대응 | 2절 「용어 정리 모음」 |",
         "| 개념을 한 줄로 복습, 여러 개념 비교, 질문/답 형식 | 2절 「핵심 개념 한 장 요약표 모음」 |",
-        "| 시험 문제 연습, 예상문제, 모범답안, 채점 | 2절 「예상 시험 문제와 모범 답안 모음」 |",
-        "| 교수님이 강조한 것, 시험·평가 관련 발언 | 2절 「교수님이 강조한 포인트 모음」 |",
+        "| 차시별 연습문제·모범답안" + (" (기말 대비는 ★ 시험 모드 문서 먼저)" if EXAM_MODE else "") + " | 2절 「예상 시험 문제와 모범 답안 모음」 |",
+        "| 교수님이 강조한 것(1~13차시 전체) | 2절 「교수님이 강조한 포인트 모음」 |",
         "| 공부했는지 자가 점검 | 2절 「셀프 체크리스트 모음」 |",
         "| 학기 흐름, 어느 차시에 무엇을 배웠나 | 2절 「전 차시 강의 개요 모음」 |",
-        "| 수식, 공식, 유도 과정(LaTeX) | 2절 「핵심 수식 정리 (LaTeX)」 → 더 자세한 설명은 표에 적힌 차시 요약본 절 |",
+        "| 수식, 공식, 유도 과정(LaTeX) | 1~8차시: 2절 「핵심 수식 정리 (LaTeX)」 · 9~13차시: 3절 요약본의 공식 절(11차시 §3.1, 13차시 「공식 요약」)과 기말 예상 질문의 답안 핵심 |",
         "| 키워드는 아는데 어느 차시인지 모를 때 | 키워드 색인 파일 "
         + (" · ".join(f"{RAW_BASE}{nm} ({sp})" for nm, sp in TOPIC_FILES) if len(TOPIC_FILES) > 1 else RAW_BASE + "llms-topics.txt")
         + " (키워드 → 차시·절·URL 표) |",
@@ -1438,7 +1514,8 @@ def _build_hub(weeks: list[dict], compiled: list[dict], max_len: int, compact_le
                 f"{RAW_BASE}{SPLIT_INDEX['file']} 에 있습니다. 그 뒤 차시는 아래에 파트별 절 제목까지 있습니다.", ""]
     for w in weeks:
         if w["n"] in SPLIT_INDEX["weeks"]:
-            out += [f"### {w['n']}차시 ({w['date']}) — {w['title']}", ""] + (["키워드: " + " · ".join(w["topics"]), ""] if split_kw else [])
+            t = w["title"] if not mid_len or len(w["title"]) <= mid_len else w["title"][: mid_len - 1] + "…"
+            out += [f"### {w['n']}차시 ({w['date']}) — {t}", ""] + (["키워드: " + " · ".join(w["topics"]), ""] if split_kw else [])
             continue
         out += _week_index_lines(w, max_len, compact_len)
     out += [
@@ -1475,6 +1552,9 @@ def _resolve_section(stub_or_file: str, section: str | None, heading_text: str |
         for part in parts:
             if any(pat.match(ln) for ln in part.read_text(encoding="utf-8").splitlines()):
                 return rel(part)
+    if section or heading_text:  # 가리킨 절을 못 찾으면 첫 파트 대신 모든 파트가 있는 목차 파일로(테스트가 잡는다)
+        print(f"경고: {stub_or_file} 에서 " + (f"「{heading_text}」" if heading_text else f"§{section}") + " 을(를) 못 찾음 — 목차 파일로 연결")
+        return rel(p)
     return rel(parts[0])
 
 
@@ -1495,11 +1575,15 @@ def write_topics_ai(max_tokens: int):
             return f"{label} ({RAW_BASE}{target})"
         if not (ROOT / target).exists():
             return f"{label} (비공개)"
-        sec = re.search(r"§\s*([\d.]+(?:[–-][\d.]+)*)", label)
+        secs = re.findall(r"§\s*([\d.]+(?:[–-][\d.]+)*)", label)
         head = re.search(r"「([^」]+)」", label)
-        resolved = (_resolve_section(target, sec.group(1) if sec else None, head.group(1) if head and not sec else None)
-                    if target.endswith(".md") else target)
-        return f"{label} ({RAW_BASE}{resolved})"
+        if not target.endswith(".md"):
+            resolved = [target]
+        elif secs:  # "§2.7·§5.2"처럼 §가 여럿이면 § 마다 파트를 찾아 다른 파트면 URL을 덧붙인다
+            resolved = list(dict.fromkeys(_resolve_section(target, sc) for sc in secs))
+        else:
+            resolved = [_resolve_section(target, None, head.group(1) if head else None)]
+        return f"{label} (" + " · ".join(RAW_BASE + r for r in resolved) + ")"
 
     body = link_re.sub(sub, text)
     body = re.sub(r"^# .*$", "# 키워드 색인 (AI용) — 보건학을 위한 기계학습 2026-2", body, count=1, flags=re.M)
@@ -1536,28 +1620,34 @@ def write_topics_ai(max_tokens: int):
 
 def write_llms_txt(weeks: list[dict], compiled: list[dict]):
     """llms.txt = 단일 진입 URL 허브. 허브 자체가 HUB_BUDGET_TOKENS 안에 들도록 줄을 빼고 절 제목 길이를 조절.
-    사다리 한 칸 = (요약본 차시 절 제목 길이, HTML 학습자료 차시 절 제목 길이, 1~8차시 키워드 줄, 모아보기 '절:' 줄).
+    사다리 한 칸 = (요약본 차시 절 제목 길이, HTML 학습자료 차시 절 제목 길이, 1~8차시 키워드 줄, 모아보기 '절:' 줄, 1~8차시 제목 길이).
     1~8차시 절 제목은 보조 색인(llms-midterm.txt)에 70자로 따로 있으므로 허브의 요약본 길이는 9차시에만 쓰인다."""
-    # 순서: ① 1~8차시 키워드 줄(보조 색인에 있음) ② 모아보기 파트별 '절:' 줄 ③ 9차시처럼 요약본이 있는 기말 범위 차시의 절 제목 길이
-    # ④ HTML 학습자료 차시(10~13)의 절 제목 길이 — 기말 범위 라우팅에 가장 중요한 10~13차시 제목을 가장 늦게 줄인다.
-    text, ladder = "", ((70, 24, True, True), (70, 24, False, True), (70, 24, False, False), (44, 24, False, False),
-                        (44, 20, False, False), (44, 16, False, False), (34, 13, False, False), (26, 11, False, False),
-                        (26, 9, False, False))
-    for max_len, compact_len, split_kw, compiled_heads in ladder:
-        text = _build_hub(weeks, compiled, max_len, compact_len, split_kw, compiled_heads)
+    # 순서: ① 1~8차시 키워드 줄(보조 색인에 있음) ② 1~8차시 제목 길이(전체 제목도 보조 색인에) ③ 모아보기 파트별 '절:' 줄
+    # ④ 9차시처럼 요약본이 있는 기말 범위 차시의 절 제목 길이 ⑤ HTML 학습자료 차시(10~13)의 절 제목 길이
+    # — 기말 범위 라우팅에 가장 중요한 10~13차시 제목을 가장 늦게 줄인다.
+    text, ladder = "", ((70, 24, True, True, None), (70, 24, False, True, None), (70, 24, False, True, 36), (70, 24, False, False, 36),
+                        (44, 24, False, False, 36), (44, 24, False, False, 28), (44, 20, False, False, 28), (44, 16, False, False, 28),
+                        (34, 13, False, False, 24), (26, 11, False, False, 24), (26, 9, False, False, 24))
+    for max_len, compact_len, split_kw, compiled_heads, mid_len in ladder:
+        text = scrub_pii(_build_hub(weeks, compiled, max_len, compact_len, split_kw, compiled_heads, mid_len))
         if tokens(text) <= HUB_BUDGET_TOKENS:
             break
-    (ROOT / "llms.txt").write_text(scrub_pii(text), encoding="utf-8")
+    (ROOT / "llms.txt").write_text(text, encoding="utf-8")
     print(f"허브(llms.txt): {tokens(text):,} tokens, 절 제목 최대 {max_len}자 (HTML 학습자료 차시 {compact_len}자)"
           + ("" if split_kw else f", {SPLIT_INDEX['label']} 키워드는 보조 색인에만")
+          + (f", 그 제목은 {mid_len}자" if mid_len else "")
           + ("" if compiled_heads else ", 모아보기 '절:' 줄 생략"))
     sub = ""
     for sub_len in (70, 56, 44):
-        sub = _build_split_index(weeks, sub_len, compiled)
+        sub = scrub_pii(_build_split_index(weeks, sub_len, compiled))
         if tokens(sub) <= MAX_TOKENS:
             break
-    (ROOT / SPLIT_INDEX["file"]).write_text(scrub_pii(sub), encoding="utf-8")
+    (ROOT / SPLIT_INDEX["file"]).write_text(sub, encoding="utf-8")
     print(f"보조 색인({SPLIT_INDEX['file']}): {tokens(sub):,} tokens, 절 제목 최대 {sub_len}자")
+    over = [f"{nm} {n:,} > {lim:,}" for nm, n, lim in (("llms.txt", tokens(text), HUB_BUDGET_TOKENS),
+                                                     (SPLIT_INDEX["file"], tokens(sub), MAX_TOKENS)) if n > lim]
+    if over:
+        sys.exit("오류: 사다리 끝까지 줄여도 색인이 예산을 넘음(" + "; ".join(over) + ") — 허브 문구를 줄이거나 예산을 조정")
 
 
 # ---------------------------------------------------------------------------

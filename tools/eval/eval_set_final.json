@@ -3,7 +3,8 @@
  "purpose": "기말 예상 질문(docs/compiled/final_predictions.md) 가운데 일부 문항에 대해 답안에 반드시 들어가야 할 키워드, 근거 파트, 허브 라우팅 용어, 배점을 적은 평가 세트. tools/eval_grade.py 가 읽는다(중간고사 세트는 eval_set.json).",
  "hub": "https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/llms.txt",
  "raw_base": "https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/",
- "rubric": "docs/compiled/final_rubric.md",
+ "rubric": "docs/compiled/final_rubric_part01.md",
+ "judge_areas": "정확성 4 · 목적함수·근거 3 · 수업 맥락 2 · 구조 1",
  "scoring": "score = points × (0.75 × 키워드 커버리지 + 0.25 × 출처 인용). 키워드 그룹은 '|'로 구분한 동의어 중 하나만 있으면 충족. 출처 인용은 근거 차시('13차시')나 절('§11.4')이 답에 있으면 1.",
  "items": [
   {
@@ -16,8 +17,8 @@
    "keywords": [
     "목적함수|objective function|objective",
     "알고리즘|algorithm",
-    "Cor²|Cor^2|상관의 제곱|상관",
-    "RSS|잔차제곱합",
+    "Cor²|Cor^2|상관의 제곱|상관 제곱|상관계수의 제곱|corr^2",
+    "RSS|잔차제곱합|제곱합|squared error",
     "greedy|탐욕",
     "hinge",
     "partial likelihood|부분 우도|부분우도"
@@ -46,7 +47,7 @@
     "벌점|penalty|페널티",
     "ridge|능형|릿지",
     "평활 스플라인|smoothing spline|∫g''|g''",
-    "α|T||가지치기|pruning",
+    "α∣T∣|가지치기|pruning|cost complexity|비용-복잡도|weakest link",
     "hinge",
     "dropout|드롭아웃",
     "편향|bias",
@@ -76,10 +77,10 @@
    "keywords": [
     "교차검증|cross-validation|cross validation|CV",
     "격자|grid|그리드",
-    "경계|끝|boundary|edge",
-    "성분 수|M",
+    "경계|양 끝|boundary|edge",
+    "성분 수|성분의 수|성분 개수|ncomp|number of components",
     "α|alpha",
-    "mtry|√p|m",
+    "mtry|√p|sqrt(p)|후보 변수",
     "과적합|overfit"
    ],
    "numbers": [],
@@ -104,7 +105,7 @@
    "question": "PCA 첫 주성분이 max Var(αᵀX) s.t. αᵀα = 1의 해로서 공분산행렬의 첫 고유벡터이고 최댓값이 첫 고유값임을 라그랑주로 유도하고, Σ = ((2, 1), (1, 2))의 α₁과 설명 비율을 구하라.",
    "keywords": [
     "분산|variance|Var(",
-    "αᵀα = 1|αᵀα=1|단위 길이|길이 1|unit length",
+    "αᵀα = 1|αᵀα=1|‖α‖ = 1|‖α‖=1|단위 길이|길이 1|길이가 1|단위 벡터|unit length|unit vector",
     "라그랑주|Lagrang",
     "고유벡터|eigenvector",
     "고유값|eigenvalue|고유치",
@@ -136,9 +137,9 @@
    "question": "PCR에서 β_j = Σθ_mφ_mj가 되는 이유와 성분 수 M을 정하는 방법, PCR이 잘 작동하는 조건과 본질적 약점을 서술하라.",
    "keywords": [
     "주성분회귀|PCR",
-    "θ_mφ_mj|θφ|Σθ|부분공간",
+    "θ_mφ_mj|θₘφₘⱼ|θφ|Σθ|부분공간",
     "교차검증|CV|cross-valid",
-    "상관이 높|상관이 강|고상관|다중공선",
+    "상관이 높|상관이 강|상관관계가 높|상관성이 높|강하게 상관|correlation이 높|highly correlated|고상관|다중공선",
     "Y를 보지|비지도|unsupervised|Y와 무관",
     "꼬랑지|마지막 성분|마지막 주성분|분산이 작은"
    ],
@@ -196,8 +197,8 @@
     "3K|제약 3개|매듭마다 3",
     "K+4|K + 4",
     "절단 거듭제곱|truncated|(x-ξ)",
-    "2차 미분|이계도|f''|f″",
-    "자연 스플라인|natural"
+    "2차 미분|이계도|2차 도함수|2계 도함수|second derivative|f''|f″",
+    "자연 스플라인|자연 3차 스플라인|natural"
    ],
    "numbers": [
     "20",
@@ -208,7 +209,9 @@
     "docs/week10_20261111/study_guide_summary_part01.md"
    ],
    "source_sections": [
-    "10차시 「3차 스플라인 (Cubic Splines)과 절단 거듭제곱 기저」"
+    "10차시 「3차 스플라인 (Cubic Splines)과 절단 거듭제곱 기저」",
+    "10차시 「구간별 다항식 (Piecewise Polynomials)」",
+    "10차시 「자연 3차 스플라인 (Natural Cubic Splines)」"
    ],
    "route_terms": [
     "3차 스플라인",
@@ -237,7 +240,8 @@
    ],
    "source_sections": [
     "10차시 「평활 스플라인 (Smoothing Splines): 목적함수」",
-    "10차시 「해의 형태와 유효자유도」"
+    "10차시 「해의 형태와 유효자유도」",
+    "10차시 「λ 고르기: df 지정 또는 LOOCV 공식」"
    ],
    "route_terms": [
     "평활 스플라인"
@@ -262,11 +266,13 @@
    "numbers": [],
    "sources": [
     "docs/week10_20261111/study_guide_summary_part02.md",
-    "docs/week10_20261111/study_guide_summary_part03.md"
+    "docs/week10_20261111/study_guide_summary_part03.md",
+    "docs/week10_20261111/study_guide_summary_part04.md"
    ],
    "source_sections": [
     "10차시 「일반화 가법모형 (GAM)」",
-    "10차시 「Step 2: 기저 차원(k) 점검 읽는 법」"
+    "10차시 「Step 2: 기저 차원(k) 점검 읽는 법」",
+    "10차시 「Step 4: AIC로 모형 선택」"
    ],
    "route_terms": [
     "GAM",
@@ -286,7 +292,7 @@
     "r_m|변수선택|variable sel",
     "혼합모형|mixed model|랜덤효과|N(0, τK)",
     "spike|PIP|사후 포함|포함 확률",
-    "계산|28일|MCMC|큰 데이터"
+    "계산량|계산 시간|28일|MCMC|큰 데이터|vbayesGP"
    ],
    "numbers": [],
    "sources": [
@@ -314,7 +320,7 @@
     "상관|다중공선|제약|constrained",
     "cross-basis|교차기저|crossbasis",
     "4 × 5|4×5|20개|= 20",
-    "노출-지연-반응|exposure-lag|곡면"
+    "노출-지연-반응|exposure-lag|곡면|2차원|surface"
    ],
    "numbers": [
     "20"
@@ -324,7 +330,8 @@
    ],
    "source_sections": [
     "10차시 「Cross-basis 함수」",
-    "10차시 「DLNM으로 확장: crossbasis() 정의」"
+    "10차시 「DLNM으로 확장: crossbasis() 정의」",
+    "10차시 「노출-지연-반응 곡면과 세 가지 요약」"
    ],
    "route_terms": [
     "DLNM",
@@ -406,7 +413,7 @@
     "learning rate|학습률|수축|shrinkage",
     "과적합|overfit",
     "상호작용|interaction|depth|깊이",
-    "robust|로버스트|강건",
+    "robust|로버스트|강건|덜 민감",
     "편향|bias"
    ],
    "numbers": [],
@@ -430,7 +437,7 @@
    "keywords": [
     "인과|causal|causation",
     "permutation|순열|섞어|섞는|셔플|shuffl",
-    "불가능|impossible|비현실",
+    "불가능|impossible|비현실|현실에 없|말이 안 되",
     "shap|shapley|섀플리",
     "gini|지니|불순도|impurity",
     "격자|grid|경계|boundary",
@@ -458,7 +465,7 @@
    "question": "support vector classifier의 최적화 문제를 쓰고 slack εᵢ의 값별 의미와 budget C가 margin·support vector 수·편향–분산에 주는 영향을 쓰라. 교재 C와 e1071 svm(cost =)의 방향 차이와 C를 고르는 방법을 쓰라.",
    "keywords": [
     "slack|슬랙|여유변수|ε|epsilon",
-    "오분류|misclass",
+    "오분류|잘못 분류|misclass|wrong side",
     "budget|예산",
     "margin|마진",
     "cost",
@@ -534,7 +541,8 @@
     "docs/week12_20261125/study_guide_summary_part02.md"
    ],
    "source_sections": [
-    "12차시 §1-3"
+    "12차시 §1-3",
+    "12차시 §1-4"
    ],
    "route_terms": [
     "커널 트릭"
@@ -549,7 +557,7 @@
    "question": "support vector classifier가 hinge loss + ridge penalty 최소화와 같음을 설명하고 로지스틱 회귀의 손실과 비교하라. yᵢf(xᵢ) = 1.5, 1, 0.3, −0.8에서 두 손실을 계산하고, 언제 무엇을 쓰는지와 학기 전체 관점에서의 의미를 쓰라.",
    "keywords": [
     "hinge|힌지",
-    "ridge|릿지|능형",
+    "ridge|릿지|리지|능형",
     "max(0|max[0|max{0|1-yf|1-yᵢ|1-y_i",
     "로지스틱|logistic",
     "support vector|서포트 벡터|서포트벡터",
@@ -585,7 +593,7 @@
     "은닉|hidden|파생|derived|설명변수를 만",
     "선형회귀|linear reg|선형모형|붕괴|collapse",
     "softmax|소프트맥스",
-    "cross-entropy|교차 엔트로피|크로스 엔트로피|음의 로그가능도|로그우도",
+    "cross-entropy|cross entropy|교차 엔트로피|크로스 엔트로피|음의 로그가능도|로그우도|negative log",
     "235,146|235146|23만",
     "정규화|regulariz|ridge|릿지|능형",
     "해석|interpret|XAI"
@@ -616,11 +624,11 @@
    "keywords": [
     "교차항|cross term|교차 항",
     "기댓값 0|기대값 0|평균 0|mean zero|평균이 0",
-    "nσ²|nσ^2|n sigma^2|nσ2",
+    "nσ²|nσ^2|n sigma^2|nσ2|n·σ²",
     "q/(1 − q)|q/(1-q)|1/(1 − q)|1/(1-q)",
     "가중|weighted|diag",
     "유한|finite|완벽히 똑같|한 번 뽑|평균 손실",
-    "ridge|릿지|능형"
+    "ridge|릿지|리지|능형"
    ],
    "numbers": [],
    "sources": [
@@ -647,10 +655,10 @@
    "keywords": [
     "1 − F|1-F|누적분포|CDF",
     "f(t)/S(t)|f/S",
-    "exp(−∫|exp(-∫|log S|로그 S",
-    "율|rate|intensity|순간",
+    "exp(−∫|exp(-∫|e^{−∫|e^(−∫|exp(−H|e^{−H|log S|로그 S",
+    "위험률|사망률|hazard rate|rate|intensity|순간",
     "확률이 아니|not a prob|1보다 클|1을 넘",
-    "0.549|0.55|54.9",
+    "0.549|0.5488|0.55|54.9|e^{-0.6}|e^-0.6|exp(-0.6)",
     "13.9|13.86|ln2/0.05|ln 2/0.05"
    ],
    "numbers": [
@@ -676,12 +684,12 @@
    "question": "관측 시간 2, 3+, 5, 5, 7, 7+, 10, 12+(개월, +는 censored)로 Kaplan–Meier 추정치를 risk set과 함께 계산하고, Ŝ(6)을 censored를 버리거나 사망으로 볼 때와 비교하며, KM이 기대는 censoring 가정을 쓰라.",
    "keywords": [
     "risk set|위험집합|위험 집합|at risk",
-    "0.875|7/8",
-    "0.583|7/12",
-    "0.4375|0.438|7/16",
-    "0.219|0.21875|7/32",
+    "0.875|0.88|7/8",
+    "0.583|0.58|7/12",
+    "0.4375|0.438|0.44|7/16",
+    "0.219|0.2188|0.22|0.21875|7/32",
     "과소추정|과소 추정|underestimat",
-    "non-inform|비정보|독립 중도절단|독립 censoring"
+    "non-inform|noninform|비정보|무정보|independent censoring|censoring이 독립|독립 중도절단|독립 censoring|T와 C가 독립|T와 C는 독립"
    ],
    "numbers": [
     "0.875",
@@ -744,7 +752,7 @@
     "partial lik|부분우도|부분 우도|부분가능도",
     "소거|cancel|약분|지워",
     "Efron|Breslow",
-    "Weibull|와이블|모수적|parametric"
+    "Weibull|와이블|AFT|지수분포|exponential|완전 모수|fully param"
    ],
    "numbers": [],
    "sources": [
@@ -770,16 +778,18 @@
     "log PL|partial lik|부분우도|부분 우도",
     "LOOCV|leave-one-out|하나만 남",
     "risk set|위험집합|사건이 충분|사건 수",
-    "C-index|concordance|일치도",
+    "C-index|concordance|일치도|Harrell|c-statistic",
     "비교 가능|comparable|판단할 수 있|먼저 끝난",
     "인과|causal|생존곡선|생존 곡선",
     "immortal|불멸"
    ],
    "numbers": [],
    "sources": [
+    "docs/week13_20261202/study_guide_summary_part02.md",
     "docs/week13_20261202/study_guide_summary_part03.md"
    ],
    "source_sections": [
+    "13차시 §11.7",
     "13차시 §11.10",
     "13차시 §11.11",
     "13차시 §11.12"
@@ -803,7 +813,7 @@
     "1 − (1 − α)|1-(1-α)|1 - (1 - α)|1−(1−α)",
     "0.64|0.642|64%",
     "재현|reproduc|replicat",
-    "5×10⁻⁸|5x10^-8|5e-8|5 × 10⁻⁸|5×10^-8"
+    "5×10⁻⁸|5x10^-8|5e-8|5 × 10⁻⁸|5×10^-8|5×10^(-8)|5e-08"
    ],
    "numbers": [
     "0.642"
@@ -828,10 +838,10 @@
    "topic": "Benjamini–Hochberg 손계산과 Bonferroni·Holm 비교",
    "question": "p = 0.001, 0.004, 0.008, 0.027, 0.030, 0.041, 0.20, 0.62(m = 8)에 q = 0.05로 BH를 적용해 각 기준 qj/m과 L, 기각 수를 구하고, 같은 자료의 Bonferroni·Holm(α = 0.05) 기각 수와 비교해 차이의 이유를 쓰라.",
    "keywords": [
-    "qj/m|jq/m|q·j/m|0.05j/8",
+    "qj/m|jq/m|iq/m|q·j/m|j·q/m|(j/m)q|q×j/m|0.05j/8|0.05×j/8",
     "0.03125|0.0313",
-    "L = 5|L=5|5번째|다섯 번째",
-    "step-up|스텝업|가장 큰|max",
+    "L = 5|L=5|L은 5|L이 5|5번째|다섯 번째",
+    "step-up|스텝업|가장 큰|max{j|max {j|최대 j|최대의 j",
     "0.00625|α/m|0.05/8",
     "Holm|홀름",
     "FDR"

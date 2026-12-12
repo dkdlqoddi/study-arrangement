@@ -1,66 +1,14 @@
 <!-- 자동 생성 파일: tools/convert_sources.py 가 원본에서 변환. 직접 수정하지 말고 원본/스크립트를 고치세요. -->
-# 13차시 학습자료 (HTML 학습자료 변환본) (2/7)
+# 13차시 학습자료 (HTML 학습자료 변환본) (2/6)
 
-> 원본: `machine_learning_for_health_science/20261202/20261202_study_guide.html` · 변환 방식: html-guide · 생성일: 2026-12-12 · 수식 585개 · 객관식 49문항 · 플래시카드 56장
-> ⚠️ HTML 자습 자료를 Markdown으로 옮긴 것입니다. 슬라이드·칠판·필기 이미지는 빠졌고 그림 설명만 남겼습니다. 녹음 전사 원문은 비공개로 분리했습니다. 'Claude 해설·정리·출제'와 '(Claude 보충)'은 AI가 쓴 설명입니다(교수님 말씀 아님).
+> 원본: `machine_learning_for_health_science/20261202/20261202_study_guide.html` · 변환 방식: html-guide · 생성일: 2026-12-12 · 수식 522개 · 객관식 49문항 · 플래시카드 56장
+> ⚠️ HTML 자습 자료를 Markdown으로 옮긴 것입니다. 슬라이드·칠판·필기 이미지는 빠졌고 그림 설명만 남겼습니다. 'Claude 해설·정리·출제'와 '(Claude 보충)'은 AI가 쓴 설명입니다(교수님 말씀 아님).
 > [◀ 이전 부분](study_guide_summary_part01.md) · [다음 부분 ▶](study_guide_summary_part03.md) · [주차 인덱스](README.md) · [전체 인덱스](../../INDEX.md)
 
 ---
-#### 11.2 생존시간·중도절단 시간과 데이터 표현 (slides 4–7)
-
-📑 핸드아웃 slides 4–7 · 4장 · 클릭하면 크게 보기
-
-T = 진짜 생존(사건) 시간 (failure/event time), C = 진짜 중도절단 시간 (censoring time: 환자가 연구에서 이탈하거나 연구가 끝나는 시점).
-
-$$
-Y=\min(T,C),\qquad \delta=\begin{cases}1 & \text{if } T\le C\ \ (\text{사건 관측})\\ 0 & \text{if } T\gt C\ \ (\text{censored})\end{cases}
-$$
-
-데이터는 n개의 쌍 $(y_1,\delta_1),\dots,(y_n,\delta_n)$ — 칠판: **(Y, δ)를 묶어서 n×2**. R에서는 `Surv(time, status)`, glmnet에서는 "time"과 "status"(1=failure, 0=censoring) 두 열의 행렬.
-
-**🧑🏫 칠판 (19:44)**
-
-$Y=\min(T,C)$, $\delta=1(T\le C)$ 를 동그라미로 묶고 아래에 "n × 2".
-
-**Illustration (slide 6)**: 환자 1, 3은 사건 관측(●), 환자 2는 연구 종료 시점까지 생존(○, administrative censoring), 환자 4는 중도 이탈(○, loss to follow-up).
-
-##### Censoring의 종류
-
-- **Right censoring**: 사건이 "그 시점 이후"에 일어난다는 것만 앎 — 교재 대부분이 다루는 형태. 보통은 연구 종료에 의한 **administrative censoring**.
-- **Left censoring**: 사건이 "그 시점 이전"에 이미 일어났다는 것만 앎.
-- **Interval censoring**: 두 관찰 시점 사이 어딘가에서 일어났다는 것만 앎.
-
-**📝 내 노트 (slide 3 뒤)**
-
-예를 들면 담배(흡연 시작 시점 등): censoring이 왼쪽에 있을 수도, 오른쪽에 있을 수도, 양쪽에 있을 수도 있고 → interval censoring으로 바꿔야 함. 거의 모든 교재가 right censoring을 함. 보통 admin censoring.
-
-##### 독립 중도절단 가정 (independent censoring) — slide 7
-
-특징(feature)이 주어졌을 때 **사건 시간 T가 중도절단 시간 C와 독립**이어야 한다. 위반 예:
-
-- 아주 아픈 환자들이 일찍 연구에서 빠지면 → 이유를 고려하지 않은 분석은 평균 생존시간을 **과대추정**.
-- 아픈 남성이 아픈 여성보다 더 잘 빠지면 → 남성이 더 오래 사는 것처럼 **잘못** 보일 수 있다.
-
-**📝 내 노트 (slide 6 뒤) — 교수님 강조**
-
-몸이 안 좋은 사람들만 잠적했다면? 노란 점(사건) 부근이니까 censoring 처리하면 **다 틀리게 됨**. 많은 연구 문맥에 따라 **저 사람이 왜 도망갔을까를 아주 심각하게 고민**해야 함 — 왜냐하면 (그 사람의) 데이터가 없으니까. 가정: **센서링이 되는 순간 이후의 분포는, 그 시점에 센서링되지 않은 사람과 같은 분포를 따른다** — 현재 의료보건 쪽의 standard.
-
-**🎓 교수님 강조 — 녹음① 48:39–56:01 (19:22~)**
-
-- 회귀 문제이지만 outcome이 스칼라가 아니라 **벡터(2차원)**. 연구에는 항상 time horizon의 한계가 있다: 5년 추적 연구에서 3년째에 연락을 끊고 떠나면 “이 사람은 3년까지는 살았다”가 가장 정직한 표현 → **“3+”**. 관측된 시간 + 그게 사건인지 censoring인지 구별하는 지시변수.
-- X와 Y를 동시에 조사하는 cross-sectional 연구에는 없는 문제 — 반복측정·종단연구의 drop-out, compliance 문제와 비슷.
-- 이름은 원래 death analysis가 맞지만 부정적이라 survival. 제품 수명에도 쓴다: 수명 10년짜리 타이어를 10년 기다리지 않고 **가속 수명 실험**(사포 위에서 돌려 1개월에 망가지면 ×100), 형광등은 강한 전압으로(×20). 기업이 상장 후 망할 때까지의 시간도 — “관심 이벤트와 시작 시점을 정할 수 있으면 다 survival.”
-- 현실은 censoring과 truncation의 조합이라 더 복잡. 청소년 흡연 시작 연구에서 찾아갔더니 이미 피우고 있다 → **left censoring**; 6개월 뒤 방문에서 발병 확인 → **interval censoring**(HIV 연구). 거의 모든 교재는 처음부터 끝까지 right censoring만 설명.
-
-**🎓 교수님 강조 — 녹음② 00:00–04:14 (19:42~)**
-
-연구 기간이 끝나서 더 쫓아가지 않는 **administrative(행정적) censoring**과 연락을 끊는 **자발적 censoring**은 다르다. 약이 몸에 안 받아 힘들어서 잠적한 사람들이라면 사실 곧 사건이 일어날 사람들이므로 “censoring 처리하고 분석하면 **다 틀립니다**.”
-
-KM, log-rank, Cox는 모두 **non-informative censoring** 가정 위에 있다 — “censoring된 순간 이후의 분포는 그 시점에 censoring되지 않은 사람과 같다.” 교수님도 “너무 어색합니다. 싫습니다 — 그럴 수 있어요”라고 하셨지만, 도망간 사람은 데이터가 없어 확인이 어렵기 때문에 현재 의료보건의 **standard**는 이 가정이다 (대안 도구도 있음).
-
 #### 11.3 생존함수 S(t)와 위험함수 h(t) (slides 8, 22)
 
-📑 핸드아웃 slides 8, 22 · 2장 · 클릭하면 크게 보기
+📑 핸드아웃 slides 8, 22
 
 $$
 S(t)=\Pr(T\gt t)=1-F(t),\qquad F(t)=\Pr(T\le t)
@@ -110,7 +58,7 @@ $h(t)=\lambda$(상수) → $S(t)=e^{-\lambda t}$ (지수분포, memoryless). 칠
 
 #### 11.4 Kaplan–Meier 생존곡선 (slides 9–13)
 
-📑 핸드아웃 slides 9–13 · 5장 · 클릭하면 크게 보기
+📑 핸드아웃 slides 9–13
 
 ##### 왜 단순 비율은 틀리나? (BrainCancer, slides 9–10)
 
@@ -167,7 +115,7 @@ censored 관측은 **곡선을 떨어뜨리지 않는다**. 대신 그 이후 �
 
 #### 11.5 Log-rank test (Mantel–Haenszel) (slides 14–20)
 
-📑 핸드아웃 slides 14–20 · 7장 · 클릭하면 크게 보기
+📑 핸드아웃 slides 14–20
 
 두 그룹(예: 여성 vs 남성)의 생존곡선이 같은지 검정. 여성이 50개월까지 조금 나아 보이지만 이후 둘 다 50% 근처로 평평해짐 — censoring 때문에 단순한 two-sample t-test는 쓸 수 없다.
 
@@ -212,7 +160,7 @@ $H_0: S_1(t)=S_2(t)\ \forall t$, "risk set". 회귀 관점 비교: 연속형 $Y\
 
 #### 11.6 가설검정 "3대장": LRT · Wald · Score (slides 33, 48)
 
-📑 핸드아웃 slides 33, 48 · 2장 · 클릭하면 크게 보기
+📑 핸드아웃 slides 33, 48
 
 **Likelihood ratio test (LRT)**
 
@@ -257,7 +205,7 @@ Hypothesis testing: $-2\log\frac{L_{H_0}}{L_{H_1}}\sim\chi^2$ (LRT), $\hat\beta/
 
 #### 11.7 Cox 비례위험(Proportional Hazards) 모형 (slides 21–25)
 
-📑 핸드아웃 slides 21–25 · 5장 · 클릭하면 크게 보기
+📑 핸드아웃 slides 21–25
 
 생존시간 T를 예측하는 회귀. $\log(Y)$를 X에 선형회귀하고 싶지만 **censoring 때문에 불가** → KM과 같은 "순차적" 아이디어를 쓰는 David Cox의 접근.
 
@@ -287,7 +235,7 @@ p=1, 이진 공변량. **윗줄(PH 성립)**: log hazard가 상수만큼 차이(
 
 **📝 내 노트 (slides 24–25 뒤) — 교수님 강조**
 
-남녀 관계없이 모든 x가 0일 때 = reference 라인에서의 사망률(intensity). 설명변수가 있으면 hazard가 곱해진 형태. 두 개의 ratio를 보면 eβ, 시간에 의존하지 않는다 → 비례위험. 그래서 이렇게 모델을 쓰기만 하면 assumption을 만족. 회귀계수는 exponential을 취해서 eβ로 의미. h₀(t)가 정해져 있지 않음 → arbitrary, non-parametric; non-parametric과 parametric이 섞여 있으면 **semi-parametric**. 매우 robust함 — Cox가 세상에 기여한 중요한 것, 가장 많이 쓰이는 모델, 엄청난 숫자로 인용된 페이퍼. 여기 Cox 모델에 반기를 들었음:
+남녀 관계없이 모든 x가 0일 때 = reference 라인에서의 사망률(intensity). 설명변수가 있으면 hazard가 곱해진 형태. 두 개의 ratio를 보면 e^β, 시간에 의존하지 않는다 → 비례위험. 그래서 이렇게 모델을 쓰기만 하면 assumption을 만족. 회귀계수는 exponential을 취해서 e^β로 의미. h₀(t)가 정해져 있지 않음 → arbitrary, non-parametric; non-parametric과 parametric이 섞여 있으면 **semi-parametric**. 매우 robust함 — Cox가 세상에 기여한 중요한 것, 가장 많이 쓰이는 모델, 엄청난 숫자로 인용된 페이퍼. 여기 Cox 모델에 반기를 들었음:
 
 **"Hazard는 인과성을 표현하는 게 아님. 그러면 뭘로 봐야 하나? 서바이벌 function(survival curve)으로 봐라."** 그 그룹이 수백 명의 박사를 배출시키고, 굉장히 많은 그룹들에 대해서 hazard 모델은 나쁜 거라는 인식이 현재는 많이 잡혀 있다. 암 종마다 다른 서바이벌 모델이 필요함.
 
@@ -309,7 +257,7 @@ HR = 2는 "사망 확률이 2배"가 아니라 **매 순간의 위험률(hazard)
 
 #### 11.8 Partial likelihood (slides 26–32, 34)
 
-📑 핸드아웃 slides 26–32, 34 · 8장 · 클릭하면 크게 보기
+📑 핸드아웃 slides 26–32, 34
 
 $h_0$의 형태를 모르니 $h(t|x_i)$를 가능도에 그냥 대입해 최대가능도로 β를 추정할 수 없다. **Cox 모형의 마법**: $h_0(t)$를 지정하지 않고도 β를 추정할 수 있다 — KM, log-rank와 같은 "sequential in time" 논리.
 
@@ -378,3 +326,77 @@ Cox의 아이디어: hazard × Δt = 다음 순간 죽을 확률. “t에 누군
 - coxph가 주는 추정치·SE·신뢰구간·p-value는 모두 **maximum partial likelihood**(와 Fisher information 스타일의 2차 미분)에서 나온다.
 - **baseline hazard가 무엇이든**(사건 시간의 분포가 무엇이든) PH 가정만 맞으면 β̂는 참값으로 수렴 → Cox 모형의 유연성·robustness.
 - 교수님 질문 **“그럼 공짜일까요?”** → 양수 분포(gamma, **Weibull** 등)로 $h_0(t)=\alpha t^{\gamma}$처럼 지정하면, 분포가 맞을 때는 PL보다 **훨씬 정확(효율적)**하지만 틀리면 β가 엉뚱한 곳으로 갈 수 있다 = **trade-off**. left·right censoring과 truncation이 복잡하게 섞인 문제는 모수적 모형으로 풀어야 할 때도 있으니 “공부는 broad하게”.
+
+#### 11.9 Cox 결과 해석: BrainCancer · Publication · R 출력 (slides 35–40, 48)
+
+📑 핸드아웃 slides 35–40, 48
+
+##### BrainCancer (slide 35)
+
+|  | Coefficient | Std. error | z | p-value | e^β (HR) |
+| --- | --- | --- | --- | --- | --- |
+| `sex[Male]` | 0.18 | 0.36 | 0.51 | 0.61 | 1.20 |
+| `diagnosis[LG Glioma]` | 0.92 | 0.64 | 1.43 | 0.15 | 2.51 |
+| `diagnosis[HG Glioma]` | 2.15 | 0.45 | 4.78 | 0.00 | 8.58 |
+| `diagnosis[Other]` | 0.89 | 0.66 | 1.35 | 0.18 | 2.44 |
+| `loc[Supratentorial]` | 0.44 | 0.70 | 0.63 | 0.53 | 1.55 |
+| `ki` | −0.05 | 0.02 | −3.00 | <0.01 | 0.95 |
+| `gtv` | 0.03 | 0.02 | 1.54 | 0.12 | 1.03 |
+| `stereo[SRT]` | 0.18 | 0.60 | 0.30 | 0.77 | 1.20 |
+
+- **ki**: Karnofsky index 1 증가 → 순간 사망 위험이 $\exp(-0.05)=0.95$배 (약 5% 감소). 즉 ki가 높을수록 어느 시점에서든 사망 위험이 낮다. 매우 유의(p=0.0027).
+- **HG glioma**: 기준범주(meningioma) 대비 hazard가 $e^{2.15}\approx8.6$배 (나머지 변수 고정).
+- (마지막 열 HR은 학습용으로 계산해 넣은 값입니다.)
+
+**📝 내 노트 (slide 35 뒤)**
+
+Cox 모델 돌리면 나오는 형태. 실제 해석은 여기다 exponential을 취해서 나옴. index가 1 score 증가 → (위험 감소). 그 시점까지 살았을 때 다음 시점까지 살 확률, 그런 것들이.
+
+##### Publication 데이터 (slides 36–40)
+
+- NHLBI 지원 임상시험 244건의 **논문 출판까지 걸린 시간**(개월). 156건만 연구기간 중 출판, 나머지 censored. 공변량: `clinend`(임상 endpoint), `multi`(다기관), `mech`(NIH 내 funding 방식), `sampsize`, `budget`, `impact`(인용 수 관련), `posres`(positive/유의한 결과).
+- 여기서 "사건" = 출판. **hazard가 크다 = 더 빨리 출판**된다.
+- `posres`로 나눈 KM 곡선: 약간의 차이, **log-rank p = 0.36** (인상적이지 않음).
+- 모든 변수를 넣은 Cox: `posres[Yes]` β=0.55 (SE 0.18, z=3.02, p≈0.00) → 다른 공변량을 고정했을 때 positive 결과 연구의 출판 "hazard"가 $e^{0.55}\approx$ **1.74배**. `impact` β=0.06 (z=8.23)도 매우 유의.
+- 다른 변수를 보정한 **adjusted survival curves**(baseline hazard 추정 + 다른 변수는 평균값, `mech`는 최빈범주 R01)에서는 positive vs negative 차이가 뚜렷 — *"What has happened?"* → 단변량(log-rank)에서는 다른 변수들(특히 impact 등)의 영향에 효과가 가려져 있었고, **다변량 보정 후** 드러난 것.
+
+**📝 내 노트 (slides 36–39 뒤)**
+
+저널에 publication될 때까지의 시간 — 몇 년 만에 실리냐. 요새는 이런 주제가 중요하다, 주제만 잘 잡으면 서바이벌 모델. end point를 뭘로 잡았냐, 기관 간의 승인(행정적으로 버거운 일), 어디서 fund를 받았냐, 예산, 트라이얼의 결과가 유의했냐. Result가 positive하면 대략 1.74 — Hazard가 높으면 출간이 빠름, **출간 가능성이 당겨졌다**는 것. 함수 2~3개로 모든 분석 진행 가능.
+
+##### R 출력 읽기 (교수님 추가 slide 48)
+
+```
+> fit.cox <- coxph(Surv(time, status) ~ sex)
+> summary(fit.cox)
+  n= 88, number of events= 35
+          coef exp(coef) se(coef)     z Pr(>|z|)
+sexMale 0.4077    1.5033   0.3420 1.192    0.233
+
+        exp(coef) exp(-coef) lower .95 upper .95
+sexMale     1.503     0.6652     0.769     2.939
+
+Concordance= 0.565  (se = 0.045 )
+Likelihood ratio test= 1.44  on 1 df,   p=0.23
+Wald test            = 1.42  on 1 df,   p=0.233
+Score (logrank) test = 1.44  on 1 df,   p=0.23
+```
+
+- `exp(coef)=1.503`: 남성의 hazard가 여성의 1.5배 — 그러나 95% CI(0.769, 2.939)가 **1을 포함** → 유의하지 않음(p=0.233).
+- CI = $\exp(\hat\beta\pm1.96\,\mathrm{SE})=\exp(0.4077\pm1.96\times0.342)=(e^{-0.263},e^{1.078})=(0.769,\,2.939)$.
+- Wald 통계량 1.42 = $z^2=1.192^2$. LRT 1.44 ≈ Wald 1.42 ≈ Score 1.44 → **세 검정이 거의 같은 값**(점근적 동치), 그리고 **Score = log-rank**.
+- `Concordance=0.565` = 이 모형의 C-index (11.11 참고).
+
+**💡 R 함수 정리**
+
+`survfit(Surv(time,status) ~ sex)` → KM 곡선 · `survdiff(Surv(time,status) ~ sex)` → log-rank 검정 · `coxph(Surv(time,status) ~ ...)` → Cox PH · `glmnet(x, y, family="cox")` → 정규화 Cox. (Python: `scikit-survival`)
+
+**🎓 교수님 강조 — 녹음③ 11:02–20:47 (20:50~)**
+
+- Cox 모형에는 **intercept가 없다** — $h_0(t)$에 흡수되어 있다. “intercept 안 나왔다고 모니터 긁어 봤자 더 보이는 거 없습니다.”
+- **동점(ties)**은 데이터 해상도의 문제(월·분기 단위 기록 → 한 시점에 여러 명 사망). coxph 옵션: Breslow(가장 거친 근사·가장 빠름) · **Efron(중간·기본값)** · exact(가장 정확·느림). “Efron이 디폴트인 거 충분하다. 논문에서도 무방합니다.” 교수님은 Efron과 exact를 항상 둘 다 돌려 보는데 크게 벌어진 적이 없었고, Breslow는 동시 사망이 많으면 근사가 나빠져 “추천하기 좀 어렵습니다.”
+- 교수님 질문 **“여러 명이 동시에 죽으면 그 시점의 likelihood는 어떻게 만들까요?”** → A가 먼저·B가 다음, B가 먼저·A가 다음 — 가능한 순서의 확률을 모두 더한다(exact). 10명이 동시에 죽으면 10! 개의 항 → 그래서 근사가 필요하다.
+- baseline hazard는 β와 함께 **Breslow estimator**로 이미 계산되어 있다 → $\hat S(t\mid x)$를 유도할 수 있고, survival curve로 보고하려는 (인과추론) 사람들에게 매우 중요한 루트.
+- BrainCancer: ki의 $e^{-0.05}=0.95$ — Karnofsky 점수(0 = 사망 … 100 = 완전 정상)가 1점 오르면 hazard가 약 5% 줄어든다.
+- Publication 데이터, 교수님 질문 **“여기서 제일 중요한 변수는 뭘까요?”** → **posres**(결과가 유의했나): 유의하면 확 당겨서 출간, 아니면 지연. $e^{0.55}\approx1.74$ — 여기서는 사건이 **출간**이라 hazard가 큰 게 좋은 것(더 빨리 출간). 사망이 아닌 사건에서는 HR의 방향 해석에 주의!
+- R survival 패키지: `Surv` 객체 + `coxph` + `survfit` — “함수 2–3개로 이 모든 분석을 다 진행할 수 있습니다.”

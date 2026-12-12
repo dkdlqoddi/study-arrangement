@@ -655,18 +655,18 @@
      "files": [
       {
        "path": "docs/week09_20261104/study_guide_summary_part01.md",
-       "tokens": 11151,
-       "chars": 18715
+       "tokens": 11611,
+       "chars": 19561
       },
       {
        "path": "docs/week09_20261104/study_guide_summary_part02.md",
-       "tokens": 10340,
-       "chars": 17232
+       "tokens": 10307,
+       "chars": 17203
       },
       {
        "path": "docs/week09_20261104/study_guide_summary_part03.md",
-       "tokens": 8590,
-       "chars": 13272
+       "tokens": 8942,
+       "chars": 13821
       }
      ],
      "source": "machine_learning_for_health_science/20261104/9차시 시험대비 학습자료(요약본).md",
@@ -689,7 +689,7 @@
    ],
    "photos": 0,
    "audio": 0,
-   "src_bytes": 19049088,
+   "src_bytes": 19051679,
    "exam_focus": "PCA 문제 max Var(αᵀX) s.t. αᵀα = 1 → 공분산행렬의 첫 고유벡터·최댓값 = 첫 고유값(\"손으로 풀 수 있어요\") · PCR이 Y를 보지 않는 본질적 문제(\"허황된 꿈\", 꼬랑지 성분) vs PLS의 Cor²·Var · 표준화(\"패키지 10%는 안 해 줌\") · \"목적함수를 이해하는 게 100배, 1000배 중요\" · 다항회귀 → 스플라인 → 평활 스플라인의 흐름 · 면담형 2~3분 설명(요약본 §6.4)",
    "exam_label": "2026-12-16 기말고사 대비 — 형식은 ETL 공지 확인",
    "compiled_keywords": {}
@@ -721,28 +721,28 @@
      "files": [
       {
        "path": "docs/week10_20261111/study_guide_summary_part01.md",
-       "tokens": 10837,
-       "chars": 20151
+       "tokens": 10820,
+       "chars": 20130
       },
       {
        "path": "docs/week10_20261111/study_guide_summary_part02.md",
-       "tokens": 11228,
-       "chars": 21388
+       "tokens": 11211,
+       "chars": 21367
       },
       {
        "path": "docs/week10_20261111/study_guide_summary_part03.md",
-       "tokens": 11712,
-       "chars": 22565
+       "tokens": 11695,
+       "chars": 22544
       },
       {
        "path": "docs/week10_20261111/study_guide_summary_part04.md",
-       "tokens": 11701,
-       "chars": 21577
+       "tokens": 11684,
+       "chars": 21556
       },
       {
        "path": "docs/week10_20261111/study_guide_summary_part05.md",
-       "tokens": 10557,
-       "chars": 19305
+       "tokens": 10540,
+       "chars": 19284
       }
      ],
      "source": "machine_learning_for_health_science/20261111/index.html",
@@ -815,23 +815,23 @@
      "files": [
       {
        "path": "docs/week11_20261118/study_guide_summary_part01.md",
-       "tokens": 11647,
-       "chars": 22385
+       "tokens": 11673,
+       "chars": 22510
       },
       {
        "path": "docs/week11_20261118/study_guide_summary_part02.md",
-       "tokens": 11871,
-       "chars": 23283
+       "tokens": 11691,
+       "chars": 22988
       },
       {
        "path": "docs/week11_20261118/study_guide_summary_part03.md",
-       "tokens": 11736,
-       "chars": 21589
+       "tokens": 6455,
+       "chars": 12202
       },
       {
        "path": "docs/week11_20261118/study_guide_summary_part04.md",
-       "tokens": 1964,
-       "chars": 3914
+       "tokens": 7404,
+       "chars": 13737
       }
      ],
      "source": "machine_learning_for_health_science/20261118/ML4HS_20261118_study_guide.html",
@@ -841,10 +841,10 @@
       "method": "html-guide",
       "title": "ML4HS 11/18 학습자료",
       "transcript_blocks": 0,
-      "body_chars": 68888,
+      "body_chars": 69330,
       "transcript_chars": 0,
       "katex_annot": 0,
-      "katex_rebuilt": 698,
+      "katex_rebuilt": 674,
       "mathjax": 0,
       "mcq": 0,
       "flashcards": 0,
@@ -904,13 +904,13 @@
      "files": [
       {
        "path": "docs/week12_20261125/study_guide_summary_part01.md",
-       "tokens": 9597,
-       "chars": 17695
+       "tokens": 9920,
+       "chars": 18693
       },
       {
        "path": "docs/week12_20261125/study_guide_summary_part02.md",
-       "tokens": 11775,
-       "chars": 22071
+       "tokens": 11832,
+       "chars": 22170
       },
       {
        "path": "docs/week12_20261125/study_guide_summary_part03.md",
@@ -919,18 +919,18 @@
       },
       {
        "path": "docs/week12_20261125/study_guide_summary_part04.md",
-       "tokens": 11252,
-       "chars": 21135
+       "tokens": 11540,
+       "chars": 22182
       },
       {
        "path": "docs/week12_20261125/study_guide_summary_part05.md",
-       "tokens": 10541,
-       "chars": 19625
+       "tokens": 10899,
+       "chars": 20844
       },
       {
        "path": "docs/week12_20261125/study_guide_summary_part06.md",
-       "tokens": 3985,
-       "chars": 7265
+       "tokens": 4009,
+       "chars": 7309
       }
      ],
      "source": "machine_learning_for_health_science/20261125/20261125_학습자료.html",
@@ -940,9 +940,9 @@
       "method": "html-guide",
       "title": "11/25 강의 학습자료 — SVM · Deep Learning · Dropout/Noise = Ridge",
       "transcript_blocks": 1,
-      "body_chars": 106112,
+      "body_chars": 109420,
       "transcript_chars": 64592,
-      "katex_annot": 724,
+      "katex_annot": 684,
       "katex_rebuilt": 0,
       "mathjax": 0,
       "mcq": 16,
@@ -1007,38 +1007,33 @@
      "files": [
       {
        "path": "docs/week13_20261202/study_guide_summary_part01.md",
-       "tokens": 10581,
-       "chars": 21729
+       "tokens": 11807,
+       "chars": 24230
       },
       {
        "path": "docs/week13_20261202/study_guide_summary_part02.md",
-       "tokens": 10392,
-       "chars": 20307
+       "tokens": 11099,
+       "chars": 21704
       },
       {
        "path": "docs/week13_20261202/study_guide_summary_part03.md",
-       "tokens": 11507,
-       "chars": 22893
+       "tokens": 11304,
+       "chars": 22400
       },
       {
        "path": "docs/week13_20261202/study_guide_summary_part04.md",
-       "tokens": 9738,
-       "chars": 18913
+       "tokens": 11165,
+       "chars": 20939
       },
       {
        "path": "docs/week13_20261202/study_guide_summary_part05.md",
-       "tokens": 2801,
-       "chars": 4952
+       "tokens": 8655,
+       "chars": 15886
       },
       {
        "path": "docs/week13_20261202/study_guide_summary_part06.md",
-       "tokens": 11838,
-       "chars": 22281
-      },
-      {
-       "path": "docs/week13_20261202/study_guide_summary_part07.md",
-       "tokens": 1656,
-       "chars": 3354
+       "tokens": 3842,
+       "chars": 8025
       }
      ],
      "source": "machine_learning_for_health_science/20261202/20261202_study_guide.html",
@@ -1048,9 +1043,9 @@
       "method": "html-guide",
       "title": "ML for Health Science · 12/2 강의 학습자료 (Ch10 · Ch11 · Ch13)",
       "transcript_blocks": 0,
-      "body_chars": 110615,
+      "body_chars": 110065,
       "transcript_chars": 0,
-      "katex_annot": 585,
+      "katex_annot": 522,
       "katex_rebuilt": 0,
       "mathjax": 0,
       "mcq": 49,
@@ -1098,38 +1093,38 @@
    "files": [
     {
      "path": "docs/compiled/final_predictions_part01.md",
-     "tokens": 9234,
-     "chars": 14696
+     "tokens": 9374,
+     "chars": 14918
     },
     {
      "path": "docs/compiled/final_predictions_part02.md",
-     "tokens": 9177,
-     "chars": 14226
+     "tokens": 9309,
+     "chars": 14415
     },
     {
      "path": "docs/compiled/final_predictions_part03.md",
-     "tokens": 7777,
-     "chars": 12148
+     "tokens": 7813,
+     "chars": 12237
     },
     {
      "path": "docs/compiled/final_predictions_part04.md",
-     "tokens": 7320,
-     "chars": 11272
+     "tokens": 7453,
+     "chars": 11474
     },
     {
      "path": "docs/compiled/final_predictions_part05.md",
-     "tokens": 6120,
-     "chars": 9831
+     "tokens": 6130,
+     "chars": 9846
     },
     {
      "path": "docs/compiled/final_predictions_part06.md",
-     "tokens": 11322,
-     "chars": 18916
+     "tokens": 11739,
+     "chars": 19693
     },
     {
      "path": "docs/compiled/final_predictions_part07.md",
-     "tokens": 2896,
-     "chars": 6688
+     "tokens": 3480,
+     "chars": 7860
     }
    ],
    "source": "tools/content/final_predictions.md",
@@ -1146,13 +1141,13 @@
    "files": [
     {
      "path": "docs/compiled/final_interview_part01.md",
-     "tokens": 11007,
-     "chars": 18225
+     "tokens": 11165,
+     "chars": 18524
     },
     {
      "path": "docs/compiled/final_interview_part02.md",
-     "tokens": 5840,
-     "chars": 10495
+     "tokens": 5908,
+     "chars": 10692
     }
    ],
    "source": "tools/content/final_interview.md",
@@ -1169,13 +1164,13 @@
    "files": [
     {
      "path": "docs/compiled/final_prompt_book_part01.md",
-     "tokens": 6519,
-     "chars": 10707
+     "tokens": 6986,
+     "chars": 11518
     },
     {
      "path": "docs/compiled/final_prompt_book_part02.md",
-     "tokens": 7598,
-     "chars": 14223
+     "tokens": 7697,
+     "chars": 14408
     }
    ],
    "source": "tools/content/final_prompt_book.md",
@@ -1192,13 +1187,13 @@
    "files": [
     {
      "path": "docs/compiled/final_rubric_part01.md",
-     "tokens": 11592,
-     "chars": 18429
+     "tokens": 9746,
+     "chars": 15281
     },
     {
      "path": "docs/compiled/final_rubric_part02.md",
-     "tokens": 1051,
-     "chars": 1930
+     "tokens": 3085,
+     "chars": 5364
     }
    ],
    "source": "tools/content/final_rubric.md",
@@ -1220,8 +1215,8 @@
     },
     {
      "path": "docs/compiled/overviews_part02.md",
-     "tokens": 11361,
-     "chars": 20716
+     "tokens": 11434,
+     "chars": 20828
     }
    ],
    "source": "각 차시 학습자료",
@@ -1254,8 +1249,8 @@
     },
     {
      "path": "docs/compiled/summary_tables_part04.md",
-     "tokens": 6596,
-     "chars": 13251
+     "tokens": 6621,
+     "chars": 13340
     }
    ],
    "source": "각 차시 학습자료",
@@ -1278,13 +1273,13 @@
     },
     {
      "path": "docs/compiled/glossary_part02.md",
-     "tokens": 10495,
-     "chars": 19279
+     "tokens": 10501,
+     "chars": 19289
     },
     {
      "path": "docs/compiled/glossary_part03.md",
-     "tokens": 3921,
-     "chars": 8189
+     "tokens": 3901,
+     "chars": 8161
     }
    ],
    "source": "각 차시 학습자료",
@@ -1302,13 +1297,13 @@
    "files": [
     {
      "path": "docs/compiled/key_points_part01.md",
-     "tokens": 11699,
-     "chars": 20818
+     "tokens": 11471,
+     "chars": 20354
     },
     {
      "path": "docs/compiled/key_points_part02.md",
-     "tokens": 9491,
-     "chars": 17305
+     "tokens": 9719,
+     "chars": 17768
     },
     {
      "path": "docs/compiled/key_points_part03.md",
@@ -1322,13 +1317,13 @@
     },
     {
      "path": "docs/compiled/key_points_part05.md",
-     "tokens": 10778,
-     "chars": 18976
+     "tokens": 11537,
+     "chars": 20340
     },
     {
      "path": "docs/compiled/key_points_part06.md",
-     "tokens": 7125,
-     "chars": 13507
+     "tokens": 6369,
+     "chars": 12146
     }
    ],
    "source": "각 차시 학습자료",
@@ -1376,28 +1371,28 @@
     },
     {
      "path": "docs/compiled/exam_questions_part07.md",
-     "tokens": 11635,
-     "chars": 19004
+     "tokens": 11360,
+     "chars": 18535
     },
     {
      "path": "docs/compiled/exam_questions_part08.md",
-     "tokens": 10332,
-     "chars": 17006
+     "tokens": 10715,
+     "chars": 17648
     },
     {
      "path": "docs/compiled/exam_questions_part09.md",
-     "tokens": 11544,
-     "chars": 20457
+     "tokens": 11393,
+     "chars": 20193
     },
     {
      "path": "docs/compiled/exam_questions_part10.md",
-     "tokens": 3988,
-     "chars": 6995
+     "tokens": 5141,
+     "chars": 9081
     },
     {
      "path": "docs/compiled/exam_questions_part11.md",
-     "tokens": 9481,
-     "chars": 17290
+     "tokens": 8536,
+     "chars": 15640
     }
    ],
    "source": "각 차시 학습자료",
@@ -1420,8 +1415,8 @@
     },
     {
      "path": "docs/compiled/checklists_part02.md",
-     "tokens": 6327,
-     "chars": 10922
+     "tokens": 6427,
+     "chars": 11094
     }
    ],
    "source": "각 차시 학습자료",
@@ -1502,7 +1497,7 @@
    ],
    "source": "tools/content/formulas.md",
    "method": "manual",
-   "note": "수업에서 다룬 핵심 수식을 LaTeX로 정리하고 어느 차시 요약본 절에 나오는지 표시. AI 정리본(교수님 말씀 아님).",
+   "note": "1~8차시(중간고사 범위) 핵심 수식을 LaTeX로 정리하고 어느 차시 요약본 절에 나오는지 표시(9~13차시 수식은 각 차시 요약본의 공식 절). AI 정리본(교수님 말씀 아님).",
    "stats": {},
    "public": true,
    "place": ""

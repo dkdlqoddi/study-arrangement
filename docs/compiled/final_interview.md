@@ -5,5 +5,5 @@
 
 | 부 | 포함된 절(제목) | tokens | raw URL |
 |---|---|---|---|
-| [1부](final_interview_part01.md) | 기말 면담(구술) 대비 — 주제별 2분 설명·꼬리 질문·연습법 (2026-12-16) · 0. 면담 대비 원칙 · 1. 학기를 꿰는 설명 (I1~I3) · 2. 차원축소·비선형 모형·환경보건 응용 (I4~I8, 9~10차시) · 3. 트리·앙상블·서포트 벡터 머신 (I9~I14, 10~12차시) | 11,007 | `https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_interview_part01.md` |
-| [2부](final_interview_part02.md) | 4. 딥러닝·생존분석·다중검정 (I15~I21, 12~13차시) · 5. 함께 볼 질문 모음 (학습자료 원문) · 6. ChatGPT를 면접관으로 쓰는 연습 프롬프트 · 7. 자기 평가표 (주제마다 0~2점, 10점 만점) | 5,840 | `https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_interview_part02.md` |
+| [1부](final_interview_part01.md) | 기말 면담(구술) 대비 — 주제별 2분 설명·꼬리 질문·연습법 (2026-12-16) · 0. 면담 대비 원칙 · 1. 학기를 꿰는 설명 (I1~I3) · 2. 차원축소·비선형 모형·환경보건 응용 (I4~I8, 9~10차시) · 3. 트리·앙상블·서포트 벡터 머신 (I9~I14, 10~12차시) | 11,165 | `https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_interview_part01.md` |
+| [2부](final_interview_part02.md) | 4. 딥러닝·생존분석·다중검정 (I15~I21, 12~13차시) · 5. 함께 볼 질문 모음 (학습자료 원문) · 6. ChatGPT를 면접관으로 쓰는 연습 프롬프트 · 7. 자기 평가표 (주제마다 0~2점, 10점 만점) | 5,908 | `https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_interview_part02.md` |

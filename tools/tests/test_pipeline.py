@@ -10,6 +10,7 @@ from pathlib import Path
 import pytest
 
 TOOLS = Path(__file__).resolve().parents[1]
+ROOT = TOOLS.parent
 sys.path.insert(0, str(TOOLS))
 
 import pdfmd  # noqa: E402
@@ -106,3 +107,42 @@ def test_public_categories_are_only_summary_and_compiled():
 
 def test_header_reserve_keeps_parts_under_limit():
     assert cs.HEADER_RESERVE >= 300 and cs.HUB_BUDGET_TOKENS <= cs.MAX_TOKENS
+
+
+def test_split_md_keeps_parent_heading_with_children():
+    """'### 6.' 제목이 앞 소절 끝에 붙어 앞 파트에 제목만 남고 하위 절은 다음 파트로 가면 안 된다."""
+    body = "## 문서\n\n" + "".join(f"#### 5.{i} 소절\n\n" + "가나다 " * 400 + "\n\n" for i in range(1, 4))
+    body += "### 6. 큰 절\n\n짧은 도입문.\n\n" + "".join(f"#### 6.{i} 소절\n\n" + "라마바 " * 400 + "\n\n" for i in range(1, 3))
+    parts = cs.split_md(body, 1500)
+    assert len(parts) > 1
+    for a, b in zip(parts, parts[1:]):
+        assert not cs._orphan_heading(a, b), a[-80:]
+    assert any(p.lstrip().startswith("### 6. 큰 절") for p in parts)
+
+
+def _body(path: Path) -> str:
+    t = path.read_text(encoding="utf-8")
+    return t.split("\n---\n", 1)[1] if "\n---\n" in t else t
+
+
+def test_public_parts_do_not_end_with_orphan_heading():
+    """공개 문서의 연속한 두 파트에서, 앞 파트가 '제목 + 짧은 도입문'으로 끝나고 뒤 파트가 그 하위 절로 시작하면 안 된다
+    (색인이 앞 파트를 가리키면 AI가 제목만 있는 파트를 연다)."""
+    bad = []
+    for first in sorted(ROOT.glob("docs/**/*_part01.md")):
+        stem = first.name[: -len("_part01.md")]
+        parts = sorted(first.parent.glob(stem + "_part*.md"))
+        for a, b in zip(parts, parts[1:]):
+            if cs._orphan_heading(_body(a), _body(b)):
+                bad.append(str(a.relative_to(ROOT)))
+    assert not bad, bad
+
+
+def test_public_docs_have_no_private_use_chars():
+    """KaTeX 전용 글리프(U+E020 = \\not 등 사설 영역 문자)가 남으면 ≠ 가 = 로 읽힌다."""
+    bad = []
+    for f in sorted(ROOT.glob("docs/**/*.md")):
+        for i, ln in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+            if any("\ue000" <= ch <= "\uf8ff" for ch in ln):
+                bad.append(f"{f.relative_to(ROOT)}:{i}")
+    assert not bad, bad

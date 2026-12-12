@@ -1,7 +1,7 @@
 <!-- 자동 생성 파일: tools/convert_sources.py 가 원본에서 변환. 직접 수정하지 말고 원본/스크립트를 고치세요. -->
 # 12차시 학습자료 (HTML 학습자료 변환본) (4/6)
 
-> 원본: `machine_learning_for_health_science/20261125/20261125_학습자료.html` · 변환 방식: html-guide · 생성일: 2026-12-12 · 수식 724개 · 객관식 16문항 · 플래시카드 40장
+> 원본: `machine_learning_for_health_science/20261125/20261125_학습자료.html` · 변환 방식: html-guide · 생성일: 2026-12-12 · 수식 684개 · 객관식 16문항 · 플래시카드 40장
 > ⚠️ HTML 자습 자료를 Markdown으로 옮긴 것입니다. 슬라이드·칠판·필기 이미지는 빠졌고 그림 설명만 남겼습니다. 녹음 전사 원문은 비공개로 분리했습니다. 'Claude 해설·정리·출제'와 '(Claude 보충)'은 AI가 쓴 설명입니다(교수님 말씀 아님).
 > [◀ 이전 부분](study_guide_summary_part03.md) · [다음 부분 ▶](study_guide_summary_part05.md) · [주차 인덱스](README.md) · [전체 인덱스](../../INDEX.md)
 
@@ -47,7 +47,7 @@ $$
 $$
 
 - RNN forecaster는 구조적으로 전통적 **자기회귀(autoregression)**와 비슷.
-- 반응 $\y=(v_{L+1},\dots,v_T)$, 설계행렬 $\mathbf M$의 각 행 = (1, 직전 L개 값) → OLS = **AR(L)**.
+- 반응 $\mathbf{y}=(v_{L+1},\dots,v_T)$, 설계행렬 $\mathbf M$의 각 행 = (1, 직전 L개 값) → OLS = **AR(L)**.
 - DJ_return, log_volatility의 시차도 넣으면 열 수 = **3L+1**.
 
 [그림: Ch10 Deep Learning · 슬라이드 31 AR(5) R² 0.41 (16개 모수) ≈ RNN 0.42 (205개 모수); day_of_week 넣으면 모두 0.46]
@@ -298,10 +298,10 @@ ridge 해 $(X^\top X+\lambda I)^{-1}X^\top y$에서 λ → 0⁺로 보낸 극한
 
 **🧭 두 증명의 공통 뼈대 (이것만 기억하면 둘 다 재현 가능)**
 
-1. **잡음 표현**: 교란된 공변량을 $\tilde{\x}_i = \x_i + (\text{평균 0인 잡음})$ 꼴로 쓴다.
-2. **잔차 분해**: $y_i-\tilde{\x}_i^\top\bb = r_i - (\text{잡음})^\top\bb$, 여기서 $r_i = y_i-\x_i^\top\bb$ (보통 잔차). 제곱을 전개하면 세 항.
-3. **데이터를 고정(조건부)하고 잡음에 대해서만 기댓값**: 1항 $= r_i^2$, 교차항 $=0$ (잡음 평균 0), 3항 $= \bb^\top \Cov(\text{잡음})\bb$ → **벌점(penalty)**.
-4. **행(i)에 대해 합하고 미분 = 0** → $(\X^\top\X + \text{벌점 행렬})^{-1}\X^\top\y$ = ridge 꼴의 해.
+1. **잡음 표현**: 교란된 공변량을 $\tilde{\mathbf{x}}_i = \mathbf{x}_i + (\text{평균 0인 잡음})$ 꼴로 쓴다.
+2. **잔차 분해**: $y_i-\tilde{\mathbf{x}}_i^\top\boldsymbol{\beta} = r_i - (\text{잡음})^\top\boldsymbol{\beta}$, 여기서 $r_i = y_i-\mathbf{x}_i^\top\boldsymbol{\beta}$ (보통 잔차). 제곱을 전개하면 세 항.
+3. **데이터를 고정(조건부)하고 잡음에 대해서만 기댓값**: 1항 $= r_i^2$, 교차항 $=0$ (잡음 평균 0), 3항 $= \boldsymbol{\beta}^\top \operatorname{Cov}(\text{잡음})\boldsymbol{\beta}$ → **벌점(penalty)**.
+4. **행(i)에 대해 합하고 미분 = 0** → $(\mathbf{X}^\top\mathbf{X} + \text{벌점 행렬})^{-1}\mathbf{X}^\top\mathbf{y}$ = ridge 꼴의 해.
 
 즉 “랜덤하게 망가뜨린 데이터로 최소제곱을 하는 것” = “원래 데이터로 최소제곱 + L2 벌점”. 잡음의 **분산**이 곧 **벌점의 크기 λ**가 됩니다.
 
@@ -310,7 +310,7 @@ ridge 해 $(X^\top X+\lambda I)^{-1}X^\top y$에서 λ → 0⁺로 보낸 극한
 [그림: Dropout as a Ridge Penalty (교수님 덱) · 1 / 6 결론 한 줄: 마스크에 대한 기댓값을 취하면 가중 ridge]
 
 $$
-\E_m\!\left[\sum_{i=1}^n \big(y_i-\tilde{\x}_i^\top\bb\big)^2 \,\Big|\, \X,\y\right] \;=\; \|\y-\X\bb\|^2 \;+\; \frac{q}{1-q}\,\bb^\top \mathbf{D}\,\bb,\qquad \mathbf{D}=\diag\!\Big(\textstyle\sum_i x_{i1}^2,\dots,\sum_i x_{ip}^2\Big)
+\mathbb{E}_m\!\left[\sum_{i=1}^n \big(y_i-\tilde{\mathbf{x}}_i^\top\boldsymbol{\beta}\big)^2 \,\Big|\, \mathbf{X},\mathbf{y}\right] \;=\; \|\mathbf{y}-\mathbf{X}\boldsymbol{\beta}\|^2 \;+\; \frac{q}{1-q}\,\boldsymbol{\beta}^\top \mathbf{D}\,\boldsymbol{\beta},\qquad \mathbf{D}=\operatorname{diag}\!\Big(\textstyle\sum_i x_{i1}^2,\dots,\sum_i x_{ip}^2\Big)
 $$
 
 ##### Setup — 공변량을 무작위로 떨어뜨리기
@@ -319,8 +319,8 @@ $$
 
 - **마스크** $m_{ij}\overset{iid}{\sim}\text{Bernoulli}(1-q)$: 각 원소 $x_{ij}$를 확률 $1-q$로 **살리고**, 확률 $q$로 **0으로 만든다**(drop). $q$ = drop 확률.
 - **재척도화** $\tilde{x}_{ij} = \dfrac{m_{ij}}{1-q}x_{ij}$: 살아남은 값을 $1/(1-q)$배 키워서 **평균이 변하지 않게** 한다. (Ch10 슬라이드 39의 “scale up the weights of those retained by $1/(1-\phi)$”와 같은 것. 거기서 $\phi$ = 여기의 $q$)
-- **Dropout loss** $\widetilde{\RSS}(\bb)=\sum_i (y_i-\tilde{\x}_i^\top\bb)^2$ 는 마스크를 뽑을 때마다 바뀌는 **확률변수**.
-- **목적함수** $L_q(\bb)=\E_m[\widetilde{\RSS}(\bb)\mid \X,\y]$: 데이터는 고정, **마스크에 대해서만** 평균.
+- **Dropout loss** $\widetilde{\operatorname{RSS}}(\boldsymbol{\beta})=\sum_i (y_i-\tilde{\mathbf{x}}_i^\top\boldsymbol{\beta})^2$ 는 마스크를 뽑을 때마다 바뀌는 **확률변수**.
+- **목적함수** $L_q(\boldsymbol{\beta})=\mathbb{E}_m[\widetilde{\operatorname{RSS}}(\boldsymbol{\beta})\mid \mathbf{X},\mathbf{y}]$: 데이터는 고정, **마스크에 대해서만** 평균.
 - 가정: 마스크는 데이터와 독립, 행·열 간에도 독립 / $y$는 건드리지 않음 / $q=0$이면 보통 최소제곱(OLS).
 
 ##### Step 1 — Dropout은 평균 0인 잡음이다
@@ -328,15 +328,15 @@ $$
 [그림: Dropout as a Ridge Penalty (교수님 덱) · 3 / 6 Step 1: 잡음 형태, 마스크 적률, 평균, 분산, 공분산]
 
 $$
-\delta_{ij} = \tilde{x}_{ij}-x_{ij} = \Big(\frac{m_{ij}}{1-q}-1\Big)x_{ij},\qquad \E[m_{ij}]=1-q,\quad \Var(m_{ij})=q(1-q)
+\delta_{ij} = \tilde{x}_{ij}-x_{ij} = \Big(\frac{m_{ij}}{1-q}-1\Big)x_{ij},\qquad \mathbb{E}[m_{ij}]=1-q,\quad \operatorname{Var}(m_{ij})=q(1-q)
 $$
 
 $$
-\E[\delta_{ij}\mid x_{ij}] = \Big(\frac{1-q}{1-q}-1\Big)x_{ij} = 0,\qquad \Var(\delta_{ij}\mid x_{ij}) = \frac{\Var(m_{ij})}{(1-q)^2}x_{ij}^2 = \frac{q}{1-q}\,x_{ij}^2
+\mathbb{E}[\delta_{ij}\mid x_{ij}] = \Big(\frac{1-q}{1-q}-1\Big)x_{ij} = 0,\qquad \operatorname{Var}(\delta_{ij}\mid x_{ij}) = \frac{\operatorname{Var}(m_{ij})}{(1-q)^2}x_{ij}^2 = \frac{q}{1-q}\,x_{ij}^2
 $$
 
 $$
-\Cov(\boldsymbol{\delta}_i\mid \x_i) = \frac{q}{1-q}\diag\big(x_{i1}^2,\dots,x_{ip}^2\big)\quad(\text{열끼리 독립 → 비대각 0})
+\operatorname{Cov}(\boldsymbol{\delta}_i\mid \mathbf{x}_i) = \frac{q}{1-q}\operatorname{diag}\big(x_{i1}^2,\dots,x_{ip}^2\big)\quad(\text{열끼리 독립 → 비대각 0})
 $$
 
 핵심 포인트: dropout 잡음의 분산은 $x_{ij}^2$에 비례 — **값이 큰 공변량일수록 잡음도 크다**(곱셈형 잡음). 상수 분산 $\sigma^2$를 갖는 덧셈형 잡음(3-2절)과 다른 점이고, 이것 때문에 결과가 “**가중**” ridge가 됩니다.
@@ -346,26 +346,26 @@ $$
 [그림: Dropout as a Ridge Penalty (교수님 덱) · 4 / 6 Step 2: 세 항의 조건부 기댓값 → 행마다 잔차제곱 + 벌점]
 
 $$
-\big(y_i-\tilde{\x}_i^\top\bb\big)^2 = \big(r_i-\boldsymbol{\delta}_i^\top\bb\big)^2 = r_i^2 - 2r_i\,\boldsymbol{\delta}_i^\top\bb + \big(\boldsymbol{\delta}_i^\top\bb\big)^2,\qquad r_i = y_i-\x_i^\top\bb
+\big(y_i-\tilde{\mathbf{x}}_i^\top\boldsymbol{\beta}\big)^2 = \big(r_i-\boldsymbol{\delta}_i^\top\boldsymbol{\beta}\big)^2 = r_i^2 - 2r_i\,\boldsymbol{\delta}_i^\top\boldsymbol{\beta} + \big(\boldsymbol{\delta}_i^\top\boldsymbol{\beta}\big)^2,\qquad r_i = y_i-\mathbf{x}_i^\top\boldsymbol{\beta}
 $$
 
 | 항 | 조건부 기댓값 | 이유 |
 | --- | --- | --- |
-| Term 1 | $\E[r_i^2\mid \x_i,y_i]=r_i^2$ | 데이터가 주어지면 잔차는 고정된 숫자 |
-| Term 2 | $-2r_i\,\E[\boldsymbol{\delta}_i\mid\x_i]^\top\bb = 0$ | dropout 잡음의 조건부 평균이 0 (Step 1) |
-| Term 3 | $\bb^\top\Cov(\boldsymbol{\delta}_i\mid\x_i)\bb = \dfrac{q}{1-q}\sum_{j} x_{ij}^2\beta_j^2$ | 평균 0이므로 $\E[(\boldsymbol\delta^\top\bb)^2]=\Var(\boldsymbol\delta^\top\bb)$, 대각 공분산의 이차형식 |
-| **행 i** | $\E[(y_i-\tilde{\x}_i^\top\bb)^2\mid\x_i,y_i] = r_i^2 + \dfrac{q}{1-q}\sum_{j=1}^p x_{ij}^2\beta_j^2$  → 잔차제곱 + (그 행의 공변량에 의존하는) 벌점 | |
+| Term 1 | $\mathbb{E}[r_i^2\mid \mathbf{x}_i,y_i]=r_i^2$ | 데이터가 주어지면 잔차는 고정된 숫자 |
+| Term 2 | $-2r_i\,\mathbb{E}[\boldsymbol{\delta}_i\mid\mathbf{x}_i]^\top\boldsymbol{\beta} = 0$ | dropout 잡음의 조건부 평균이 0 (Step 1) |
+| Term 3 | $\boldsymbol{\beta}^\top\operatorname{Cov}(\boldsymbol{\delta}_i\mid\mathbf{x}_i)\boldsymbol{\beta} = \dfrac{q}{1-q}\sum_{j} x_{ij}^2\beta_j^2$ | 평균 0이므로 $\mathbb{E}[(\boldsymbol\delta^\top\boldsymbol{\beta})^2]=\operatorname{Var}(\boldsymbol\delta^\top\boldsymbol{\beta})$, 대각 공분산의 이차형식 |
+| **행 i** | $\mathbb{E}[(y_i-\tilde{\mathbf{x}}_i^\top\boldsymbol{\beta})^2\mid\mathbf{x}_i,y_i] = r_i^2 + \dfrac{q}{1-q}\sum_{j=1}^p x_{ij}^2\beta_j^2$  → 잔차제곱 + (그 행의 공변량에 의존하는) 벌점 | |
 
 ##### Step 3 — 행에 대해 합하고 최소화
 
 [그림: Dropout as a Ridge Penalty (교수님 덱) · 5 / 6 Step 3: 가중 ridge 목적함수와 닫힌 해]
 
 $$
-L_q(\bb)=\sum_{i=1}^n r_i^2 + \frac{q}{1-q}\sum_{j=1}^p\Big(\sum_{i=1}^n x_{ij}^2\Big)\beta_j^2 = \|\y-\X\bb\|^2 + \frac{q}{1-q}\,\bb^\top\mathbf{D}\bb
+L_q(\boldsymbol{\beta})=\sum_{i=1}^n r_i^2 + \frac{q}{1-q}\sum_{j=1}^p\Big(\sum_{i=1}^n x_{ij}^2\Big)\beta_j^2 = \|\mathbf{y}-\mathbf{X}\boldsymbol{\beta}\|^2 + \frac{q}{1-q}\,\boldsymbol{\beta}^\top\mathbf{D}\boldsymbol{\beta}
 $$
 
 $$
-\nabla_{\bb}L_q = -2\X^\top(\y-\X\bb) + 2\frac{q}{1-q}\mathbf{D}\bb = \mathbf{0}\;\;\Longrightarrow\;\; \hat{\bb}_{\text{dropout}} = \Big(\X^\top\X + \frac{q}{1-q}\mathbf{D}\Big)^{-1}\X^\top\y
+\nabla_{\boldsymbol{\beta}}L_q = -2\mathbf{X}^\top(\mathbf{y}-\mathbf{X}\boldsymbol{\beta}) + 2\frac{q}{1-q}\mathbf{D}\boldsymbol{\beta} = \mathbf{0}\;\;\Longrightarrow\;\; \hat{\boldsymbol{\beta}}_{\text{dropout}} = \Big(\mathbf{X}^\top\mathbf{X} + \frac{q}{1-q}\mathbf{D}\Big)^{-1}\mathbf{X}^\top\mathbf{y}
 $$
 
 - **가중 ridge**: 계수 $\beta_j^2$마다 **그 열의 제곱합** $d_j=\sum_i x_{ij}^2$에 비례하는 벌점.
@@ -375,8 +375,8 @@ $$
 
 [그림: Dropout as a Ridge Penalty (교수님 덱) · 6 / 6 표준화된 열이면 보통 ridge, λ = n·q/(1−q); 덧셈 잡음과의 대응 σ² ↔ q/(1−q)]
 
-- **열을 표준화**해서 $d_j=\sum_i x_{ij}^2=n$ (모든 j)이면: $L_q(\bb)=\|\y-\X\bb\|^2 + n\frac{q}{1-q}\|\bb\|^2$ → **보통 ridge, $\lambda = n\,q/(1-q)$**.
-- **임의의 열**: $\gamma_j=\sqrt{d_j}\,\beta_j$, $\mathbf{Z}=\X\mathbf{D}^{-1/2}$로 바꾸면 $L_q = \|\y-\mathbf{Z}\boldsymbol\gamma\|^2+\frac{q}{1-q}\|\boldsymbol\gamma\|^2$ → 열을 정규화한 설계행렬에서의 ridge.
+- **열을 표준화**해서 $d_j=\sum_i x_{ij}^2=n$ (모든 j)이면: $L_q(\boldsymbol{\beta})=\|\mathbf{y}-\mathbf{X}\boldsymbol{\beta}\|^2 + n\frac{q}{1-q}\|\boldsymbol{\beta}\|^2$ → **보통 ridge, $\lambda = n\,q/(1-q)$**.
+- **임의의 열**: $\gamma_j=\sqrt{d_j}\,\beta_j$, $\mathbf{Z}=\mathbf{X}\mathbf{D}^{-1/2}$로 바꾸면 $L_q = \|\mathbf{y}-\mathbf{Z}\boldsymbol\gamma\|^2+\frac{q}{1-q}\|\boldsymbol\gamma\|^2$ → 열을 정규화한 설계행렬에서의 ridge.
 - **덧셈 잡음과 비교**: $\lambda_{\text{additive}}=n\sigma^2$, $\lambda_{\text{dropout}}=n\frac{q}{1-q}$ ⟹ $\sigma^2 \leftrightarrow \frac{q}{1-q}$. 표준화된 공변량에서 **절반을 drop(q = 0.5)하는 것 = 분산 1인 덧셈 잡음**.
 
 |  |  |  |  |  |  |  |  |  |

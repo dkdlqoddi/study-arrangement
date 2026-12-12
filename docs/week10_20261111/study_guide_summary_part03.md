@@ -1,7 +1,7 @@
 <!-- 자동 생성 파일: tools/convert_sources.py 가 원본에서 변환. 직접 수정하지 말고 원본/스크립트를 고치세요. -->
 # 10차시 학습자료 (HTML 학습자료 변환본) (3/5)
 
-> 원본: `machine_learning_for_health_science/20261111/index.html` · 변환 방식: html-guide · 생성일: 2026-12-12 · 수식 619개 · 객관식 0문항 · 플래시카드 0장
+> 원본: `machine_learning_for_health_science/20261111/index.html` · 변환 방식: html-guide · 생성일: 2026-12-12 · 수식 619개
 > ⚠️ HTML 자습 자료를 Markdown으로 옮긴 것입니다. 슬라이드·칠판·필기 이미지는 빠졌고 그림 설명만 남겼습니다. 녹음 전사 원문은 비공개로 분리했습니다. 'Claude 해설·정리·출제'와 '(Claude 보충)'은 AI가 쓴 설명입니다(교수님 말씀 아님).
 > [◀ 이전 부분](study_guide_summary_part02.md) · [다음 부분 ▶](study_guide_summary_part04.md) · [주차 인덱스](README.md) · [전체 인덱스](../../INDEX.md)
 

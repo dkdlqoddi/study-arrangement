@@ -14,7 +14,7 @@ PCA 문제 max Var(αᵀX) s.t. αᵀα = 1 → 공분산행렬의 첫 고유벡
 
 | 유형 | 문서 | 파트 | 분량(tokens) | 원본 | 비고 |
 |---|---|---|---|---|---|
-| 시험대비 학습자료(요약본) | 9차시 시험대비 학습자료 (요약본) | [목차](study_guide_summary.md) · [1부](study_guide_summary_part01.md) · [2부](study_guide_summary_part02.md) · [3부](study_guide_summary_part03.md) | 30,081 | `9차시 시험대비 학습자료(요약본).md` |  |
+| 시험대비 학습자료(요약본) | 9차시 시험대비 학습자료 (요약본) | [목차](study_guide_summary.md) · [1부](study_guide_summary_part01.md) · [2부](study_guide_summary_part02.md) · [3부](study_guide_summary_part03.md) | 30,860 | `9차시 시험대비 학습자료(요약본).md` |  |
 
 ## 비공개 자료
 

@@ -34,9 +34,20 @@ UI_SELECTORS = [
     "script", "style", "noscript", "svg", "audio", "video", "iframe", "canvas", "nav", "template",
     "input", "select", "textarea", "label.sec-check", ".done-toggle", ".toolbar", ".progress", ".progress-wrap",
     ".t-search", ".filters", ".fc-meta", ".fc-stage", ".lb", "#lb", "#lightbox", ".lightbox", "#player", ".kbd-help",
-    ".skip-link", "header.topbar", ".tooltip", "a.jump", ".done-mark", ".chk",
+    ".skip-link", "header.topbar", ".tooltip", "a.jump", ".done-mark", ".chk", ".quiz-bar", ".ss-head .muted",
 ]
 TRANSCRIPT_HEAD_RE = re.compile(r"전사")
+# Markdown으로 옮긴 뒤 지울 HTML 전용 문구: 제목 끝 화면 조작 안내, 브라우저 저장 안내, 저장소에 없는 로컬 전사 경로
+UI_TEXT_SUBS = [
+    (re.compile(r"^(#{1,6} .*?)\s*[—–-]\s*(?:마우스를 올려|클릭해|눌러|탭해) 보세요\s*$", re.M), r"\1"),
+    (re.compile(r"[^\n.]*이 브라우저에만 저장됩니다\.[ \t]*"), ""),
+    (re.compile(r"`[^`\n]*transcripts/`\s*폴더에 있습니다"), "비공개 자료로 분리했습니다"),
+    (re.compile(r"[ \t]*·[ \t]*`[^`\n]*transcripts/[^`\n]+`"), ""),
+]
+KATEX_MACROS = {"x": r"\mathbf{x}", "X": r"\mathbf{X}", "y": r"\mathbf{y}", "w": r"\mathbf{w}", "z": r"\mathbf{z}",
+                "bb": r"\boldsymbol{\beta}", "E": r"\mathbb{E}", "R": r"\mathbb{R}", "Var": r"\operatorname{Var}",
+                "Cov": r"\operatorname{Cov}", "diag": r"\operatorname{diag}", "RSS": r"\operatorname{RSS}", "sign": r"\operatorname{sign}"}
+MACRO_RE = re.compile(r"(?<!\\)\\(bb|Var|Cov|diag|RSS|sign|x|X|y|w|z|E|R)(?![A-Za-z])")
 
 
 # ---------------------------------------------------------------------------
@@ -96,14 +107,19 @@ def _grp(s: str) -> str:
 
 def katex_html_to_tex(node) -> str:
     if isinstance(node, NavigableString):
-        return ZW_RE.sub("", str(node))
+        t = ZW_RE.sub("", str(node))
+        t = t.replace("{", r"\{").replace("}", r"\}")
+        for ch in "%#&$_":
+            t = t.replace(ch, "\\" + ch)
+        return t.replace("\ue020", r"\not ")
     if not isinstance(node, Tag):
         return ""
     c = _cls(node)
     if any(k in c for k in ("strut", "pstrut", "vlist-s", "frac-line", "nulldelimiter", "hide-tail", "katex-mathml")):
         return ""
     if "mspace" in c:
-        return " "
+        w = _em(node.get("style", ""), "margin-right") or 0
+        return r" \qquad " if w >= 2 else (r" \quad " if w >= 1 else " ")
     if "mfrac" in c:
         items = [(sh, w) for sh, w in _vlist_items(node) if not _has(w, ".frac-line") and _txt(w).strip()]
         has_line = node.select_one(".frac-line") is not None
@@ -143,6 +159,20 @@ def katex_html_to_tex(node) -> str:
         mark = _txt(body).strip() if body is not None else ""
         cmd = ACCENTS.get(mark, r"\hat")
         return cmd + "{" + _tex(base) + "}"
+    if "vbox" in c and node.select_one(".rlap, .llap") is not None and node.get_text().strip() in ("\ue020", "/"):
+        return r"\not "
+    if "munder" in c or "mover" in c:
+        items = sorted(_vlist_items(node), key=lambda x: x[0])
+        is_brace = lambda w: any(isinstance(x, Tag) and ("stretchy" in _cls(x) or x.find(class_="stretchy", recursive=False) is not None) for x in w)
+        if any(is_brace(w) for _, w in items):
+            body = [w for _, w in items if not is_brace(w)]
+            return (r"\underbrace{" if is_brace(items[-1][1]) else r"\overbrace{") + (_tex(body[0]) if body else "") + "}"
+        if len(items) == 2:
+            (_, top), (_, bot) = items
+            return (_tex(top) + "_{" + _tex(bot) + "}") if "munder" in c else (_tex(bot) + "^{" + _tex(top) + "}")
+    if "mop" in c and "op-limits" not in c and re.fullmatch(r"[A-Za-z]+", node.get_text().strip()):
+        t = node.get_text().strip()
+        return (r"\%s " % t) if t in ("min", "max", "log", "ln", "exp", "sup", "inf", "lim", "arg", "det") else r"\operatorname{%s} " % t
     if "sqrt" in c:
         items = _vlist_items(node)
         inner = next((w for sh, w in items if not _has(w, ".hide-tail") and _txt(w).strip()), None)
@@ -166,8 +196,7 @@ def katex_html_to_tex(node) -> str:
         return BIG_DELIMS.get(chars[0], chars[0]) if chars else ""
     if "stretchy" in c:
         return ""
-    if ("mopen" in c or "mclose" in c) and node.get_text().strip() in ("{", "}"):
-        return "\\" + node.get_text().strip()  # 집합 괄호는 TeX 묶음 괄호와 구분
+
     inner = "".join(katex_html_to_tex(ch) for ch in node.children)
     if "text" in c and node.parent is not None and "text" not in _cls(node.parent):
         t = inner.strip()
@@ -186,6 +215,7 @@ def katex_html_to_tex(node) -> str:
 def _clean_tex(t: str) -> str:
     t = ZW_RE.sub("", t).replace("\u00a0", " ")
     t = re.sub(r"\(\s*\\binom\{([^{}]*)\}\{([^{}]*)\}\s*\)", r"\\binom{\1}{\2}", t)
+    t = t.replace(r"∈\not ", r"\notin ")
     t = re.sub(r"[ \t]{2,}", " ", t)
     return t.strip()
 
@@ -203,12 +233,12 @@ def _replace_math(soup: BeautifulSoup) -> tuple[list[tuple[str, bool]], dict]:
         return f"MATHXPH{len(store) - 1}X"
 
     for k in soup.select("span.katex-display, span.katex"):
-        if k.parent is None or k.find_parent(class_="katex") is not None:
+        if k.parent is None or k.find_parent(class_=["katex", "katex-display"]) is not None:
             continue  # katex-display 안의 katex 는 바깥에서 처리
         display = "katex-display" in _cls(k)
         ann = k.find("annotation", attrs={"encoding": "application/x-tex"})
         if ann is not None:
-            tex = ann.get_text()
+            tex = MACRO_RE.sub(lambda m: KATEX_MACROS[m.group(1)], ann.get_text())
             st["katex_annot"] += 1
         else:
             h = k.select_one(".katex-html")
@@ -285,9 +315,13 @@ def _expand_widgets(soup: BeautifulSoup) -> dict:
                 o.replace_with(p)
             label = letters[idx] if idx < len(letters) else ans
         else:
-            lis = q.select("ol > li, ul > li")
+            lis = q.select("ol > li")
             idx = int(ans) - 1
             label = f"{ans}번" + (f" ({_text(lis[idx])})" if 0 <= idx < len(lis) else "")
+            stem = q.select_one(".stem")
+            first = stem.find(string=True) if stem is not None else None
+            if first is not None and re.match(r"\s*\d+\.", first):
+                first.replace_with(NavigableString(re.sub(r"^(\s*)(\d+)\.", r"\1Q\2.", str(first), count=1)))
         mark = _new(soup, "p", f"정답: {label}", bold=True)
         if expl is not None:
             expl.insert(0, NavigableString("해설: "))
@@ -338,6 +372,13 @@ def _expand_widgets(soup: BeautifulSoup) -> dict:
 
 
 def _strip_ui(soup: BeautifulSoup):
+    for el in soup.find_all(["sup", "sub"]):
+        t = _text(el)
+        el.replace_with(NavigableString(("^" if el.name == "sup" else "_") + (t if len(t) == 1 else "{" + t + "}")))
+    for cell in soup.find_all(["td", "th"]):
+        for s in list(cell.find_all(string=re.compile(r"\|"))):
+            if not PH_RE.search(str(s)):
+                s.replace_with(NavigableString(str(s).replace("|", "\\|")))
     for sel in UI_SELECTORS:
         for el in soup.select(sel):
             el.decompose()
@@ -489,6 +530,8 @@ def html_guide_to_md(path: Path) -> tuple[str, str, dict]:
     _strip_ui(soup)
     body = soup.body or soup
     md = _shift_headings(_restore_math(_to_md(body), store))
+    for pat, rep in UI_TEXT_SUBS:
+        md = pat.sub(rep, md)
     md = re.sub(r"\n{3,}", "\n\n", md).strip() + "\n"
 
     tr_md = ""

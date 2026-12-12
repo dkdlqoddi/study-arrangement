@@ -99,7 +99,7 @@
 | 차원축소 PCR·PLS (교재 기준 예고) | 7 · 8 | 7차시 §2.14 (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week07_20261014/study_guide_summary_part02.md) · 8차시 §2.15 (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week08_20261022/study_guide_summary_part01.md) | 실제 강의는 9차시 (아래 행) |
 | 차원축소의 발상 Z = αᵀX, 비용은 정보 손실 · PCA = 투영 분산 최대화 = 공분산행렬의 첫 고유벡터(라그랑주) · 설명 비율 90%·표준화 | 9 | 9차시 요약본 §2.1–2.4 (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week09_20261104/study_guide_summary_part01.md) | 요약표 모음 「9차시」 (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/summary_tables_part03.md) · 9차시 전체판 M40–M48 (비공개) |
 | PCR(주성분회귀) — 성분 수는 CV, 상관이 높을 때 효과적, Y를 보지 않는 본질적 한계 · PLS — Cor²(Y, αᵀX)·Var 최대화 | 9 | 9차시 요약본 §2.5–2.6 (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week09_20261104/study_guide_summary_part01.md) | 용어 정리 모음 「9차시」 (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/glossary_part02.md) · 9차시 전체판 M49–M53 (비공개) |
-| 6장 정리 — 제약 없이 쓰는 CV, sparse → 라쏘 · dense → 릿지, 라쏘 vs 오라클 시뮬레이션 과제, "목적함수를 이해하는 게 100배, 1000배 중요" | 9 | 9차시 요약본 §2.7·§5.2 (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week09_20261104/study_guide_summary_part01.md) | 강조 포인트 모음 「9차시」 (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/key_points_part05.md) |
+| 6장 정리 — 제약 없이 쓰는 CV, sparse → 라쏘 · dense → 릿지, 라쏘 vs 오라클 시뮬레이션 과제, "목적함수를 이해하는 게 100배, 1000배 중요" | 9 | 9차시 요약본 §2.7·§5.2 (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week09_20261104/study_guide_summary_part01.md · https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week09_20261104/study_guide_summary_part02.md) | 강조 포인트 모음 「9차시」 (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/key_points_part05.md) |
 | 면담형(구술) 대비 — 2~3분 안에 말로 설명해 보기 | 9 | 9차시 요약본 §6.4 (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week09_20261104/study_guide_summary_part03.md) · 기말 면담 대비 문서 (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_interview_part01.md) | 예상문제 모음 「면담형」 (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/exam_questions_part08.md) |
 
 ## 7. 비선형 모형 (ISLR Ch.7 Moving Beyond Linearity)
@@ -165,13 +165,13 @@
 | 키워드 | 차시 | 어디에 | 함께 볼 것 |
 |---|---|---|---|
 | 생존분석이 의료보건의 핵심 모델인 이유, time zero·outcome 정의 | 13 | 13차시 §11.1 (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week13_20261202/study_guide_summary_part01.md) | |
-| 중도절단(censoring) 종류, (Y, δ), 비정보적(non-informative) 중도절단 가정 | 13 | 13차시 §11.2 (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week13_20261202/study_guide_summary_part02.md) | |
+| 중도절단(censoring) 종류, (Y, δ), 비정보적(non-informative) 중도절단 가정 | 13 | 13차시 §11.2 (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week13_20261202/study_guide_summary_part01.md) | |
 | 생존함수 S(t)·위험함수 h(t) — hazard는 확률이 아니라 순간 율 | 13 | 13차시 §11.3 (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week13_20261202/study_guide_summary_part02.md) | |
 | Kaplan–Meier 추정량(risk set의 곱) | 13 | 13차시 §11.4 (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week13_20261202/study_guide_summary_part02.md) | |
 | Log-rank 검정(Mantel–Haenszel), 교차하는 곡선에서 약함 | 13 | 13차시 §11.5 (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week13_20261202/study_guide_summary_part02.md) | |
 | LRT·Wald·Score 검정 "3대장", log-rank = Cox의 score test | 13 | 13차시 §11.6 (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week13_20261202/study_guide_summary_part02.md) | |
 | Cox 비례위험 모형(semi-parametric), HR = e^β, PH 가정 | 13 | 13차시 §11.7 (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week13_20261202/study_guide_summary_part02.md) | |
 | Partial likelihood — h0 소거, 생존분석의 loss function | 13 | 13차시 §11.8 (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week13_20261202/study_guide_summary_part02.md) | |
-| Cox 결과 해석(BrainCancer·Publication) | 13 | 13차시 §11.9 (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week13_20261202/study_guide_summary_part03.md) | |
+| Cox 결과 해석(BrainCancer·Publication) | 13 | 13차시 §11.9 (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week13_20261202/study_guide_summary_part02.md) | |
 | Cox 축소추정(−log PL + λ), 모형 평가 C-index·Uno's C, LOOCV 불가 | 13 | 13차시 §11.10–11.11 (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week13_20261202/study_guide_summary_part03.md) | |
 | HR 논쟁, immortal time bias, time-dependent covariate, survival ML 확장 | 13 | 13차시 §11.12 (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week13_20261202/study_guide_summary_part03.md) | |

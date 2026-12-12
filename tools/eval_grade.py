@@ -32,6 +32,7 @@ RAW_BASE = "https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/"
 # 허브에서 한 번 더 열어 파트를 고르는 보조 절 색인(convert_sources.SPLIT_INDEX). 키워드 색인 llms-topics.txt는 넣지 않는다.
 SUB_INDEXES = ("llms-midterm.txt",)
 RUBRIC_URL = "https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/rubric.md"  # 세트에 "rubric" 이 없을 때
+JUDGE_AREAS = "정확성 4 · 근거/유도 3 · 수업 맥락 2 · 구조 1"  # 세트에 "judge_areas" 가 없을 때(중간고사 채점표 1절)
 
 # 답안·키워드 양쪽에 같은 정규화를 적용해 기호 표기 차이(−/-, ∣/|, 전각 공백 등)를 흡수한다
 _NORMALIZE = str.maketrans({"−": "-", "–": "-", "—": "-", "∣": "|", "　": " ", "‖": "||", "ᵀ": "T", "ʼ": "'", "’": "'"})
@@ -41,8 +42,42 @@ def load_eval_set(path: Path = EVAL_SET) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+# ChatGPT 답은 수식을 LaTeX로 쓰는 일이 많다(\sqrt{p}, n \times n, \alpha^\top\alpha = 1, p^* = d^*).
+# 키워드는 유니코드 표기라서, 답과 키워드를 같은 규칙으로 유니코드 쪽으로 맞춘 뒤 비교한다.
+_GREEK = {"alpha": "α", "beta": "β", "gamma": "γ", "delta": "δ", "epsilon": "ε", "varepsilon": "ε", "zeta": "ζ",
+          "eta": "η", "theta": "θ", "kappa": "κ", "lambda": "λ", "mu": "μ", "nu": "ν", "xi": "ξ", "pi": "π", "rho": "ρ",
+          "sigma": "σ", "tau": "τ", "phi": "φ", "varphi": "φ", "chi": "χ", "psi": "ψ", "omega": "ω",
+          "Gamma": "Γ", "Delta": "Δ", "Theta": "Θ", "Lambda": "Λ", "Sigma": "Σ", "Phi": "Φ", "Omega": "Ω"}
+_LATEX_SUBS = [
+    (re.compile(r"\\(?:left|right|[Bb]igg?[lr]?)(?![a-zA-Z])"), ""),
+    (re.compile(r"\\sqrt\s*\{([^{}]*)\}"), r"√\1"),
+    (re.compile(r"\\sqrt\s*([A-Za-z0-9])"), r"√\1"),
+    (re.compile(r"\^\s*\{\s*(?:\\top|T|\\intercal)\s*\}|\^\s*(?:\\top|\\intercal)(?![a-zA-Z])|\^T"), "ᵀ"),
+    (re.compile(r"\^\s*\{\s*\*\s*\}|\^\s*\*"), "*"),
+    (re.compile(r"\\times(?![a-zA-Z])"), "×"), (re.compile(r"\\cdot(?![a-zA-Z])"), "·"),
+    (re.compile(r"\\(?:leq?|leqslant)(?![a-zA-Z])"), "≤"), (re.compile(r"\\(?:geq?|geqslant)(?![a-zA-Z])"), "≥"),
+    (re.compile(r"\\(?:neq?|not\s*=)"), "≠"), (re.compile(r"\\(?:approx|simeq)(?![a-zA-Z])"), "≈"),
+    (re.compile(r"\\(?:[lr]?Vert)(?![a-zA-Z])|\\\|"), "‖"), (re.compile(r"\\[lr]?vert(?![a-zA-Z])|\\mid(?![a-zA-Z])"), "|"),
+    (re.compile(r"\\sum(?![a-zA-Z])"), "Σ"), (re.compile(r"\\prod(?![a-zA-Z])"), "Π"), (re.compile(r"\\infty(?![a-zA-Z])"), "∞"),
+    (re.compile(r"\\(?:to|rightarrow)(?![a-zA-Z])"), "→"), (re.compile(r"\\(?:partial)(?![a-zA-Z])"), "∂"),
+    (re.compile(r"\\(" + "|".join(sorted(_GREEK, key=len, reverse=True)) + r")(?![a-zA-Z])"), lambda m: _GREEK[m.group(1)]),
+    # 표기만 바꾸는 명령은 지우고(\hat{β} → β), 나머지 명령은 이름만 남긴다(\log → log, \max → max)
+    (re.compile(r"\\(?:hat|bar|tilde|widehat|widetilde|vec|mathbf|mathrm|mathit|mathcal|boldsymbol|text|textbf|operatorname|displaystyle)(?![a-zA-Z])"), ""),
+    (re.compile(r"\\([a-zA-Z]+)"), r"\1"),
+    (re.compile(r"[{}$]"), ""),
+]
+
+
+def _delatex(text: str) -> str:
+    if "\\" not in text and "^" not in text and "$" not in text:
+        return text
+    for pat, rep in _LATEX_SUBS:
+        text = pat.sub(rep, text)
+    return text
+
+
 def normalize(text: str) -> str:
-    t = text.translate(_NORMALIZE).lower()
+    t = _delatex(text).translate(_NORMALIZE).lower()
     t = re.sub(r"\s+", " ", t)
     return t
 
@@ -69,9 +104,9 @@ def citation_hit(answer: str, item: dict) -> bool:
         if not m:
             continue
         week, num = m.group(1), m.group(2)
-        if re.search(rf"(?<!\d){week}\s*차시", text) or re.search(rf"week0?{week}(?!\d)", text):
+        if re.search(rf"(?<!\d){week}\s*차시", text) or re.search(rf"week\s*0?{week}(?!\d)", text):
             return True
-        if num and (f"§{num}" in text or f"§ {num}" in text or f"{num}절" in text):
+        if num and (re.search(rf"§\s*{re.escape(num)}(?!\d)", text) or re.search(rf"(?<![\d.]){re.escape(num)}\s*절", text)):
             return True
     return False
 
@@ -81,7 +116,7 @@ def grade_item(item: dict, answer: str) -> dict:
     hits = [g for g in groups if keyword_hit(answer, g)]
     misses = [g for g in groups if g not in hits]
     coverage = len(hits) / len(groups) if groups else 0.0
-    cite = 1.0 if citation_hit(answer, item) else 0.0
+    cite = 1.0 if hits and citation_hit(answer, item) else 0.0  # 내용이 하나도 없으면 인용만으로는 점수를 주지 않는다
     score = item["points"] * (0.75 * coverage + 0.25 * cite)
     return dict(id=item["id"], coverage=coverage, hits=len(hits), total=len(groups), cite=bool(cite),
                 score=round(score, 2), points=item["points"], misses=misses)
@@ -93,17 +128,19 @@ TEMPLATE_QUESTION, TEMPLATE_PLACEHOLDER = "문제: ", "(여기에 답안)"  # wr
 def parse_answers(path: Path) -> dict[str, str]:
     text = path.read_text(encoding="utf-8")
     if path.suffix.lower() == ".json":
-        return {k: str(v) for k, v in json.loads(text).items()}
+        return {k.strip().upper(): str(v) for k, v in json.loads(text).items()}
+    questions = {f"{TEMPLATE_QUESTION}{it['question']}" for p in (EVAL_SET, EVAL_SET_FINAL) if p.exists()
+                 for it in load_eval_set(p)["items"]}
     answers: dict[str, str] = {}
     cur = None
     buf: list[str] = []
     for ln in text.splitlines():
-        m = re.match(r"^##\s+([QF]\d+)\b", ln.strip())
+        m = re.match(r"^##\s+([QF]\d+)\b", ln.strip(), re.I)
         if m:
             if cur:
                 answers[cur] = "\n".join(buf).strip()
-            cur, buf = m.group(1), []
-        elif cur and not (ln.startswith(TEMPLATE_QUESTION) or ln.strip() == TEMPLATE_PLACEHOLDER):
+            cur, buf = m.group(1).upper(), []
+        elif cur and not (ln.strip() in questions or ln.strip() == TEMPLATE_PLACEHOLDER):
             buf.append(ln)  # --template 이 넣은 문제 줄·자리표시는 답이 아니다(문제의 키워드로 점수가 부풀지 않게)
     if cur:
         answers[cur] = "\n".join(buf).strip()
@@ -145,7 +182,7 @@ def routing_check(data: dict, hub_text: str) -> list[dict]:
 def judge_prompt(item: dict, data: dict) -> str:
     points = "\n".join(f"- {g.split('|')[0]}" for g in item["keywords"])
     return (
-        "채점: 다음은 「보건학을 위한 기계학습」 시험 답안이다. 채점표(정확성 4 · 근거/유도 3 · 수업 맥락 2 · 구조 1 = 10점, 감점 항목 포함)로 채점해 줘. "
+        f"채점: 다음은 「보건학을 위한 기계학습」 시험 답안이다. 채점표({data.get('judge_areas', JUDGE_AREAS)} = 10점, 감점 항목 포함)로 채점해 줘. "
         f"반드시 허브 {data['hub']} 에서 근거 절({', '.join(item.get('source_sections', []))})을 열어 대조하고, "
         "(1) 항목별 점수와 근거 (2) 빠진 핵심 포인트 (3) 틀린 문장과 교정문 (4) 대조한 출처를 써 줘. 자료에 없는 보충은 [일반]으로 표시해. "
         f"채점표 원문: {data['raw_base'] + data['rubric'] if data.get('rubric') else RUBRIC_URL}\n"
@@ -191,6 +228,10 @@ def main() -> int:
         return rc
 
     answers = parse_answers(Path(args.answers)) if args.answers and not (args.template or args.list or args.judge) else {}
+    prefixes = {k[:1] for k in answers}
+    if len(prefixes) > 1:
+        print("답안 파일에 중간고사(Q)와 기말(F) 문항이 섞여 있습니다. 세트별로 파일을 나누세요.")
+        return 1
     prefix = (args.judge or next(iter(answers), "F"))[:1].upper()
     data = load_eval_set(pick(prefix))
     items = {it["id"]: it for it in data["items"]}
@@ -229,7 +270,7 @@ def main() -> int:
         miss = ", ".join(m.split("|")[0] for m in r["misses"][:4])
         print(f"{r['id']:<5}{r['hits']:>3}/{r['total']:<4}  {'O' if r['cite'] else '-':<4}{r['score']:>5.2f}/{r['points']:<3}  {miss}")
     print(f"\n총점 {got:.2f}/{tot} = {100 * got / tot:.1f}점 (100점 환산) · 답안이 있는 문항 {sum(1 for r in rows if r['misses'] != ['(답안 없음)'])}/{len(rows)}")
-    print(f"7점(70%) 이상인 문항도 {data.get('rubric', 'docs/compiled/rubric.md')} 1절 기준으로 사람이 다시 봅니다.")
+    print(f"키워드 점수가 배점의 70% 이상인 문항도 {data.get('rubric', 'docs/compiled/rubric.md')} 1절 기준으로 사람이 다시 봅니다.")
     return 0
 
 

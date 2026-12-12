@@ -5,5 +5,5 @@
 
 | 부 | 포함된 절(제목) | tokens | raw URL |
 |---|---|---|---|
-| [1부](final_prompt_book_part01.md) | 기말 프롬프트 북 — ChatGPT에 URL 하나로 묻는 법 (2026-12-16 기말고사) · 0. 시험 시작 직후 한 번 보내는 세션 설정 프롬프트 (P0) · 1. 질문 유형별 템플릿 (P1~P9) · 2. 예상 질문별 한 줄 프롬프트 (F1~F45) | 6,519 | `https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_prompt_book_part01.md` |
-| [2부](final_prompt_book_part02.md) | 3. 실습형(코드) 프롬프트 세트 — P6 · 4. AI 사용 리포트 템플릿 (AI 허용 시험이면 해답지와 함께) · 5. 문제 상황별 대처 · 6. 전날·당일 점검표 | 7,598 | `https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_prompt_book_part02.md` |
+| [1부](final_prompt_book_part01.md) | 기말 프롬프트 북 — ChatGPT에 URL 하나로 묻는 법 (2026-12-16 기말고사) · 0. 시험 시작 직후 한 번 보내는 세션 설정 프롬프트 (P0) · 1. 질문 유형별 템플릿 (P1~P9) · 2. 예상 질문별 한 줄 프롬프트 (F1~F45) | 6,986 | `https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_prompt_book_part01.md` |
+| [2부](final_prompt_book_part02.md) | 3. 실습형(코드) 프롬프트 세트 — P6 · 4. AI 사용 리포트 템플릿 (AI 허용 시험이면 해답지와 함께) · 5. 문제 상황별 대처 · 6. 전날·당일 점검표 | 7,697 | `https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_prompt_book_part02.md` |

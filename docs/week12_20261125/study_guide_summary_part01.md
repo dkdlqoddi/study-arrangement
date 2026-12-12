@@ -1,7 +1,7 @@
 <!-- 자동 생성 파일: tools/convert_sources.py 가 원본에서 변환. 직접 수정하지 말고 원본/스크립트를 고치세요. -->
 # 12차시 학습자료 (HTML 학습자료 변환본) (1/6)
 
-> 원본: `machine_learning_for_health_science/20261125/20261125_학습자료.html` · 변환 방식: html-guide · 생성일: 2026-12-12 · 수식 724개 · 객관식 16문항 · 플래시카드 40장
+> 원본: `machine_learning_for_health_science/20261125/20261125_학습자료.html` · 변환 방식: html-guide · 생성일: 2026-12-12 · 수식 684개 · 객관식 16문항 · 플래시카드 40장
 > ⚠️ HTML 자습 자료를 Markdown으로 옮긴 것입니다. 슬라이드·칠판·필기 이미지는 빠졌고 그림 설명만 남겼습니다. 녹음 전사 원문은 비공개로 분리했습니다. 'Claude 해설·정리·출제'와 '(Claude 보충)'은 AI가 쓴 설명입니다(교수님 말씀 아님).
 > [다음 부분 ▶](study_guide_summary_part02.md) · [주차 인덱스](README.md) · [전체 인덱스](../../INDEX.md)
 
@@ -158,7 +158,7 @@ $$
 \begin{gathered}\max_{\beta_0,\dots,\beta_p} M\quad\text{s.t.}\quad \sum_{j=1}^p\beta_j^2=1,\\ y_i(\beta_0+\beta_1x_{i1}+\cdots+\beta_px_{ip})\ge M\ \ \forall i\end{gathered}
 $$
 
-교과서(ISLR)는 $\|\beta\|=1$로 놓고 margin을 M으로 최대화. 교수님 덱(1-2절)은 반대로 **margin을 1로 고정**하고 $\|\w\|$를 최소화 — 두 방식 모두 같은 문제. “책마다 저자마다 선호가 달라서 양쪽 다 보는 것이 좋다” [녹음1 7:09]
+교과서(ISLR)는 $\|\beta\|=1$로 놓고 margin을 M으로 최대화. 교수님 덱(1-2절)은 반대로 **margin을 1로 고정**하고 $\|\mathbf{w}\|$를 최소화 — 두 방식 모두 같은 문제. “책마다 저자마다 선호가 달라서 양쪽 다 보는 것이 좋다” [녹음1 7:09]
 
 [그림: Ch9 SVM · 슬라이드 7 분리 불가능한 데이터]
 
@@ -230,41 +230,41 @@ $$
 
 [그림: MMC는 왜 내적만 필요한가 (교수님 덱) · 2 / 11 선형 분류기, 점-초평면 거리, margin γ]
 
-- 데이터 $\{(\x_i,y_i)\}_{i=1}^n$, $\x_i\in\R^d$, $y_i\in\{-1,+1\}$ (선형 분리 가능 가정). 분류기 $f(\x)=\w^\top\x+b$, 예측 $\hat y=\sign f(\x)$.
-- 점 i의 초평면까지 거리 $d_i=\dfrac{y_i(\w^\top\x_i+b)}{\|\w\|}$ (점과 직선 사이 거리 공식), margin $\gamma=\min_i d_i$.
+- 데이터 $\{(\mathbf{x}_i,y_i)\}_{i=1}^n$, $\mathbf{x}_i\in\mathbb{R}^d$, $y_i\in\{-1,+1\}$ (선형 분리 가능 가정). 분류기 $f(\mathbf{x})=\mathbf{w}^\top\mathbf{x}+b$, 예측 $\hat y=\operatorname{sign} f(\mathbf{x})$.
+- 점 i의 초평면까지 거리 $d_i=\dfrac{y_i(\mathbf{w}^\top\mathbf{x}_i+b)}{\|\mathbf{w}\|}$ (점과 직선 사이 거리 공식), margin $\gamma=\min_i d_i$.
 - $\hat y$와 실제 $y$를 비교하면 앞에서 배운 accuracy, sensitivity, specificity를 다 계산할 수 있다. [녹음1 5:37]
 
-##### ② Primal 문제: margin 최대화 = $\frac12\|\w\|^2$ 최소화
+##### ② Primal 문제: margin 최대화 = $\frac12\|\mathbf{w}\|^2$ 최소화
 
 [그림: MMC는 왜 내적만 필요한가 (교수님 덱) · 3 / 11 척도를 고정(가장 가까운 점 = 1)하면 볼록 이차계획(QP)]
 
-1. **Margin 최대화**: $\displaystyle\max_{\w,b}\min_i \frac{y_i(\w^\top\x_i+b)}{\|\w\|}$
-2. **척도 고정**: $(\w,b)$에 상수를 곱해도 같은 초평면 → 가장 가까운 점에서 $\min_i y_i(\w^\top\x_i+b)=1$로 맞추면 $\gamma=1/\|\w\|$.
-3. **볼록 QP**: $1/\|\w\|$ 최대화 ⟺ $\frac12\|\w\|^2$ 최소화   $\displaystyle\min_{\w,b}\frac12\|\w\|^2\ \ \text{s.t.}\ \ y_i(\w^\top\x_i+b)\ge1,\ i=1,\dots,n$
+1. **Margin 최대화**: $\displaystyle\max_{\mathbf{w},b}\min_i \frac{y_i(\mathbf{w}^\top\mathbf{x}_i+b)}{\|\mathbf{w}\|}$
+2. **척도 고정**: $(\mathbf{w},b)$에 상수를 곱해도 같은 초평면 → 가장 가까운 점에서 $\min_i y_i(\mathbf{w}^\top\mathbf{x}_i+b)=1$로 맞추면 $\gamma=1/\|\mathbf{w}\|$.
+3. **볼록 QP**: $1/\|\mathbf{w}\|$ 최대화 ⟺ $\frac12\|\mathbf{w}\|^2$ 최소화   $\displaystyle\min_{\mathbf{w},b}\frac12\|\mathbf{w}\|^2\ \ \text{s.t.}\ \ y_i(\mathbf{w}^\top\mathbf{x}_i+b)\ge1,\ i=1,\dots,n$
 
 **🎙️ 교수님 코멘트 [녹음1 9:08]**
 
 > 앞에 왜 2분의 1을 붙였냐? 그냥 기분이에요, 기분. 미분하면 2 내려와서 지워지니까. **이런 것 때문에 시간 쓰지 마세요.**
 
-즉 ½은 계산 편의일 뿐 해에는 영향 없음. 그리고 “margin = 1이므로 모든 점에서 $y_i(\w^\top\x_i+b)\ge1$” 조건 아래 $\|\w\|^2$ 최소화 = 원래 MMC 문제와 **동치**. [녹음1 9:37]
+즉 ½은 계산 편의일 뿐 해에는 영향 없음. 그리고 “margin = 1이므로 모든 점에서 $y_i(\mathbf{w}^\top\mathbf{x}_i+b)\ge1$” 조건 아래 $\|\mathbf{w}\|^2$ 최소화 = 원래 MMC 문제와 **동치**. [녹음1 9:37]
 
 ##### ③ Lagrange multiplier: 제약 있는 문제 → 제약 없는 문제
 
 [그림: MMC는 왜 내적만 필요한가 (교수님 덱) · 4 / 11 점마다(제약마다) 승수 α_i ≥ 0 하나씩; primal = min max, dual = max min]
 
 $$
-L(\w,b,\boldsymbol\alpha)=\frac12\|\w\|^2-\sum_{i=1}^n\alpha_i\big[y_i(\w^\top\x_i+b)-1\big],\qquad \alpha_i\ge0
+L(\mathbf{w},b,\boldsymbol\alpha)=\frac12\|\mathbf{w}\|^2-\sum_{i=1}^n\alpha_i\big[y_i(\mathbf{w}^\top\mathbf{x}_i+b)-1\big],\qquad \alpha_i\ge0
 $$
 
 $$
-\text{Primal: } p^\star=\min_{\w,b}\ \max_{\boldsymbol\alpha\ge0} L(\w,b,\boldsymbol\alpha)\qquad\qquad \text{Dual: } d^\star=\max_{\boldsymbol\alpha\ge0}\ \min_{\w,b} L(\w,b,\boldsymbol\alpha)
+\text{Primal: } p^\star=\min_{\mathbf{w},b}\ \max_{\boldsymbol\alpha\ge0} L(\mathbf{w},b,\boldsymbol\alpha)\qquad\qquad \text{Dual: } d^\star=\max_{\boldsymbol\alpha\ge0}\ \min_{\mathbf{w},b} L(\mathbf{w},b,\boldsymbol\alpha)
 $$
 
 **🎙️ 교수님: Lagrange multiplier는 “밥 먹여 주는” 기술 [녹음1 10:41] [녹음1 11:43]**
 
 > 제약 조건을 갖고 있는 최대·최소 문제를 제약 조건이 없는 최대·최소 문제로 바꿔주는 게 Lagrange multiplier라는 테크닉입니다. **이게 되게 중요해요.** 대학교 1학년 때 배우는 건데 평생 써먹을 수 있는 테크닉이고, 최적화 이론의 가장 뼈대를 이루고 있어요.
 
-**왜 α가 제약을 대신하나?** 어떤 점에서 제약 $y_i(\w^\top\x_i+b)\ge1$을 **어기면** 괄호 $[\,\cdot\,]$가 음수 → 앞의 마이너스와 곱해져 양수 → α_i를 무한히 키우면 $\max_\alpha L=+\infty$로 발산. 그러니 min을 취하는 쪽에서는 그런 (w, b)를 절대 고르지 않는다. 제약을 지키면 최대화하는 α는 0 또는 괄호가 0인 경우뿐 → $\max_\alpha L=\frac12\|\w\|^2$. 즉 **제약은 사라진 게 아니라 “α 안으로 숨어 들어가서” 계산되는 것**.
+**왜 α가 제약을 대신하나?** 어떤 점에서 제약 $y_i(\mathbf{w}^\top\mathbf{x}_i+b)\ge1$을 **어기면** 괄호 $[\,\cdot\,]$가 음수 → 앞의 마이너스와 곱해져 양수 → α_i를 무한히 키우면 $\max_\alpha L=+\infty$로 발산. 그러니 min을 취하는 쪽에서는 그런 (w, b)를 절대 고르지 않는다. 제약을 지키면 최대화하는 α는 0 또는 괄호가 0인 경우뿐 → $\max_\alpha L=\frac12\|\mathbf{w}\|^2$. 즉 **제약은 사라진 게 아니라 “α 안으로 숨어 들어가서” 계산되는 것**.
 
 **🎙️ 교수님: 순서를 바꾸면 쉬워진다 — 해석학은 결국 “극한의 순서” [녹음1 13:42] [녹음1 14:44] [녹음1 16:39]**
 
@@ -279,7 +279,7 @@ $$
 [그림: MMC는 왜 내적만 필요한가 (교수님 덱) · 5 / 11 ∂L/∂w = 0 → w = Σ α_i y_i x_i, ∂L/∂b = 0 → Σ α_i y_i = 0]
 
 $$
-\frac{\partial L}{\partial\w}=\w-\sum_i\alpha_iy_i\x_i=\mathbf0\ \Rightarrow\ \boxed{\w=\sum_{i=1}^n\alpha_iy_i\x_i},\qquad \frac{\partial L}{\partial b}=-\sum_i\alpha_iy_i=0\ \Rightarrow\ \sum_{i=1}^n\alpha_iy_i=0
+\frac{\partial L}{\partial\mathbf{w}}=\mathbf{w}-\sum_i\alpha_iy_i\mathbf{x}_i=\mathbf0\ \Rightarrow\ \boxed{\mathbf{w}=\sum_{i=1}^n\alpha_iy_i\mathbf{x}_i},\qquad \frac{\partial L}{\partial b}=-\sum_i\alpha_iy_i=0\ \Rightarrow\ \sum_{i=1}^n\alpha_iy_i=0
 $$
 
 **🎙️ 교수님 [녹음1 17:39] [녹음1 18:10]**
@@ -290,14 +290,14 @@ $$
 
 [그림: MMC는 왜 내적만 필요한가 (교수님 덱) · 6 / 11 세 항을 정리하면 W(α) = Σα_i − ½ ΣΣ α_i α_j y_i y_j ⟨x_i, x_j⟩]
 
-$L=\frac12\|\w\|^2-\sum_i\alpha_iy_i\w^\top\x_i-b\sum_i\alpha_iy_i+\sum_i\alpha_i$ 에서
+$L=\frac12\|\mathbf{w}\|^2-\sum_i\alpha_iy_i\mathbf{w}^\top\mathbf{x}_i-b\sum_i\alpha_iy_i+\sum_i\alpha_i$ 에서
 
-- (1) $\frac12\|\w\|^2=\frac12\big(\sum_i\alpha_iy_i\x_i\big)^\top\big(\sum_j\alpha_jy_j\x_j\big)=\frac12\sum_{i,j}\alpha_i\alpha_jy_iy_j\langle\x_i,\x_j\rangle$
-- (2) $\sum_i\alpha_iy_i\w^\top\x_i=\sum_{i,j}\alpha_i\alpha_jy_iy_j\langle\x_i,\x_j\rangle$
+- (1) $\frac12\|\mathbf{w}\|^2=\frac12\big(\sum_i\alpha_iy_i\mathbf{x}_i\big)^\top\big(\sum_j\alpha_jy_j\mathbf{x}_j\big)=\frac12\sum_{i,j}\alpha_i\alpha_jy_iy_j\langle\mathbf{x}_i,\mathbf{x}_j\rangle$
+- (2) $\sum_i\alpha_iy_i\mathbf{w}^\top\mathbf{x}_i=\sum_{i,j}\alpha_i\alpha_jy_iy_j\langle\mathbf{x}_i,\mathbf{x}_j\rangle$
 - (3) $b\sum_i\alpha_iy_i=0$ (stationarity in b)
 
 $$
-\min_{\w,b}L=W(\boldsymbol\alpha)=\sum_i\alpha_i-\frac12\sum_{i,j}\alpha_i\alpha_jy_iy_j\langle\x_i,\x_j\rangle
+\min_{\mathbf{w},b}L=W(\boldsymbol\alpha)=\sum_i\alpha_i-\frac12\sum_{i,j}\alpha_i\alpha_jy_iy_j\langle\mathbf{x}_i,\mathbf{x}_j\rangle
 $$
 
 ##### ⑥ Dual 문제: n개의 미지수, Gram 행렬, 볼록 QP
@@ -305,11 +305,11 @@ $$
 [그림: MMC는 왜 내적만 필요한가 (교수님 덱) · 7 / 11 쌍대문제는 Gram 행렬 G_ij = ⟨x_i, x_j⟩만 본다]
 
 $$
-\max_{\boldsymbol\alpha}\ \sum_{i=1}^n\alpha_i-\frac12\sum_{i=1}^n\sum_{j=1}^n\alpha_i\alpha_jy_iy_j\langle\x_i,\x_j\rangle\quad\text{s.t.}\quad \alpha_i\ge0,\ \ \sum_{i=1}^n\alpha_iy_i=0
+\max_{\boldsymbol\alpha}\ \sum_{i=1}^n\alpha_i-\frac12\sum_{i=1}^n\sum_{j=1}^n\alpha_i\alpha_jy_iy_j\langle\mathbf{x}_i,\mathbf{x}_j\rangle\quad\text{s.t.}\quad \alpha_i\ge0,\ \ \sum_{i=1}^n\alpha_iy_i=0
 $$
 
 - **n unknowns**: 미지수는 관측치마다 α_i 하나 → 특징 차원 d가 **더 이상 등장하지 않는다**.
-- **Gram matrix** $G_{ij}=\langle\x_i,\x_j\rangle$ (n×n): 데이터는 쌍별 내적으로만 들어온다.
+- **Gram matrix** $G_{ij}=\langle\mathbf{x}_i,\mathbf{x}_j\rangle$ (n×n): 데이터는 쌍별 내적으로만 들어온다.
 - **Convex QP**: 오목한 이차 목적함수 + 선형 제약 → **전역 최적해가 하나** (초기값에 의존하지 않는 안정적 해 — 교수님이 말한 “beauty”).
 
 ##### ⑦ KKT: support vector만 중요하다
@@ -317,11 +317,11 @@ $$
 [그림: MMC는 왜 내적만 필요한가 (교수님 덱) · 8 / 11 상보 여유성: α_i > 0 이면 margin 위의 점; 나머지는 α_i = 0]
 
 $$
-\begin{gathered}\alpha_i\big[y_i(\w^\top\x_i+b)-1\big]=0\quad\forall i\\ \Downarrow\\ \alpha_i>0\Rightarrow y_i(\w^\top\x_i+b)=1\ (\text{margin 위}),\qquad y_i(\w^\top\x_i+b)>1\Rightarrow\alpha_i=0\ (\text{영향 없음})\end{gathered}
+\begin{gathered}\alpha_i\big[y_i(\mathbf{w}^\top\mathbf{x}_i+b)-1\big]=0\quad\forall i\\ \Downarrow\\ \alpha_i>0\Rightarrow y_i(\mathbf{w}^\top\mathbf{x}_i+b)=1\ (\text{margin 위}),\qquad y_i(\mathbf{w}^\top\mathbf{x}_i+b)>1\Rightarrow\alpha_i=0\ (\text{영향 없음})\end{gathered}
 $$
 
 - $S=\{i:\alpha_i>0\}$ = **support vector** 집합 → 모든 합이 S 위의 합으로 줄어든다. 그림의 주황 동그라미 3개만 α > 0.
-- bias: 아무 support vector s에서 $b=y_s-\sum_{i\in S}\alpha_iy_i\langle\x_i,\x_s\rangle$.
+- bias: 아무 support vector s에서 $b=y_s-\sum_{i\in S}\alpha_iy_i\langle\mathbf{x}_i,\mathbf{x}_s\rangle$.
 - 함의: margin 밖 멀리 있는 점은 움직이거나 지워도 해가 안 바뀐다(로지스틱 회귀와 다른 점).
 
 ##### ⑧ 예측에도 내적만 쓴다
@@ -329,14 +329,14 @@ $$
 [그림: MMC는 왜 내적만 필요한가 (교수님 덱) · 9 / 11 학습(⟨x_i,x_j⟩) · bias(⟨x_i,x_s⟩) · 예측(⟨x_i,x⟩) 모두 내적]
 
 $$
-f(\x)=\w^\top\x+b=\sum_{i\in S}\alpha_iy_i\langle\x_i,\x\rangle+b
+f(\mathbf{x})=\mathbf{w}^\top\mathbf{x}+b=\sum_{i\in S}\alpha_iy_i\langle\mathbf{x}_i,\mathbf{x}\rangle+b
 $$
 
 **🎙️ 교수님 [녹음1 19:11] [녹음1 20:15]**
 
 > Hyperplane의 실제 계산되는 솔루션의 형태가 매우 독특한 성질을 갖고 있는데, **어떤 두 x들의 내적**으로만 정의되어 있다. … 많은 통계 모형들이 계산 과정에서 적절히 문제를 풀면 내적으로 표현되는 솔루션을 갖게 되는 경우가 꽤 많이 있습니다. **이럴 때 커널이라는 게 등장해서 이 모형을 극단적으로 확장할 수 있게 됩니다.**
 
-내적의 정의: $\langle\x_i,\x_j\rangle=\sum_k x_{ik}x_{jk}$ — 같은 위치끼리 곱해서 다 더한 것. 예: (1,2)·(3,4) = 3 + 8 = 11. 차원에 상관없이 항상 정의된다.
+내적의 정의: $\langle\mathbf{x}_i,\mathbf{x}_j\rangle=\sum_k x_{ik}x_{jk}$ — 같은 위치끼리 곱해서 다 더한 것. 예: (1,2)·(3,4) = 3 + 8 = 11. 차원에 상관없이 항상 정의된다.
 
 **📝 내 필기 (노트 p.11)**
 
@@ -346,34 +346,34 @@ $$
 
 [그림: MMC는 왜 내적만 필요한가 (교수님 덱) · 10 / 11 w = w∥ + w⊥ 로 쪼개면 제약은 w⊥를 무시하고 목적함수만 w⊥에 비용을 낸다]
 
-1. $\w=\w_\parallel+\w_\perp$, $\w_\parallel\in\text{span}\{\x_i\}$, $\w_\perp^\top\x_i=0$.
-2. 제약은 $\w_\perp$를 못 본다: $y_i(\w^\top\x_i+b)=y_i(\w_\parallel^\top\x_i+b)$.
-3. 목적함수는 $\w_\perp$에 대가를 치른다: $\|\w\|^2=\|\w_\parallel\|^2+\|\w_\perp\|^2\ge\|\w_\parallel\|^2$.
+1. $\mathbf{w}=\mathbf{w}_\parallel+\mathbf{w}_\perp$, $\mathbf{w}_\parallel\in\text{span}\{\mathbf{x}_i\}$, $\mathbf{w}_\perp^\top\mathbf{x}_i=0$.
+2. 제약은 $\mathbf{w}_\perp$를 못 본다: $y_i(\mathbf{w}^\top\mathbf{x}_i+b)=y_i(\mathbf{w}_\parallel^\top\mathbf{x}_i+b)$.
+3. 목적함수는 $\mathbf{w}_\perp$에 대가를 치른다: $\|\mathbf{w}\|^2=\|\mathbf{w}_\parallel\|^2+\|\mathbf{w}_\perp\|^2\ge\|\mathbf{w}_\parallel\|^2$.
 
-⟹ 최적에서 $\w_\perp=\mathbf0$, 즉 $\w^\star\in\text{span}\{\x_1,\dots,\x_n\}$. **내적 형태는 “‖w‖를 최소화한다”는 사실 하나에서 나온다** — Lagrange 계산 없이도 얻는 직관적 증명. (같은 논리가 ridge 회귀 등 L2 벌점이 있는 많은 모형에 적용 → representer theorem)
+⟹ 최적에서 $\mathbf{w}_\perp=\mathbf0$, 즉 $\mathbf{w}^\star\in\text{span}\{\mathbf{x}_1,\dots,\mathbf{x}_n\}$. **내적 형태는 “‖w‖를 최소화한다”는 사실 하나에서 나온다** — Lagrange 계산 없이도 얻는 직관적 증명. (같은 논리가 ridge 회귀 등 L2 벌점이 있는 많은 모형에 적용 → representer theorem)
 
 ##### ⑩ 결과: 커널 트릭
 
 [그림: MMC는 왜 내적만 필요한가 (교수님 덱) · 11 / 11 ⟨x_i, x_j⟩ → k(x_i, x_j) = ⟨φ(x_i), φ(x_j)⟩ 로 바꿔 끼우기만 하면 된다]
 
 $$
-\langle\x_i,\x_j\rangle\ \longrightarrow\ k(\x_i,\x_j)=\langle\phi(\x_i),\phi(\x_j)\rangle,\qquad f(\x)=\sum_{i\in S}\alpha_iy_i\,k(\x_i,\x)+b
+\langle\mathbf{x}_i,\mathbf{x}_j\rangle\ \longrightarrow\ k(\mathbf{x}_i,\mathbf{x}_j)=\langle\phi(\mathbf{x}_i),\phi(\mathbf{x}_j)\rangle,\qquad f(\mathbf{x})=\sum_{i\in S}\alpha_iy_i\,k(\mathbf{x}_i,\mathbf{x})+b
 $$
 
-알고리즘은 $\x$ 자체를 읽지 않으므로 내적 자리에 아무 커널 k나 바꿔 끼우면, **계산하지도 않는** 특징 공간 φ에서 분류기가 동작한다. 논증 3단계: (1) stationarity가 w를 학습점의 span에 놓는다 → (2) 대입하면 ‖w‖²과 wᵀx가 내적의 합이 된다 → (3) dual, bias, 예측 모두 Gram 행렬만 읽는다.
+알고리즘은 $\mathbf{x}$ 자체를 읽지 않으므로 내적 자리에 아무 커널 k나 바꿔 끼우면, **계산하지도 않는** 특징 공간 φ에서 분류기가 동작한다. 논증 3단계: (1) stationarity가 w를 학습점의 span에 놓는다 → (2) 대입하면 ‖w‖²과 wᵀx가 내적의 합이 된다 → (3) dual, bias, 예측 모두 Gram 행렬만 읽는다.
 
 **▸ Dual 문제의 미지수는 몇 개이고, 특징 차원 d는 어디에 남아 있나요?**
 
-미지수는 $\alpha_1,\dots,\alpha_n$ — n개(관측치 수). d는 Gram 행렬 $G_{ij}=\langle\x_i,\x_j\rangle$을 계산할 때만 쓰이고 최적화 문제의 크기에는 나타나지 않습니다. 그래서 d가 매우 크거나(심지어 무한대) 해도 내적만 계산할 수 있으면 풀 수 있습니다 → 커널.
+미지수는 $\alpha_1,\dots,\alpha_n$ — n개(관측치 수). d는 Gram 행렬 $G_{ij}=\langle\mathbf{x}_i,\mathbf{x}_j\rangle$을 계산할 때만 쓰이고 최적화 문제의 크기에는 나타나지 않습니다. 그래서 d가 매우 크거나(심지어 무한대) 해도 내적만 계산할 수 있으면 풀 수 있습니다 → 커널.
 
 **▸ KKT 상보 여유성 조건을 쓰고, support vector가 아닌 점의 α_i가 왜 0인지 설명하세요.**
 
-$\alpha_i[y_i(\w^\top\x_i+b)-1]=0$. margin 밖(올바른 쪽)에 있는 점은 $y_i(\w^\top\x_i+b)>1$이므로 괄호가 양수 → 곱이 0이 되려면 $\alpha_i=0$. 따라서 해 $\w=\sum\alpha_iy_i\x_i$에 기여하지 않습니다. α_i > 0인 점은 margin 위에 정확히 놓인 점(support vector).
+$\alpha_i[y_i(\mathbf{w}^\top\mathbf{x}_i+b)-1]=0$. margin 밖(올바른 쪽)에 있는 점은 $y_i(\mathbf{w}^\top\mathbf{x}_i+b)>1$이므로 괄호가 양수 → 곱이 0이 되려면 $\alpha_i=0$. 따라서 해 $\mathbf{w}=\sum\alpha_iy_i\mathbf{x}_i$에 기여하지 않습니다. α_i > 0인 점은 margin 위에 정확히 놓인 점(support vector).
 
 **▸ Primal과 dual의 순서를 바꿔도 되는 이유는? (교수님이 강조한 “순서 바꾸기”)**
 
-일반적으로는 $d^\star\le p^\star$(weak duality)만 성립하고 같다는 보장이 없습니다. SVM은 목적함수가 볼록($\frac12\|\w\|^2$)이고 제약이 affine(1차식)이라 strong duality가 성립해 $p^\star=d^\star$. 그래서 먼저 (w, b)에 대해 최소화(미분 = 0)하는 dual 경로를 택할 수 있습니다.
+일반적으로는 $d^\star\le p^\star$(weak duality)만 성립하고 같다는 보장이 없습니다. SVM은 목적함수가 볼록($\frac12\|\mathbf{w}\|^2$)이고 제약이 affine(1차식)이라 strong duality가 성립해 $p^\star=d^\star$. 그래서 먼저 (w, b)에 대해 최소화(미분 = 0)하는 dual 경로를 택할 수 있습니다.
 
-**▸ 왜 maximize $1/\|\w\|$ 대신 minimize $\frac12\|\w\|^2$ 를 푸나요?**
+**▸ 왜 maximize $1/\|\mathbf{w}\|$ 대신 minimize $\frac12\|\mathbf{w}\|^2$ 를 푸나요?**
 
-$1/\|\w\|$를 최대화하는 것과 $\|\w\|$를 최소화하는 것은 같고, 제곱과 ½을 붙여도 최소점은 같습니다. 제곱은 미분 가능한 볼록 이차함수로 만들어 QP로 풀 수 있게 하고, ½은 미분할 때 2를 지우기 위한 편의일 뿐입니다.
+$1/\|\mathbf{w}\|$를 최대화하는 것과 $\|\mathbf{w}\|$를 최소화하는 것은 같고, 제곱과 ½을 붙여도 최소점은 같습니다. 제곱은 미분 가능한 볼록 이차함수로 만들어 QP로 풀 수 있게 하고, ½은 미분할 때 2를 지우기 위한 편의일 뿐입니다.

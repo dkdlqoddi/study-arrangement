@@ -16,26 +16,26 @@ _출처: [study_guide_summary_part01.md](../week11_20261118/study_guide_summary_
 | 회귀 트리 목적함수 | $∑_{j=1}^J ∑_{i∈R_j} (y_i − \hat{y}_{R_j})^2$ | 박스 $R_1..R_J$를 찾아 RSS 최소화 |
 | 분할 기준 | $\min_{j,s} ∑_{x_i∈R_1(j,s)} (y_i − \hat{y}_{R_1})^2 + ∑_{x_i∈R_2(j,s)} (y_i − \hat{y}_{R_2})^2$ | 한 변수·한 절단점씩, RSS 감소 최대 |
 | Cost complexity pruning | $∑_{m=1}^{∣T∣} ∑_{x_i∈R_m} (y_i − \hat{y}_{R_m})^2 + α∣T∣$ | loss + penalty, $α$는 CV |
-| 분류 오류율 | $E = 1 − max_k \hat{p}_{mk}$ | 트리 키우기엔 둔감 |
+| 분류 오류율 | $E = 1 − \max _k \hat{p}_{mk}$ | 트리 키우기엔 둔감 |
 | Gini index | $G = ∑_{k=1}^K \hat{p}_{mk}(1 − \hat{p}_{mk})$; 이진: $2p(1 − p)$ | node purity, 최대 0.5 ($p = \frac{1}{2}$) |
-| Cross-entropy (deviance) | $D = − ∑_{k=1}^K \hat{p}_{mk} log \hat{p}_{mk}$ | Gini와 수치적으로 비슷 |
+| Cross-entropy (deviance) | $D = − ∑_{k=1}^K \hat{p}_{mk} \log \hat{p}_{mk}$ | Gini와 수치적으로 비슷 |
 | Bagging | $\hat{f}_{\text{bag}}(x) = \frac{1}{B} ∑_{b=1}^B \hat{f}^{∗b}(x)$ (분류: 다수결) | 평균 → variance ↓ |
-| 평균의 분산 (독립) | $Var(\bar{Z}) = σ^2/B$ | 판서 ④ |
-| 평균의 분산 (상관 $ρ$) | $Var(\bar{Z}) = ρσ^2 + \frac{1 − ρ}{B}σ^2$ | $B → ∞$여도 $ρσ^2$가 남음 → RF가 $ρ$를 낮춤 (판서 ⑥) |
-| OOB 비율 | $P(i ∈/ \text{bootstrap}) = (1 − \frac{1}{n})^n → e^{−1} ≈ 0.368$ | 트리마다 약 1/3이 OOB |
+| 평균의 분산 (독립) | $\operatorname{Var} (\bar{Z}) = σ^2/B$ | 판서 ④ |
+| 평균의 분산 (상관 $ρ$) | $\operatorname{Var} (\bar{Z}) = ρσ^2 + \frac{1 − ρ}{B}σ^2$ | $B → ∞$여도 $ρσ^2$가 남음 → RF가 $ρ$를 낮춤 (판서 ⑥) |
+| OOB 비율 | $P(i \notin \text{bootstrap}) = (1 − \frac{1}{n})^n → e^{−1} ≈ 0.368$ | 트리마다 약 1/3이 OOB |
 | Random forest | 분할마다 $m ≈ \sqrt{p}$개 변수만 후보 | $m = p$이면 bagging |
-| Boosting 업데이트 | $\hat{f}(x) ← \hat{f}(x) + λ\hat{f}^b(x), r_i ← r_i − λ\hat{f}^b(x_i)$ | 잔차에 작은 트리를 천천히 |
+| Boosting 업데이트 | $\hat{f}(x) ← \hat{f}(x) + λ\hat{f}^b(x), \quad r_i ← r_i − λ\hat{f}^b(x_i)$ | 잔차에 작은 트리를 천천히 |
 | Boosting 최종 모형 | $\hat{f}(x) = ∑_{b=1}^B λ\hat{f}^b(x)$ | 판서 ⑦ |
 | Hyperplane | $β_0 + β_1X_1 + ⋯ + β_pX_p = 0$ | $β$ = normal vector |
 | 점–평면 거리 | $\frac{∣β_0 + β^⊤x∣}{∥β∥}$ | $∥β∥ = 1$이면 $∣f(x)∣$ |
-| Maximal margin | $max M \text{s.t.} ∑ β_j^2 = 1, y_if(x_i) ≥ M$ | ⇔ $min \frac{1}{2}∥w∥^2 \text{s.t.} y_i(w^⊤x_i + b) ≥ 1$ |
+| Maximal margin | $\max M \text{s.t.} ∑ β_j^2 = 1, y_if(x_i) ≥ M$ | ⇔ $\min \frac{1}{2}∥w∥^2 \text{s.t.} y_i(w^⊤x_i + b) ≥ 1$ |
 | Support vector classifier | $y_if(x_i) ≥ M(1 − ϵ_i), ϵ_i ≥ 0, ∑ ϵ_i ≤ C$ | slack + budget |
-| 내적 표현 | $f(x) = β_0 + ∑_{i∈\mathcal{S}} \hat{α}_i⟨x, x_i⟩$ | support vector만 $\hat{α}_i = 0$ |
+| 내적 표현 | $f(x) = β_0 + ∑_{i∈\mathcal{S}} \hat{α}_i⟨x, x_i⟩$ | support vector만 $\hat{α}_i \not = 0$ |
 | Kernel SVM | $f(x) = β_0 + ∑_{i∈\mathcal{S}} \hat{α}_iK(x, x_i)$ | 내적 → kernel |
 | Polynomial kernel | $K(x_i, x_{i^′}) = (1 + ∑_j x_{ij}x_{i^′j})^d$ | $\binom{p+d}{d}$개 기저 |
-| Radial kernel | $K(x_i, x_{i^′}) = exp ( − γ ∑_j(x_{ij} − x_{i^′j})^2)$ | 무한 차원, 국소적; $γ ↑$ 유연 |
-| Hinge loss + ridge | $∑_i max[0, 1 − y_if(x_i)] + λ ∑_j β_j^2$ | SVM = loss + penalty |
-| Dual (MMC) | $max_α ∑ α_i − \frac{1}{2} ∑_{i,j} α_iα_jy_iy_j⟨x_i, x_j⟩, α_i ≥ 0, ∑ α_iy_i = 0$ | 데이터는 Gram matrix로만 |
+| Radial kernel | $K(x_i, x_{i^′}) = \exp ( − γ ∑_j(x_{ij} − x_{i^′j})^2)$ | 무한 차원, 국소적; $γ ↑$ 유연 |
+| Hinge loss + ridge | $∑_i \max [0, 1 − y_if(x_i)] + λ ∑_j β_j^2$ | SVM = loss + penalty |
+| Dual (MMC) | $\max _α ∑ α_i − \frac{1}{2} ∑_{i,j} α_iα_jy_iy_j⟨x_i, x_j⟩, α_i ≥ 0, ∑ α_iy_i = 0$ | 데이터는 Gram matrix로만 |
 | KKT | $α_i[y_i(w^⊤x_i + b) − 1] = 0$ | $α_i > 0$ ⇔ margin 위 |
 
 ### 3.2 한눈에 비교
@@ -110,8 +110,8 @@ _출처: [study_guide_summary_part01.md](../week12_20261125/study_guide_summary_
 **③ 규제 = ridge**
 
 - Ridge: $\hat\beta=(X^\top X+\lambda I)^{-1}X^\top y$.
-- Dropout(탈락 확률 q, 남은 값 ×1/(1−q)): $\E\|y-\tilde X\beta\|^2=\|y-X\beta\|^2+\frac{q}{1-q}\beta^\top D\beta$, $D=\diag(\sum_ix_{ij}^2)$ → $\hat\beta=(X^\top X+\frac q{1-q}D)^{-1}X^\top y$. 표준화($\sum_ix_{ij}^2=n$)면 $\lambda=n\frac q{1-q}$.
-- 입력 잡음 $\tilde x_i=x_i+\varepsilon_i$, $\varepsilon_i\sim(0,\sigma^2I)$: $\E\|y-\tilde X\beta\|^2=\|y-X\beta\|^2+n\sigma^2\|\beta\|^2$ → $\lambda=n\sigma^2$.
+- Dropout(탈락 확률 q, 남은 값 ×1/(1−q)): $\mathbb{E}\|y-\tilde X\beta\|^2=\|y-X\beta\|^2+\frac{q}{1-q}\beta^\top D\beta$, $D=\operatorname{diag}(\sum_ix_{ij}^2)$ → $\hat\beta=(X^\top X+\frac q{1-q}D)^{-1}X^\top y$. 표준화($\sum_ix_{ij}^2=n$)면 $\lambda=n\frac q{1-q}$.
+- 입력 잡음 $\tilde x_i=x_i+\varepsilon_i$, $\varepsilon_i\sim(0,\sigma^2I)$: $\mathbb{E}\|y-\tilde X\beta\|^2=\|y-X\beta\|^2+n\sigma^2\|\beta\|^2$ → $\lambda=n\sigma^2$.
 - 핵심 원리: 교차항은 기댓값 0(잡음 평균 0), 남는 건 잡음의 **분산 항** = penalty.
 - 대응: $\sigma^2\leftrightarrow q/(1-q)$. q = 0.5면 $q/(1-q)=1$.
 
@@ -212,7 +212,7 @@ $$
 h(t)=\frac{f(t)}{S(t)},\qquad S(t)=\exp\Big(-\int_0^t h(u)\,du\Big)
 $$
 
-상수 hazard λ → S(t)=e−λt, 중앙값 ln2/λ
+상수 hazard λ → S(t)=e^{−λt}, 중앙값 ln2/λ
 
 ###### Kaplan–Meier
 

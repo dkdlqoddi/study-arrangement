@@ -151,13 +151,41 @@ def test_prompts_point_to_hub_and_rubric(exam):
     assert blocks, "P0 코드 블록이 없다"
     p0 = blocks[0]
     assert cs.RAW_BASE + "llms.txt" in p0
-    assert cfg["rubric"].name in p0
+    assert cfg["rubric"].stem in p0  # 채점표(여러 부면 그 본문 파트)
     for term in cfg["p0_terms"]:  # 교수님 점검 항목·기말 답변 원칙
         assert term in p0, term
+    _assert_body_urls(p0)
     if exam == "midterm":
         assert cs.RAW_BASE + "docs/compiled/formulas.md" in text
     else:
-        assert cs.RAW_BASE + "docs/compiled/final_interview.md" in text
+        assert cs.RAW_BASE + "docs/compiled/final_interview_part01.md" in p0
+
+
+TOC_MARK = "<!-- 자동 생성 목차 파일"
+
+
+def _assert_body_urls(text: str) -> None:
+    """ChatGPT에 그대로 보내는 글(P0·채점 프롬프트)의 raw URL은 실제 파일이고, 목차 파일이 아니라 본문이어야 한다.
+    목차 파일은 파트 링크만 있어서 ChatGPT가 한 번 더 열지 않으면 기준·스크립트 없이 답하게 된다."""
+    urls = re.findall(re.escape(cs.RAW_BASE) + r"[^\s)」'\"]+", text)
+    assert urls
+    for u in urls:
+        path = ROOT / u[len(cs.RAW_BASE):].rstrip(".,")
+        if not path.exists():
+            pytest.skip("빌드 산출물 없음")
+        assert not _read(path).startswith(TOC_MARK), f"목차 파일을 가리킴: {u}"
+
+
+@exam_names
+def test_judge_prompt_links_rubric_body(exam):
+    data = _eval(exam)
+    out = eg.judge_prompt(data["items"][0], data)
+    _assert_body_urls(out)
+    rubric_head = _read(EXAMS[exam]["rubric"])
+    # 채점 프롬프트의 영역 이름은 그 시험 채점표의 영역 이름과 같아야 한다(기말: '목적함수·근거 3')
+    areas = data.get("judge_areas", eg.JUDGE_AREAS)
+    for part in areas.split(" · "):
+        assert part.rsplit(" ", 1)[0] in rubric_head, part
 
 
 @exam_names
@@ -262,8 +290,11 @@ def test_hub_exam_mode_block_matches_setting(manifest, hub):
     for name in cs.EXAM_MODE["docs"]:
         for f in by_src[name]["files"]:
             assert cs.RAW_BASE + f["path"] in hub, f["path"]
-    for path, _ in cs.EXAM_MODE["links"]:
+    for path, label in cs.EXAM_MODE["links"]:
         assert cs.RAW_BASE + path in hub and (ROOT / path).exists(), path
+        # 파트 번호를 손으로 적었으므로, 재분할로 절이 옮겨 가면 라벨의 §가 그 파트에 없게 된다
+        for num in re.findall(r"§\s*(\d+(?:[.-]\d+)*)", label):
+            assert _section_in(ROOT / path, num, None), (label, path)
 
 
 def test_exam_mode_configs_kept_for_reuse():
@@ -373,6 +404,17 @@ def test_eval_grade_cites_two_digit_weeks():
     assert eg.citation_hit("근거: 13차시 §11.4 Kaplan–Meier", item)
     assert not eg.citation_hit("근거: 3차시 §11.4 아님", dict(item, source_sections=["13차시"]))
     assert not eg.citation_hit("근거: 13차시", dict(item, source_sections=["3차시 §2.1"]))
+    # 절 번호 경계: §2.1 은 §2.12·12.1절에 맞지 않고, §2.1.3(하위 절)·"week 13"에는 맞는다
+    sec21 = dict(item, source_sections=["30차시 §2.1"])
+    assert not eg.citation_hit("§2.12 참고", sec21) and not eg.citation_hit("12.1절 참고", sec21)
+    assert eg.citation_hit("§2.1.3 참고", sec21) and eg.citation_hit("2.1절 참고", sec21)
+    assert eg.citation_hit("see week 13", item)
+
+
+def test_citation_needs_content():
+    """근거만 적고 내용이 없는 답은 인용 점수도 받지 않는다."""
+    it = _eval("final")["items"][0]
+    assert eg.grade_item(it, "근거: " + it["source_sections"][0])["score"] == 0
 
 
 def test_eval_grade_normalizes_symbols(eval_set):
@@ -382,13 +424,65 @@ def test_eval_grade_normalizes_symbols(eval_set):
     assert r["hits"] == r["total"], r["misses"]
 
 
+def test_normalize_latex_matches_unicode_keywords():
+    """ChatGPT 답의 LaTeX 표기도 유니코드 키워드와 맞아야 한다(맞는 답이 표기 때문에 감점되지 않게)."""
+    assert eg.keyword_hit(r"후보 변수는 $\sqrt{p}$개", "√p")
+    assert eg.keyword_hit(r"$n \times n$ 커널 행렬", "n×n")
+    assert eg.keyword_hit(r"제약 $\alpha^\top\alpha = 1$", "αᵀα = 1")
+    assert eg.keyword_hit(r"$p^* = d^*$ (strong duality)", "p* = d*")
+    assert eg.keyword_hit(r"$\beta_j = \sum_m \theta_m \phi_{mj}$", "θ_mφ_mj")
+    assert eg.keyword_hit(r"$\hat\beta = (X^TX)^{-1}X^Ty$", "xᵀy")
+    assert eg.keyword_hit(r"$\log(x)$", "log")
+    assert not eg.keyword_hit("SVM의 cost", "성분 수|ncomp")
+
+
+def _trivial_alt(alt: str) -> bool:
+    """부분 문자열 비교라서 빈 문자열·영문/숫자/한글 한 글자·두 자리 이하 숫자는 거의 모든 답에 맞는다.
+    그리스 문자(α, γ, ε, Σ)나 ½ 같은 기호 한 글자는 수식 표기로 의미가 있어 허용한다."""
+    n = eg.normalize(alt).replace(" ", "")
+    if not n or (n.isdigit() and len(n) <= 2):
+        return True
+    return len(n) == 1 and (n.isascii() or "가" <= n <= "힣")
+
+
+@exam_names
+def test_keyword_alternatives_not_trivial(exam):
+    """'α|T|'처럼 절댓값 기호가 구분자로 쪼개지면 't' 한 글자가 생겨 거의 모든 답에 맞는다(→ ∣ U+2223 을 쓴다)."""
+    bad = [(it["id"], g, alt) for it in _eval(exam)["items"] for g in it["keywords"]
+           for alt in g.split("|") if _trivial_alt(alt)]
+    assert not bad, bad
+
+
+def _answer_key(exam: str, qid: str) -> str:
+    """예상 질문 문서에서 같은 번호의 질문 줄 + '답안 핵심' 줄(모범 답이 주제를 다시 말한다고 보고 질문 줄도 넣는다)."""
+    for q in _questions(_read(EXAMS[exam]["pred"])):
+        if f"{q['prefix']}{q['n']}" == qid:
+            return "\n".join([q["stem"]] + [ln for ln in q["body"] if ln.startswith("- 답안 핵심:")])
+    return ""
+
+
+def test_answer_key_hits_all_keywords():
+    """기말 평가 세트의 키워드는 같은 번호의 질문 + '답안 핵심'만으로 모두 맞아야 한다 — 맞는 답을 놓치는 키워드 그룹 방지."""
+    data = _eval("final")
+    bad = {}
+    for it in data["items"]:
+        key = _answer_key("final", it["id"])
+        assert key, it["id"]
+        miss = [g for g in it["keywords"] if not eg.keyword_hit(key, g)]
+        if miss:
+            bad[it["id"]] = miss
+    assert not bad, bad
+
+
 def test_parse_answers_markdown(tmp_path):
     f = tmp_path / "answers.md"
-    f.write_text("# 답안\n\n## Q1 — 제목\n\n문제: …\n\n첫 답\n둘째 줄\n\n## Q2\n둘째 답\n\n## F3 — 기말\n셋째 답\n\n"
-                 "## F4 — 빈칸\n\n문제: 라쏘의 soft thresholding\n\n(여기에 답안)\n", encoding="utf-8")
+    q1 = eg.TEMPLATE_QUESTION + eg.load_eval_set(eg.EVAL_SET)["items"][0]["question"]
+    f4 = eg.TEMPLATE_QUESTION + eg.load_eval_set(eg.EVAL_SET_FINAL)["items"][3]["question"]
+    f.write_text(f"# 답안\n\n## Q1 — 제목\n\n{q1}\n\n첫 답\n둘째 줄\n\n## q2\n둘째 답\n\n## F3 — 기말\n문제: 답 속의 문장\n셋째 답\n\n"
+                 f"## F4 — 빈칸\n\n{f4}\n\n(여기에 답안)\n", encoding="utf-8")
     ans = eg.parse_answers(f)
-    # --template 이 넣은 '문제:' 줄과 '(여기에 답안)'은 답에서 빠져야 문제 글자로 키워드 점수가 부풀지 않는다
-    assert ans["Q1"] == "첫 답\n둘째 줄" and ans["Q2"] == "둘째 답" and ans["F3"] == "셋째 답" and ans["F4"] == ""
+    # --template 이 넣은 문제 줄(평가 세트의 질문과 똑같은 줄)과 '(여기에 답안)'만 빠진다 — 답 속의 '문제:' 문장과 소문자 번호는 살린다
+    assert ans["Q1"] == "첫 답\n둘째 줄" and ans["Q2"] == "둘째 답" and ans["F3"] == "문제: 답 속의 문장\n셋째 답" and ans["F4"] == ""
 
 
 @exam_names
@@ -408,6 +502,19 @@ def test_hub_routing_terms_present(exam, hub):
     assert not bad, bad
 
 
+def _section_in(path: Path, num: str | None, head: str | None) -> bool:
+    """파일에 「head」가 든 제목이나 num(§2.7 · §5-0 · §3) 절 제목이 있는가 — convert_sources._resolve_section 과 같은 규칙."""
+    lines = _read(path).splitlines()
+    if head:
+        return any(re.match(r"^#{2,5}\s", ln) and head in ln for ln in lines)
+    if re.fullmatch(r"\d+(?:-\d+)+", num):
+        pat = re.compile(r"^#{2,5}\s+" + re.escape(num) + r"\.?(?![\d-])")
+    else:
+        n = num.split("-")[0]
+        pat = re.compile(r"^#{2,4}\s+" + re.escape(n) + (r"(?!\d)" if "." in n else r"\.(?!\d)"))
+    return any(pat.match(ln) for ln in lines)
+
+
 def test_topics_heading_and_section_refs_resolve():
     """TOPICS.md 의 「슬라이드 제목」·§N-M 참조가 대상 문서(여러 부면 해당 부)의 실제 제목을 가리켜야 한다
     (llms-topics.txt 가 이 참조로 파트 URL을 고르므로, 틀리면 AI가 엉뚱한 파트를 연다)."""
@@ -416,19 +523,11 @@ def test_topics_heading_and_section_refs_resolve():
     for label, target in re.findall(r"\[([^\]]+)\]\(([^)\s]+\.md)\)", text):
         if not (ROOT / target).exists():
             continue
-        sec = re.search(r"§\s*([\d.]+(?:[–-][\d.]+)*)", label)
-        heads = [] if sec else re.findall(r"「([^」]+)」", label)
-        if sec and re.fullmatch(r"\d+(?:-\d+)+", sec.group(1).split("–")[0]):
-            heads_needed = [(None, sec.group(1).split("–")[0])]
-        else:
-            heads_needed = [(h, None) for h in heads]
+        secs = [x.split("–")[0] for x in re.findall(r"§\s*([\d.]+(?:[–-][\d.]+)*)", label)]
+        heads_needed = [(None, x) for x in secs] or [(h, None) for h in re.findall(r"「([^」]+)」", label)]
         for h, num in heads_needed:
             part = cs._resolve_section(target, num, h)
-            lines = _read(ROOT / part).splitlines()
-            if h:
-                ok = any(re.match(r"^#{2,5}\s", ln) and h in ln for ln in lines)
-            else:
-                ok = any(re.match(r"^#{2,5}\s+" + re.escape(num) + r"\.?(?![\d-])", ln) for ln in lines)
-            assert ok, (label, target, part)
+            assert part and "_part" in part or len(list((ROOT / target).parent.glob(Path(target).stem + "_part*.md"))) == 0, (label, target, part)
+            assert _section_in(ROOT / part, num, h), (label, target, part)
             checked += 1
-    assert checked >= 30
+    assert checked >= 100

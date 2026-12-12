@@ -1,8 +1,8 @@
 <!-- 자동 생성 파일: tools/convert_sources.py 가 원본에서 변환. 직접 수정하지 말고 원본/스크립트를 고치세요. -->
 # 11차시 학습자료 (HTML 학습자료 변환본) (2/4)
 
-> 원본: `machine_learning_for_health_science/20261118/ML4HS_20261118_study_guide.html` · 변환 방식: html-guide · 생성일: 2026-12-12 · 수식 698개 · 객관식 0문항 · 플래시카드 0장
-> ⚠️ HTML 자습 자료를 Markdown으로 옮긴 것입니다. 슬라이드·칠판·필기 이미지는 빠졌고 그림 설명만 남겼습니다. 녹음 전사 원문은 비공개로 분리했습니다. 'Claude 해설·정리·출제'와 '(Claude 보충)'은 AI가 쓴 설명입니다(교수님 말씀 아님). 수식은 HTML 렌더링에서 TeX로 복원한 근사입니다.
+> 원본: `machine_learning_for_health_science/20261118/ML4HS_20261118_study_guide.html` · 변환 방식: html-guide · 생성일: 2026-12-12 · 수식 674개
+> ⚠️ HTML 자습 자료를 Markdown으로 옮긴 것입니다. 슬라이드·칠판·필기 이미지는 빠졌고 그림 설명만 남겼습니다. 'Claude 해설·정리·출제'와 '(Claude 보충)'은 AI가 쓴 설명입니다(교수님 말씀 아님). 수식은 HTML 렌더링에서 TeX로 복원한 근사입니다.
 > [◀ 이전 부분](study_guide_summary_part01.md) · [다음 부분 ▶](study_guide_summary_part03.md) · [주차 인덱스](README.md) · [전체 인덱스](../../INDEX.md)
 
 ---
@@ -209,7 +209,7 @@ $$
 모든 separating hyperplane 중에서 **두 클래스 사이의 간격(margin)을 가장 크게** 만드는 것을 고릅니다.
 
 $$
-\begin{aligned} & \text{maximize}_{β_0,β_1,…,β_p} M \\ & \text{subject to} ∑_{j=1}^p β_j^2 = 1, \\ & y_i(β_0 + β_1x_{i1} + ⋯ + β_px_{ip}) ≥ M ∀ i = 1, … , N \end{aligned}
+\begin{aligned} & \operatorname{maximize}_{β_0,β_1,…,β_p} M \\ & \text{subject to} ∑_{j=1}^p β_j^2 = 1, \\ & \qquad \quad y_i(β_0 + β_1x_{i1} + ⋯ + β_px_{ip}) ≥ M \quad ∀ i = 1, … , N \end{aligned}
 $$
 
 - 제약 $∑ β_j^2 = 1$ 덕분에 $y_i(β_0 + β^⊤x_i)$는 점 $i$와 hyperplane 사이의 (부호 있는) 거리. 두 번째 제약은 **모든 점이 올바른 쪽에, 거리 $M$ 이상 떨어져 있도록** 보장한다. 그 $M$을 최대화.
@@ -257,7 +257,7 @@ $$
 [그림: Ch9 · 9 Support Vector Classifier]
 
 $$
-\begin{aligned} & \text{maximize}_{β_0,…,β_p, ϵ_1,…,ϵ_n} M \\ & \text{subject to} ∑_{j=1}^p β_j^2 = 1, \\ & y_i(β_0 + β_1x_{i1} + ⋯ + β_px_{ip}) ≥ M(1 − ϵ_i), \\ & ϵ_i ≥ 0, ∑_{i=1}^n ϵ_i ≤ C \end{aligned}
+\begin{aligned} & \operatorname{maximize}_{β_0,…,β_p, ϵ_1,…,ϵ_n} M \\ & \text{subject to} ∑_{j=1}^p β_j^2 = 1, \\ & \qquad \quad y_i(β_0 + β_1x_{i1} + ⋯ + β_px_{ip}) ≥ M(1 − ϵ_i), \\ & \qquad \quad ϵ_i ≥ 0, \quad ∑_{i=1}^n ϵ_i ≤ C \end{aligned}
 $$
 
 - $ϵ_i$ = **slack variable**: 관측치 $i$가 margin을 얼마나 침범했는지.
@@ -367,7 +367,7 @@ $$
   
 
 $$
-f(x) = β_0 + ∑_{i∈\mathcal{S}} \hat{α}_i⟨x, x_i⟩, \mathcal{S} = \{i : \hat{α}_i > 0\} (\text{support set})
+f(x) = β_0 + ∑_{i∈\mathcal{S}} \hat{α}_i⟨x, x_i⟩, \qquad \mathcal{S} = \{i : \hat{α}_i > 0\} (\text{support set})
 $$
 
 [그림: Ch9 · 16 Kernels and Support Vector Machines]
@@ -382,7 +382,7 @@ f(x) = β_0 + ∑_{i∈\mathcal{S}} \hat{α}_iK(x, x_i)
 $$
 
 - **Polynomial kernel** (차수 $d$): $K(x_i, x_{i^′}) = (1 + ∑_{j=1}^p x_{ij}x_{i^′j})^d$ — $\binom{p+d}{d}$개 기저함수로 이루어진 $d$차 다항식 확장 공간의 내적을, 확장 없이 계산해 준다. (셀프 테스트에서 $p = 2, d = 2$를 직접 확인)
-- **Radial kernel**: $K(x_i, x_{i^′}) = exp ( − γ ∑_{j=1}^p(x_{ij} − x_{i^′j})^2)$ — 암묵적인(implicit) 특징 공간이 **매우 고차원(무한 차원)**. 멀리 떨어진 훈련점은 $K ≈ 0$이라 예측에 거의 기여하지 않는 **국소적(local)** 성질. 대부분의 차원을 강하게 눌러(squash) variance를 통제한다. $γ$가 크면 더 국소적·유연 → 과적합 위험.
+- **Radial kernel**: $K(x_i, x_{i^′}) = \exp ( − γ ∑_{j=1}^p(x_{ij} − x_{i^′j})^2)$ — 암묵적인(implicit) 특징 공간이 **매우 고차원(무한 차원)**. 멀리 떨어진 훈련점은 $K ≈ 0$이라 예측에 거의 기여하지 않는 **국소적(local)** 성질. 대부분의 차원을 강하게 눌러(squash) variance를 통제한다. $γ$가 크면 더 국소적·유연 → 과적합 위험.
 
 **내 필기**
 
@@ -409,14 +409,3 @@ Kernel은 원래 축을 평면으로 분리시키기 위해 **어떤 축으로 �
 
 - **ROC curve:** 분류 임계값을 0 대신 $t$로 두고($\hat{f}(X) > t$이면 양성) $t$를 움직이며 false positive rate와 true positive rate를 기록한 곡선. 왼쪽 위로 붙을수록 좋다.
 - Training ROC에서는 radial kernel $γ = 10^{−1}$이 거의 완벽 → 하지만 test ROC에서는 오히려 나쁨 = **과적합**($γ$가 크면 너무 유연). Test에서는 SVC와 LDA가 비슷하게 좋다.
-
-### 2.8 클래스가 3개 이상일 때 — OVA vs OVO (다음 시간 예습)
-
-[그림: Ch9 · 22 SVMs: more than 2 classes?]
-
-|  | OVA (One versus All) | OVO (One versus One) |
-| --- | --- | --- |
-| 적합하는 분류기 수 | $K$개: 클래스 $k$ vs 나머지 | $\binom{K}{2}$개: 모든 쌍 |
-| 새 관측치 $x^∗$ 분류 | $\hat{f}_k(x^∗)$가 가장 큰 클래스 | 쌍별 대결에서 가장 많이 이긴 클래스 |
-
-어느 쪽? $K$가 너무 크지 않으면 **OVO**.

@@ -58,10 +58,19 @@ def main() -> int:
         for p in ROOT.joinpath("docs").rglob("*.md"):
             for mm in LINK_RE.finditer(p.read_text(encoding="utf-8", errors="replace")):
                 dest = (p.parent / mm.group(1).split("#")[0]).resolve() if not mm.group(1).startswith(("http", "#", "mailto")) else None
-                if dest and "private" in dest.relative_to(ROOT).parts[:1]:
+                if dest is None:
+                    continue
+                try:
+                    top = dest.relative_to(ROOT).parts[:1]
+                except ValueError:  # 저장소 밖을 가리키는 링크도 공개하면 안 되는 경로로 본다
+                    leaks.append((str(p.relative_to(ROOT)), mm.group(1)))
+                    continue
+                if "private" in top:
                     leaks.append((str(p.relative_to(ROOT)), mm.group(1)))
         dead_raw = []
-        for root_md in ["README.md", "INDEX.md", "TOPICS.md"] + sorted(q.name for q in ROOT.glob("llms*.txt")):
+        # 루트 안내 파일·허브·색인과 docs/ 본문(예상 질문·프롬프트 북의 raw URL 표 포함)
+        for root_md in (["README.md", "INDEX.md", "TOPICS.md"] + sorted(q.name for q in ROOT.glob("llms*.txt"))
+                        + sorted(str(q.relative_to(ROOT)) for q in ROOT.joinpath("docs").rglob("*.md"))):
             q = ROOT / root_md
             if q.exists():
                 body = q.read_text(encoding="utf-8", errors="replace")
