@@ -8,7 +8,7 @@
 
 ## 시험 포인트 (2026-12-16 기말고사 대비 — 형식은 ETL 공지 확인)
 
-새 방법은 objective function(loss + penalty)과 algorithm을 구분 · 분할은 RSS를 항상 줄인다 → 감소폭 기준, greedy라 결과는 무조건 과적합 → 가지치기(α는 CV) · 이진 Gini 2p(1−p) · 배깅 평균의 분산 ρσ² + (1−ρ)σ²/B → RF의 탈상관 · 부스팅은 B가 크면 과적합 · 변수 중요도는 인과가 아님 · ISLR의 C(budget)와 소프트웨어 cost는 반대 방향 — 연습 문제는 [예상 시험 문제 모음](../compiled/exam_questions.md), 교수님 발언은 [강조 포인트 모음](../compiled/key_points.md)의 `11차시` 절.
+새 방법은 objective function(loss + penalty)과 algorithm을 구분 · 분할은 RSS를 항상 줄인다 → 감소폭 기준, greedy라 결과는 무조건 과적합 → 가지치기(α는 CV) · 이진 Gini 2p(1−p) · 배깅 평균의 분산 ρσ² + (1−ρ)σ²/B → RF의 탈상관 · 부스팅은 B가 크면 과적합 · 변수 중요도는 인과가 아님 · ISLR의 C(budget)와 소프트웨어 cost는 반대 방향 — 문항별 답안 핵심은 [기말 예상 질문](../compiled/final_predictions.md), 말로 설명하는 연습은 [면담 대비](../compiled/final_interview.md), 연습 문제는 [예상 시험 문제 모음](../compiled/exam_questions.md)과 [강조 포인트 모음](../compiled/key_points.md)의 `11차시` 절.
 
 ## 공개 문서 (시험대비 학습자료 요약본 — HTML 학습자료 본문, 녹음 전사 제외)
 

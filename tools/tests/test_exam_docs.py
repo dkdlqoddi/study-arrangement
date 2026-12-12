@@ -21,14 +21,25 @@ import eval_grade as eg  # noqa: E402
 
 ROOT = cs.ROOT
 CONTENT = ROOT / "tools" / "content"
-PRED = CONTENT / "exam_predictions.md"
-PROMPTS = CONTENT / "prompt_book.md"
-RUBRIC = CONTENT / "rubric.md"
 HUB = ROOT / "llms.txt"
 MANIFEST = ROOT / "docs" / "manifest.json"
+INTERVIEW = CONTENT / "final_interview.md"
 
-Q_RE = re.compile(r"^\*\*Q(\d+) \[([ABC])·([^\]]+)\] (.+)\*\*$")
-N_QUESTIONS = 42
+# 시험별 문서 세트: 중간고사(2026-10-28, Q1…)와 기말(2026-12-16, F1…). 같은 틀을 같은 테스트로 검사한다.
+EXAMS = {
+    "midterm": dict(pred=CONTENT / "exam_predictions.md", prompts=CONTENT / "prompt_book.md", rubric=CONTENT / "rubric.md",
+                    prefix="Q", n=42, eval=eg.EVAL_SET, p0_terms=("표준화", "재적합", "격자"), extra_lines=()),
+    "final": dict(pred=CONTENT / "final_predictions.md", prompts=CONTENT / "final_prompt_book.md", rubric=CONTENT / "final_rubric.md",
+                  prefix="F", n=45, eval=eg.EVAL_SET_FINAL, p0_terms=("목적함수", "격자", "표준화", "면접관"),
+                  extra_lines=("- 면담 꼬리 질문:",)),
+}
+FINAL_DOCS = ["final_predictions.md", "final_interview.md", "final_prompt_book.md", "final_rubric.md"]
+MIDTERM_DOCS = ["exam_predictions.md", "prompt_book.md", "rubric.md"]
+# 하위 호환(다른 테스트·도구가 쓰던 이름)
+PRED, PROMPTS, RUBRIC = (EXAMS["midterm"][k] for k in ("pred", "prompts", "rubric"))
+
+Q_RE = re.compile(r"^\*\*([QF])(\d+) \[([ABC])·([^\]]+)\] (.+)\*\*$")
+REF_RE = re.compile(r"(\d{1,2})차시|§\s*(\d+(?:[.\-]\d+)*)|「([^」]+)」")
 
 
 def _read(p: Path) -> str:
@@ -36,12 +47,12 @@ def _read(p: Path) -> str:
 
 
 def _questions(text: str) -> list[dict]:
-    """예상 질문 문서를 Q 블록 단위로 나눈다: {n, grade, type, stem, body}."""
+    """예상 질문 문서를 Q/F 블록 단위로 나눈다: {prefix, n, grade, type, stem, body}."""
     out, cur = [], None
     for ln in text.splitlines():
         m = Q_RE.match(ln.strip())
         if m:
-            cur = dict(n=int(m.group(1)), grade=m.group(2), type=m.group(3), stem=m.group(4), body=[])
+            cur = dict(prefix=m.group(1), n=int(m.group(2)), grade=m.group(3), type=m.group(4), stem=m.group(5), body=[])
             out.append(cur)
         elif cur is not None:
             if ln.startswith("## "):
@@ -51,99 +62,160 @@ def _questions(text: str) -> list[dict]:
     return out
 
 
-def _section_refs(line: str) -> list[tuple[int, str]]:
-    """'8차시 §2.12(…), 7차시 §2.11–2.13, §2.5' → [(8,'2.12'), (7,'2.11'), (7,'2.5')] — 차시가 생략되면 직전 차시를 따른다."""
+def _section_refs(line: str) -> list[tuple[int, str, str]]:
+    """'8차시 §2.12(…), 7차시 §2.11–2.13, §2.5, 10차시 「평활 스플라인」' →
+    [(8,'§','2.12'), (7,'§','2.11'), (7,'§','2.5'), (10,'「','평활 스플라인')] — 차시가 생략되면 직전 차시를 따른다."""
     refs, week = [], None
-    for tok in re.finditer(r"(\d)차시|§\s*(\d+(?:[.\-]\d+)?)", line):
+    for tok in REF_RE.finditer(line):
         if tok.group(1):
             week = int(tok.group(1))
         elif week is not None:
-            refs.append((week, tok.group(2)))
+            refs.append((week, "§", tok.group(2)) if tok.group(2) else (week, "「", tok.group(3)))
     return refs
 
 
-def _heading_exists(week: int, section: str) -> bool:
+def _summary_headings(week: int) -> list[str]:
     wdir = next(iter(sorted((ROOT / "docs").glob(f"week{week:02d}_*"))), None)
     if wdir is None:
-        return False
-    pat = re.compile(r"^#{2,4}\s+" + re.escape(section) + (r"(?!\d)" if ("." in section or "-" in section) else r"\.(?!\d)"))
-    for part in sorted(wdir.glob("study_guide_summary*.md")):
-        if any(pat.match(ln) for ln in _read(part).splitlines()):
-            return True
-    return False
+        return []
+    return [ln for part in sorted(wdir.glob("study_guide_summary*.md")) for ln in _read(part).splitlines() if re.match(r"^#{2,6}\s", ln)]
+
+
+def _heading_exists(week: int, section: str, kind: str = "§") -> bool:
+    heads = _summary_headings(week)
+    if kind == "「":
+        return any(section in h for h in heads)
+    if "." in section or "-" in section:
+        pat = re.compile(r"^#{2,6}\s+" + re.escape(section) + r"(?!\d)(?![.\-]\d)")  # §2.1 ≠ 2.12
+    else:
+        pat = re.compile(r"^#{2,6}\s+" + re.escape(section) + r"\.(?!\d)")
+    return any(pat.match(h) for h in heads)
+
+
+def _ids(prefix: str, text: str) -> set[int]:
+    return {int(m) for m in re.findall(r"^- \*\*%s(\d+)\*\* →" % prefix, text, flags=re.M)}
+
+
+exam_names = pytest.mark.parametrize("exam", sorted(EXAMS))
 
 
 # ------------------------------------------------------------------ 내용 파일 구조
-def test_prediction_questions_are_numbered_and_complete():
-    qs = _questions(_read(PRED))
-    assert [q["n"] for q in qs] == list(range(1, N_QUESTIONS + 1))
+@exam_names
+def test_prediction_questions_are_numbered_and_complete(exam):
+    cfg = EXAMS[exam]
+    qs = _questions(_read(cfg["pred"]))
+    assert [q["n"] for q in qs] == list(range(1, cfg["n"] + 1))
+    assert {q["prefix"] for q in qs} == {cfg["prefix"]}
     for q in qs:
         body = "\n".join(q["body"])
-        assert "- 답안 핵심:" in body, q["n"]
-        assert "- 근거:" in body, q["n"]
-        assert re.search(r"- 프롬프트: Q%d\b" % q["n"], body), q["n"]
+        for need in ("- 답안 핵심:", "- 근거:") + cfg["extra_lines"]:
+            assert need in body, (q["n"], need)
+        assert re.search(r"- 프롬프트: %s%d\b" % (cfg["prefix"], q["n"]), body), q["n"]
     assert sum(q["grade"] == "A" for q in qs) >= 15  # A급이 충분히 있어야 '집중' 문서로서 의미가 있다
 
 
-def test_prediction_sources_resolve_to_real_sections():
+@exam_names
+def test_prediction_sources_resolve_to_real_sections(exam):
     missing = []
-    for q in _questions(_read(PRED)):
+    for q in _questions(_read(EXAMS[exam]["pred"])):
         for ln in q["body"]:
             if ln.startswith("- 근거:"):
-                for week, sec in _section_refs(ln):
-                    if not _heading_exists(week, sec):
-                        missing.append((q["n"], week, sec))
+                for week, kind, sec in _section_refs(ln):
+                    if not _heading_exists(week, sec, kind):
+                        missing.append((q["n"], week, kind, sec))
     assert not missing, f"요약본에 없는 절 참조: {missing}"
 
 
-def test_every_question_has_matching_prompt_and_vice_versa():
-    pred_ids = {q["n"] for q in _questions(_read(PRED))}
-    prompt_ids = {int(m) for m in re.findall(r"^- \*\*Q(\d+)\*\* →", _read(PROMPTS), flags=re.M)}
-    assert prompt_ids == pred_ids
+def test_final_predictions_cover_every_final_week():
+    text = _read(EXAMS["final"]["pred"])
+    cited = [w for ln in text.splitlines() if ln.startswith("- 근거:") for w, _, _ in _section_refs(ln)]
+    for week in range(9, 14):
+        assert cited.count(week) >= 3, (week, cited.count(week))
+
+
+@exam_names
+def test_every_question_has_matching_prompt_and_vice_versa(exam):
+    cfg = EXAMS[exam]
+    pred_ids = {q["n"] for q in _questions(_read(cfg["pred"]))}
+    text = _read(cfg["prompts"])
+    assert _ids(cfg["prefix"], text) == pred_ids
     for pid in range(1, 10):
-        assert f"**P{pid} " in _read(PROMPTS), pid
+        assert f"**P{pid} " in text, pid
 
 
-def test_prompts_point_to_hub_and_rubric():
-    text = _read(PROMPTS)
+@exam_names
+def test_prompts_point_to_hub_and_rubric(exam):
+    cfg = EXAMS[exam]
+    text = _read(cfg["prompts"])
     blocks = re.findall(r"```\n(.*?)```", text, flags=re.S)
     assert blocks, "P0 코드 블록이 없다"
     p0 = blocks[0]
     assert cs.RAW_BASE + "llms.txt" in p0
-    assert "rubric.md" in p0
-    assert "표준화" in p0 and "재적합" in p0 and "격자" in p0  # 교수님 점검 항목
-    assert cs.RAW_BASE + "docs/compiled/formulas.md" in text
+    assert cfg["rubric"].name in p0
+    for term in cfg["p0_terms"]:  # 교수님 점검 항목·기말 답변 원칙
+        assert term in p0, term
+    if exam == "midterm":
+        assert cs.RAW_BASE + "docs/compiled/formulas.md" in text
+    else:
+        assert cs.RAW_BASE + "docs/compiled/final_interview.md" in text
 
 
-def test_rubric_mock_exam_points_add_up():
-    text = _read(RUBRIC)
+@exam_names
+def test_rubric_mock_exam_points_add_up(exam):
+    text = _read(EXAMS[exam]["rubric"])
     a = [int(x) for x in re.findall(r"^\*\*A\d+\. \((\d+)점", text, flags=re.M)]
     b = [int(x) for x in re.findall(r"^\*\*B\d+\. \((\d+)점", text, flags=re.M)]
     assert len(a) == 10 and sum(a) == 100, a
     assert len(b) == 4 and sum(b) == 50, b
+    if exam == "final":  # 모의 면담 C: 질문 5개, 각각 꼬리 질문
+        c = re.findall(r"^\*\*C\d+\. ", text, flags=re.M)
+        assert len(c) == 5, c
 
 
-def test_readme_contains_identical_master_prompt():
-    p0 = re.findall(r"```\n(.*?)```", _read(PROMPTS), flags=re.S)[0]
-    assert p0 in _read(ROOT / "README.md"), "README의 P0 프롬프트가 프롬프트 북과 다르다"
+@exam_names
+def test_readme_contains_identical_master_prompt(exam):
+    p0 = re.findall(r"```\n(.*?)```", _read(EXAMS[exam]["prompts"]), flags=re.S)[0]
+    assert p0 in _read(ROOT / "README.md"), f"README의 {exam} P0 프롬프트가 프롬프트 북과 다르다"
 
 
 def test_new_docs_have_no_private_links_or_pii():
-    for p in (PRED, PROMPTS, RUBRIC):
+    paths = [cfg[k] for cfg in EXAMS.values() for k in ("pred", "prompts", "rubric")] + [INTERVIEW]
+    for p in paths:
         text = _read(p)
         assert "private/" not in text, p.name
         assert cs.scrub_pii(text) == text, f"{p.name}: 이메일·전화번호·실명이 들어 있다"
         for url in re.findall(r"https://raw\.githubusercontent\.com/\S+", text):
-            url = url.rstrip(").,·")
+            url = url.rstrip(").,·`")
             assert url.startswith(cs.RAW_BASE), url
 
 
-def test_manual_compiled_registers_exam_docs_first():
+def test_manual_compiled_order_final_first_midterm_kept():
     names = [t[0] for t in cs.MANUAL_COMPILED]
-    assert names[:3] == ["exam_predictions.md", "prompt_book.md", "rubric.md"]
-    assert all(t[4] for t in cs.MANUAL_COMPILED[:3]) and not cs.MANUAL_COMPILED[-1][4]
-    for mode in (cs.EXAM_MODE, cs.MIDTERM_EXAM_MODE):  # 켜진 시험 모드와 보관한 중간고사 설정 모두 등록된 문서만 가리킨다
+    places = {t[0]: t[4] for t in cs.MANUAL_COMPILED}
+    assert names[:4] == FINAL_DOCS and all(places[n] == "front" for n in FINAL_DOCS)
+    assert all(places[n] == "midterm" for n in MIDTERM_DOCS)  # 지난 시험 문서: 허브 대신 보조 색인에
+    assert places["formulas.md"] == ""
+    for mode in (cs.EXAM_MODE, cs.MIDTERM_EXAM_MODE, cs.FINAL_EXAM_MODE):  # 모든 시험 모드 설정은 등록된 문서만 가리킨다
         assert not mode or set(mode["docs"]) <= set(names)
+    assert cs.FINAL_EXAM_MODE["docs"] == FINAL_DOCS
+
+
+def test_interview_scripts_complete():
+    text = _read(INTERVIEW)
+    blocks = re.split(r"^### (I\d+)\. ", text, flags=re.M)[1:]
+    ids = [int(b[1:]) for b in blocks[0::2]]
+    assert ids == list(range(1, len(ids) + 1)) and len(ids) >= 18, ids
+    bad_refs = []
+    for iid, body in zip(blocks[0::2], blocks[1::2]):
+        body = body.split("\n## ")[0]
+        for need in ("- 질문:", "- 2분 답변:", "- 꼬리 질문:", "- 근거:"):
+            assert need in body, (iid, need)
+        ans = re.search(r"- 2분 답변: (.+)", body).group(1)
+        assert 300 <= len(ans) <= 1300, (iid, len(ans))  # 말로 2~3분 분량
+        for ln in body.splitlines():
+            if ln.startswith("- 근거:"):
+                bad_refs += [(iid, w, s) for w, k, s in _section_refs(ln) if not _heading_exists(w, s, k)]
+    assert not bad_refs, bad_refs
 
 
 # ------------------------------------------------------------------ 빌드 산출물
@@ -163,17 +235,18 @@ def hub():
 
 def test_compiled_exam_docs_built_within_limits(manifest):
     by_src = {Path(e["source"]).name: e for e in manifest["compiled"]}
-    for name in ("exam_predictions.md", "prompt_book.md", "rubric.md"):
+    for name in FINAL_DOCS + MIDTERM_DOCS:
         e = by_src[name]
         assert e["files"], name
         for f in e["files"]:
             assert (ROOT / f["path"]).exists()
             assert f["tokens"] <= manifest["max_tokens"], f
-    assert [Path(e["source"]).name for e in manifest["compiled"][:3]] == ["exam_predictions.md", "prompt_book.md", "rubric.md"]
+    assert [Path(e["source"]).name for e in manifest["compiled"][:4]] == FINAL_DOCS
 
 
-def test_prediction_url_table_points_to_existing_files():
-    for url in re.findall(r"https://raw\.githubusercontent\.com/\S+?\.(?:md|txt)", _read(PRED)):
+@exam_names
+def test_prediction_url_table_points_to_existing_files(exam):
+    for url in re.findall(r"https://raw\.githubusercontent\.com/\S+?\.(?:md|txt)", _read(EXAMS[exam]["pred"])):
         rel = url[len(cs.RAW_BASE):]
         assert (ROOT / rel).exists(), rel
 
@@ -193,16 +266,17 @@ def test_hub_exam_mode_block_matches_setting(manifest, hub):
         assert cs.RAW_BASE + path in hub and (ROOT / path).exists(), path
 
 
-def test_midterm_exam_mode_config_kept_for_reuse():
-    # 중간고사 때 쓴 설정은 기말 시험 모드의 틀로 남겨 둔다(문서·링크가 여전히 존재해야 재사용 가능)
-    m = cs.MIDTERM_EXAM_MODE
-    assert {"title", "facts", "docs", "links", "rule"} <= set(m)
-    for path, _ in m["links"]:
-        assert (ROOT / path).exists(), path
+def test_exam_mode_configs_kept_for_reuse():
+    # 중간고사 설정은 다음 시험 모드의 틀로 남겨 두고, 기말 설정은 지금 켜져 있다(문서·링크가 존재해야 함)
+    for m in (cs.MIDTERM_EXAM_MODE, cs.FINAL_EXAM_MODE):
+        assert {"title", "facts", "docs", "links", "rule"} <= set(m)
+        for path, _ in m["links"]:
+            assert (ROOT / path).exists(), path
+    assert "면담" in cs.FINAL_EXAM_MODE["facts"] and "미정" in cs.FINAL_EXAM_MODE["facts"]
 
 
-def test_split_index_linked_and_keeps_full_headings(hub):
-    """1~8차시의 자세한 절 색인은 보조 색인 파일로 옮겼다: 허브가 그 파일을 링크하고, 파일은 문서 한도 안이며
+def test_split_index_linked_and_keeps_full_headings(manifest, hub):
+    """1~8차시의 자세한 절 색인과 중간고사 문서는 보조 색인 파일로 옮겼다: 허브가 그 파일을 링크하고, 파일은 문서 한도 안이며
     절 제목이 잘리지 않아야(70자) 라우팅이 유지된다."""
     sub = ROOT / cs.SPLIT_INDEX["file"]
     assert cs.RAW_BASE + cs.SPLIT_INDEX["file"] in hub
@@ -212,7 +286,11 @@ def test_split_index_linked_and_keeps_full_headings(hub):
     assert "2.12 1차원 라쏘의 해 — soft thresholding" in text
     for n in cs.SPLIT_INDEX["weeks"]:
         assert re.search(rf"^### {n}차시 ", text, flags=re.M), n
-        assert re.search(rf"^### {n}차시 ", hub, flags=re.M), n  # 허브에도 제목·키워드는 남는다
+        assert re.search(rf"^### {n}차시 ", hub, flags=re.M), n  # 허브에도 제목은 남는다
+    by_src = {Path(e["source"]).name: e for e in manifest["compiled"]}
+    for name in MIDTERM_DOCS:  # 지난 시험 문서: 보조 색인에는 있고 허브 2절에는 없다
+        for f in by_src[name]["files"]:
+            assert cs.RAW_BASE + f["path"] in text and cs.RAW_BASE + f["path"] not in hub, f["path"]
 
 
 def test_hub_lists_parts_of_weeks_after_split(manifest, hub):
@@ -233,8 +311,8 @@ def test_week_readmes_show_exam_focus():
             pytest.skip("주차 README 없음")
         text = _read(readme)
         assert "## 시험 포인트" in text and w["exam_focus"][:20] in text, w["slug"]
-        if w.get("exam_label"):  # 중간고사 이후 차시: 기말 대비 라벨과 모아보기 링크
-            assert w["exam_label"] in text and "../compiled/exam_questions.md" in text, w["slug"]
+        if w.get("exam_label"):  # 중간고사 이후 차시: 기말 대비 라벨과 기말 문서·모아보기 링크
+            assert w["exam_label"] in text and "../compiled/final_predictions.md" in text and "../compiled/exam_questions.md" in text, w["slug"]
         else:
             assert "../compiled/exam_predictions.md" in text
 
@@ -245,21 +323,27 @@ def eval_set():
     return eg.load_eval_set()
 
 
-def test_eval_set_is_consistent(eval_set):
-    ids = [it["id"] for it in eval_set["items"]]
+def _eval(exam: str) -> dict:
+    return eg.load_eval_set(EXAMS[exam]["eval"])
+
+
+@exam_names
+def test_eval_set_is_consistent(exam):
+    data = _eval(exam)
+    ids = [it["id"] for it in data["items"]]
     assert len(ids) == len(set(ids)) >= 25
-    pred_ids = {f"Q{q['n']}" for q in _questions(_read(PRED))}
-    for it in eval_set["items"]:
+    pred_ids = {f"{q['prefix']}{q['n']}" for q in _questions(_read(EXAMS[exam]["pred"]))}
+    for it in data["items"]:
         assert it["id"] in pred_ids, it["id"]
         assert len(it["keywords"]) >= 4 and all(it["keywords"])
         assert it["points"] > 0 and it["grade"] in "ABC"
+        assert it["sources"], it["id"]
         for src in it["sources"]:
             assert (ROOT / src).exists(), src
         for sec in it["source_sections"]:
-            m = re.match(r"(\d)차시 §(\d+\.\d+)$", sec)
-            if m:
-                assert _heading_exists(int(m.group(1)), m.group(2)), sec
-    assert sum(it["points"] for it in eval_set["items"]) >= 100
+            for week, kind, val in _section_refs(sec):
+                assert _heading_exists(week, val, kind), sec
+    assert sum(it["points"] for it in data["items"]) >= 100
 
 
 def test_eval_grade_scores_monotone(eval_set):
@@ -273,6 +357,24 @@ def test_eval_grade_scores_monotone(eval_set):
     assert eg.grade_item(item, full)["cite"] and not eg.grade_item(item, partial)["cite"]
 
 
+@exam_names
+def test_eval_grade_every_item_reachable(exam):
+    """각 문항: 동의어 그룹마다 첫 표기 + 근거 절을 쓴 답은 만점, 첫 그룹만 쓴 답은 부분 점수, 빈 답은 0점."""
+    for item in _eval(exam)["items"]:
+        full = " / ".join(g.split("|")[0] for g in item["keywords"]) + " — 근거 " + ", ".join(item["source_sections"])
+        part = item["keywords"][0].split("|")[0]
+        s_full, s_part, s_empty = (eg.grade_item(item, a)["score"] for a in (full, part, "모르겠다."))
+        assert s_full == item["points"], (item["id"], eg.grade_item(item, full)["misses"])
+        assert s_full > s_part > s_empty == 0, item["id"]
+
+
+def test_eval_grade_cites_two_digit_weeks():
+    item = dict(id="F0", keywords=["a"], points=4, source_sections=["13차시 §11.4"])
+    assert eg.citation_hit("근거: 13차시 §11.4 Kaplan–Meier", item)
+    assert not eg.citation_hit("근거: 3차시 §11.4 아님", dict(item, source_sections=["13차시"]))
+    assert not eg.citation_hit("근거: 13차시", dict(item, source_sections=["3차시 §2.1"]))
+
+
 def test_eval_grade_normalizes_symbols(eval_set):
     item = next(it for it in eval_set["items"] if it["id"] == "Q24")
     ans = "(1-1/n)^n -> 1/e ≈ 0.368, 즉 63%만 포함되고 나머지는 out-of-bag. 예측오차는 cross validation."
@@ -282,13 +384,26 @@ def test_eval_grade_normalizes_symbols(eval_set):
 
 def test_parse_answers_markdown(tmp_path):
     f = tmp_path / "answers.md"
-    f.write_text("# 답안\n\n## Q1 — 제목\n\n문제: …\n\n첫 답\n둘째 줄\n\n## Q2\n둘째 답\n", encoding="utf-8")
+    f.write_text("# 답안\n\n## Q1 — 제목\n\n문제: …\n\n첫 답\n둘째 줄\n\n## Q2\n둘째 답\n\n## F3 — 기말\n셋째 답\n\n"
+                 "## F4 — 빈칸\n\n문제: 라쏘의 soft thresholding\n\n(여기에 답안)\n", encoding="utf-8")
     ans = eg.parse_answers(f)
-    assert ans["Q1"].startswith("문제:") and "둘째 줄" in ans["Q1"] and ans["Q2"] == "둘째 답"
+    # --template 이 넣은 '문제:' 줄과 '(여기에 답안)'은 답에서 빠져야 문제 글자로 키워드 점수가 부풀지 않는다
+    assert ans["Q1"] == "첫 답\n둘째 줄" and ans["Q2"] == "둘째 답" and ans["F3"] == "셋째 답" and ans["F4"] == ""
 
 
-def test_hub_routing_terms_present(eval_set, hub):
-    res = eg.routing_check(eval_set, eg.hub_bundle_text())
+@exam_names
+def test_untouched_template_scores_zero(exam, tmp_path):
+    data = _eval(exam)
+    f = tmp_path / "answers.md"
+    eg.write_template(f, data)
+    ans = eg.parse_answers(f)
+    assert set(ans) == {it["id"] for it in data["items"]}
+    assert all(eg.grade_item(it, ans[it["id"]])["score"] == 0 for it in data["items"])
+
+
+@exam_names
+def test_hub_routing_terms_present(exam, hub):
+    res = eg.routing_check(_eval(exam), eg.hub_bundle_text())
     bad = [r for r in res if not r["ok"]]
     assert not bad, bad
 

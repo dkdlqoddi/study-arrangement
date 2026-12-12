@@ -8,7 +8,7 @@
 
 ## 시험 포인트 (2026-12-16 기말고사 대비 — 형식은 ETL 공지 확인)
 
-hazard는 확률이 아니라 순간 사망률, HR = e^β(PH 가정) · censoring은 버리지 않는다 (Y, δ) · KM(risk set의 곱)·log-rank(= Cox의 score test) 손계산 · Cox = semi-parametric, partial likelihood = 생존분석의 loss → 정규화·C-index · HR은 인과 측도가 아님, immortal time bias · 딥러닝 = 비선형 g로 설명변수를 만드는 모형, 정규화는 하나의 원리(ridge) · FWER(Bonferroni·Holm) vs FDR(BH) · p-value는 귀무분포에서(부트스트랩 꼬리 ✗ → permutation) — 연습 문제는 [예상 시험 문제 모음](../compiled/exam_questions.md), 교수님 발언은 [강조 포인트 모음](../compiled/key_points.md)의 `13차시` 절.
+hazard는 확률이 아니라 순간 사망률, HR = e^β(PH 가정) · censoring은 버리지 않는다 (Y, δ) · KM(risk set의 곱)·log-rank(= Cox의 score test) 손계산 · Cox = semi-parametric, partial likelihood = 생존분석의 loss → 정규화·C-index · HR은 인과 측도가 아님, immortal time bias · 딥러닝 = 비선형 g로 설명변수를 만드는 모형, 정규화는 하나의 원리(ridge) · FWER(Bonferroni·Holm) vs FDR(BH) · p-value는 귀무분포에서(부트스트랩 꼬리 ✗ → permutation) — 문항별 답안 핵심은 [기말 예상 질문](../compiled/final_predictions.md), 말로 설명하는 연습은 [면담 대비](../compiled/final_interview.md), 연습 문제는 [예상 시험 문제 모음](../compiled/exam_questions.md)과 [강조 포인트 모음](../compiled/key_points.md)의 `13차시` 절.
 
 ## 공개 문서 (시험대비 학습자료 요약본 — HTML 학습자료 본문, 녹음 전사 제외)
 

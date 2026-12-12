@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
 """
-예상 시험 질문 평가 세트(tools/eval/eval_set.json)로 답안을 기계 채점하고, 허브(llms.txt)와 허브가 링크한
-보조 절 색인(llms-midterm.txt, 1~8차시)만으로 각 문항의 근거 파트를 찾아갈 수 있는지 점검한다.
+예상 시험 질문 평가 세트로 답안을 기계 채점하고, 허브(llms.txt)와 허브가 링크한 보조 절 색인(llms-midterm.txt,
+1~8차시)만으로 각 문항의 근거 파트를 찾아갈 수 있는지 점검한다. 평가 세트는 두 개:
+  final   — tools/eval/eval_set_final.json (2026-12-16 기말, 9~13차시, 문항 번호 F1…) ← 기본값
+  midterm — tools/eval/eval_set.json       (2026-10-28 중간고사, 1~8차시, 문항 번호 Q1…)
 
-    python3 tools/eval_grade.py --template answers.md   # 답안 틀 생성(문항마다 '## Q1' 절)
-    python3 tools/eval_grade.py answers.md              # 채점: 키워드 커버리지·출처 인용·점수 표
-    python3 tools/eval_grade.py --routing               # 허브 라우팅 점검(라우팅 용어·근거 URL이 허브·보조 절 색인에 있는가)
-    python3 tools/eval_grade.py --judge Q7              # ChatGPT에 보낼 채점 프롬프트 출력
-    python3 tools/eval_grade.py --list                  # 문항 목록
+    python3 tools/eval_grade.py --template answers.md   # 답안 틀 생성(문항마다 '## F1' 절, --set midterm 이면 '## Q1')
+    python3 tools/eval_grade.py answers.md              # 채점(답안의 문항 번호 F/Q로 세트를 고름): 키워드 커버리지·출처 인용·점수 표
+    python3 tools/eval_grade.py --routing               # 두 세트 모두 허브 라우팅 점검(라우팅 용어·근거 URL이 허브·보조 절 색인에 있는가)
+    python3 tools/eval_grade.py --judge F7              # ChatGPT에 보낼 채점 프롬프트 출력(Q7이면 중간고사 세트)
+    python3 tools/eval_grade.py --list [--set midterm]  # 문항 목록
 
-답안 파일 형식: '## Q1', '## Q2' … 제목 아래에 답을 붙여 넣는다(JSON {"Q1": "..."} 도 가능).
-키워드 채점은 핵심 용어의 포함 여부만 보는 거친 척도이므로, 사람이 docs/compiled/rubric.md 의
-10점 기준으로 다시 본다.
+답안 파일 형식: '## F1', '## F2' … 제목 아래에 답을 붙여 넣는다(JSON {"F1": "..."} 도 가능).
+키워드 채점은 핵심 용어의 포함 여부만 보는 거친 척도이므로, 사람이 채점표(docs/compiled/final_rubric.md,
+중간고사는 rubric.md)의 10점 기준으로 다시 본다.
 """
 from __future__ import annotations
 
@@ -22,12 +24,14 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-EVAL_SET = ROOT / "tools" / "eval" / "eval_set.json"
+EVAL_SET = ROOT / "tools" / "eval" / "eval_set.json"              # 중간고사(Q1…)
+EVAL_SET_FINAL = ROOT / "tools" / "eval" / "eval_set_final.json"  # 기말(F1…)
+SETS = {"midterm": EVAL_SET, "final": EVAL_SET_FINAL}
 HUB = ROOT / "llms.txt"
 RAW_BASE = "https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/"
 # 허브에서 한 번 더 열어 파트를 고르는 보조 절 색인(convert_sources.SPLIT_INDEX). 키워드 색인 llms-topics.txt는 넣지 않는다.
 SUB_INDEXES = ("llms-midterm.txt",)
-RUBRIC_URL = "https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/rubric.md"
+RUBRIC_URL = "https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/rubric.md"  # 세트에 "rubric" 이 없을 때
 
 # 답안·키워드 양쪽에 같은 정규화를 적용해 기호 표기 차이(−/-, ∣/|, 전각 공백 등)를 흡수한다
 _NORMALIZE = str.maketrans({"−": "-", "–": "-", "—": "-", "∣": "|", "　": " ", "‖": "||", "ᵀ": "T", "ʼ": "'", "’": "'"})
@@ -61,11 +65,11 @@ def citation_hit(answer: str, item: dict) -> bool:
     """근거 차시('8차시')나 절 번호('§2.12', '2.12절')가 답안에 있으면 출처 인용으로 본다."""
     text = normalize(answer)
     for sec in item.get("source_sections", []):
-        m = re.match(r"(\d)차시(?:\s*§\s*([\d.\-]+))?", sec)
+        m = re.match(r"(\d{1,2})차시(?:\s*§\s*([\d.\-]+))?", sec)
         if not m:
             continue
         week, num = m.group(1), m.group(2)
-        if f"{week}차시" in text or f"week{week}" in text or f"week0{week}" in text:
+        if re.search(rf"(?<!\d){week}\s*차시", text) or re.search(rf"week0?{week}(?!\d)", text):
             return True
         if num and (f"§{num}" in text or f"§ {num}" in text or f"{num}절" in text):
             return True
@@ -83,6 +87,9 @@ def grade_item(item: dict, answer: str) -> dict:
                 score=round(score, 2), points=item["points"], misses=misses)
 
 
+TEMPLATE_QUESTION, TEMPLATE_PLACEHOLDER = "문제: ", "(여기에 답안)"  # write_template 이 쓰는 줄
+
+
 def parse_answers(path: Path) -> dict[str, str]:
     text = path.read_text(encoding="utf-8")
     if path.suffix.lower() == ".json":
@@ -91,13 +98,13 @@ def parse_answers(path: Path) -> dict[str, str]:
     cur = None
     buf: list[str] = []
     for ln in text.splitlines():
-        m = re.match(r"^##\s+(Q\d+)\b", ln.strip())
+        m = re.match(r"^##\s+([QF]\d+)\b", ln.strip())
         if m:
             if cur:
                 answers[cur] = "\n".join(buf).strip()
             cur, buf = m.group(1), []
-        elif cur:
-            buf.append(ln)
+        elif cur and not (ln.startswith(TEMPLATE_QUESTION) or ln.strip() == TEMPLATE_PLACEHOLDER):
+            buf.append(ln)  # --template 이 넣은 문제 줄·자리표시는 답이 아니다(문제의 키워드로 점수가 부풀지 않게)
     if cur:
         answers[cur] = "\n".join(buf).strip()
     return answers
@@ -105,10 +112,10 @@ def parse_answers(path: Path) -> dict[str, str]:
 
 def write_template(path: Path, data: dict) -> None:
     lines = ["# 답안 (ChatGPT 답 또는 내 답을 각 문항 아래에 붙여 넣기)", "",
-             "> 채점: `python3 tools/eval_grade.py " + path.name + "` · 기준: docs/compiled/rubric.md", ""]
+             "> 채점: `python3 tools/eval_grade.py " + path.name + "` · 기준: " + data.get("rubric", "docs/compiled/rubric.md"), ""]
     for it in data["items"]:
         lines += [f"## {it['id']} — {it['topic']} ({it['grade']}급 · {it['points']}점)", "",
-                  f"문제: {it['question']}", "", "(여기에 답안)", ""]
+                  f"{TEMPLATE_QUESTION}{it['question']}", "", TEMPLATE_PLACEHOLDER, ""]
     path.write_text("\n".join(lines), encoding="utf-8")
 
 
@@ -141,7 +148,7 @@ def judge_prompt(item: dict, data: dict) -> str:
         "채점: 다음은 「보건학을 위한 기계학습」 시험 답안이다. 채점표(정확성 4 · 근거/유도 3 · 수업 맥락 2 · 구조 1 = 10점, 감점 항목 포함)로 채점해 줘. "
         f"반드시 허브 {data['hub']} 에서 근거 절({', '.join(item.get('source_sections', []))})을 열어 대조하고, "
         "(1) 항목별 점수와 근거 (2) 빠진 핵심 포인트 (3) 틀린 문장과 교정문 (4) 대조한 출처를 써 줘. 자료에 없는 보충은 [일반]으로 표시해. "
-        f"채점표 원문: {RUBRIC_URL}\n"
+        f"채점표 원문: {data['raw_base'] + data['rubric'] if data.get('rubric') else RUBRIC_URL}\n"
         f"[문제] {item['question']}\n"
         f"[반드시 들어가야 할 포인트]\n{points}\n"
         "[내 답안]\n(여기에 붙여 넣기)\n"
@@ -155,10 +162,37 @@ def main() -> int:
     ap.add_argument("--routing", action="store_true", help="허브 라우팅 점검")
     ap.add_argument("--judge", metavar="QID", help="해당 문항의 ChatGPT 채점 프롬프트 출력")
     ap.add_argument("--list", action="store_true", help="문항 목록 출력")
-    ap.add_argument("--eval-set", default=str(EVAL_SET))
+    ap.add_argument("--set", choices=sorted(SETS), help="평가 세트(기본: 답안·문항 번호로 자동, 없으면 final)")
+    ap.add_argument("--eval-set", metavar="PATH", help="평가 세트 JSON 경로를 직접 지정")
     args = ap.parse_args()
 
-    data = load_eval_set(Path(args.eval_set))
+    def pick(prefix: str | None = None) -> Path:
+        if args.eval_set:
+            return Path(args.eval_set)
+        if args.set:
+            return SETS[args.set]
+        if prefix == "Q" or not EVAL_SET_FINAL.exists():
+            return EVAL_SET
+        return EVAL_SET_FINAL
+
+    if args.routing:
+        if not HUB.exists():
+            print("llms.txt 가 없습니다. python3 tools/convert_sources.py --index-only 로 먼저 생성하세요.")
+            return 1
+        paths = [pick()] if (args.set or args.eval_set) else [p for p in (EVAL_SET_FINAL, EVAL_SET) if p.exists()]
+        rc = 0
+        for path in paths:
+            res = routing_check(load_eval_set(path), hub_bundle_text())
+            bad = [r for r in res if not r["ok"]]
+            print(f"허브 라우팅 점검 [{path.name}] (허브 + 보조 절 색인 {', '.join(SUB_INDEXES)}): {len(res)}문항 중 통과 {len(res) - len(bad)}개, 실패 {len(bad)}개")
+            for r in bad:
+                print(f"  {r['id']}: 색인에 없는 라우팅 용어 {r['missing_terms']} · 없는 URL {r['missing_urls']}")
+            rc |= bool(bad)
+        return rc
+
+    answers = parse_answers(Path(args.answers)) if args.answers and not (args.template or args.list or args.judge) else {}
+    prefix = (args.judge or next(iter(answers), "F"))[:1].upper()
+    data = load_eval_set(pick(prefix))
     items = {it["id"]: it for it in data["items"]}
 
     if args.list:
@@ -170,17 +204,6 @@ def main() -> int:
         write_template(Path(args.template), data)
         print(f"답안 틀 생성: {args.template} ({len(data['items'])}문항)")
         return 0
-
-    if args.routing:
-        if not HUB.exists():
-            print("llms.txt 가 없습니다. python3 tools/convert_sources.py --index-only 로 먼저 생성하세요.")
-            return 1
-        res = routing_check(data, hub_bundle_text())
-        bad = [r for r in res if not r["ok"]]
-        print(f"허브 라우팅 점검(허브 + 보조 절 색인 {', '.join(SUB_INDEXES)}): {len(res)}문항 중 통과 {len(res) - len(bad)}개, 실패 {len(bad)}개")
-        for r in bad:
-            print(f"  {r['id']}: 색인에 없는 라우팅 용어 {r['missing_terms']} · 없는 URL {r['missing_urls']}")
-        return 1 if bad else 0
 
     if args.judge:
         it = items.get(args.judge.upper())
@@ -194,7 +217,6 @@ def main() -> int:
         ap.print_help()
         return 1
 
-    answers = parse_answers(Path(args.answers))
     rows = []
     for it in data["items"]:
         ans = answers.get(it["id"], "")
@@ -207,7 +229,7 @@ def main() -> int:
         miss = ", ".join(m.split("|")[0] for m in r["misses"][:4])
         print(f"{r['id']:<5}{r['hits']:>3}/{r['total']:<4}  {'O' if r['cite'] else '-':<4}{r['score']:>5.2f}/{r['points']:<3}  {miss}")
     print(f"\n총점 {got:.2f}/{tot} = {100 * got / tot:.1f}점 (100점 환산) · 답안이 있는 문항 {sum(1 for r in rows if r['misses'] != ['(답안 없음)'])}/{len(rows)}")
-    print("7점(70%) 이상인 문항도 docs/compiled/rubric.md 1절 기준으로 사람이 다시 봅니다.")
+    print(f"7점(70%) 이상인 문항도 {data.get('rubric', 'docs/compiled/rubric.md')} 1절 기준으로 사람이 다시 봅니다.")
     return 0
 
 

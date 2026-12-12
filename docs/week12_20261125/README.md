@@ -8,7 +8,7 @@
 
 ## 시험 포인트 (2026-12-16 기말고사 대비 — 형식은 ETL 공지 확인)
 
-Lagrange multiplier("평생 써먹을 테크닉") → w = Σαᵢyᵢxᵢ, 해가 내적에만 의존 → 커널 트릭 · KKT: support vector만 αᵢ > 0 · p = 2, d = 2 다항 커널 = 6차원 φ의 내적 · SVM = hinge loss + ridge penalty · 딥러닝 = 설명변수를 스스로 만드는 회귀, 모수 ≫ 표본 → regularization · dropout·입력 잡음의 기댓값 = ridge penalty(증명) · "Regularization이 현 시점에서 가장 중요한 키워드" — 연습 문제는 [예상 시험 문제 모음](../compiled/exam_questions.md), 교수님 발언은 [강조 포인트 모음](../compiled/key_points.md)의 `12차시` 절.
+Lagrange multiplier("평생 써먹을 테크닉") → w = Σαᵢyᵢxᵢ, 해가 내적에만 의존 → 커널 트릭 · KKT: support vector만 αᵢ > 0 · p = 2, d = 2 다항 커널 = 6차원 φ의 내적 · SVM = hinge loss + ridge penalty · 딥러닝 = 설명변수를 스스로 만드는 회귀, 모수 ≫ 표본 → regularization · dropout·입력 잡음의 기댓값 = ridge penalty(증명) · "Regularization이 현 시점에서 가장 중요한 키워드" — 문항별 답안 핵심은 [기말 예상 질문](../compiled/final_predictions.md), 말로 설명하는 연습은 [면담 대비](../compiled/final_interview.md), 연습 문제는 [예상 시험 문제 모음](../compiled/exam_questions.md)과 [강조 포인트 모음](../compiled/key_points.md)의 `12차시` 절.
 
 ## 공개 문서 (시험대비 학습자료 요약본 — HTML 학습자료 본문, 녹음 전사 제외)
 

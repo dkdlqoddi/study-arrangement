@@ -1,0 +1,857 @@
+{
+ "generated": "2026-12-12",
+ "purpose": "기말 예상 질문(docs/compiled/final_predictions.md) 가운데 일부 문항에 대해 답안에 반드시 들어가야 할 키워드, 근거 파트, 허브 라우팅 용어, 배점을 적은 평가 세트. tools/eval_grade.py 가 읽는다(중간고사 세트는 eval_set.json).",
+ "hub": "https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/llms.txt",
+ "raw_base": "https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/",
+ "rubric": "docs/compiled/final_rubric.md",
+ "scoring": "score = points × (0.75 × 키워드 커버리지 + 0.25 × 출처 인용). 키워드 그룹은 '|'로 구분한 동의어 중 하나만 있으면 충족. 출처 인용은 근거 차시('13차시')나 절('§11.4')이 답에 있으면 1.",
+ "items": [
+  {
+   "id": "F1",
+   "grade": "A",
+   "type": "서술·비교",
+   "points": 5,
+   "topic": "목적함수 vs 알고리즘 (PLS·트리·SVM·Cox)",
+   "question": "목적함수(loss + penalty)와 알고리즘을 구분해 PLS·회귀 트리·SVM·Cox 모형이 각각 무엇을 최적화하고 어떤 알고리즘으로 푸는지 쓰라.",
+   "keywords": [
+    "목적함수|objective function|objective",
+    "알고리즘|algorithm",
+    "Cor²|Cor^2|상관의 제곱|상관",
+    "RSS|잔차제곱합",
+    "greedy|탐욕",
+    "hinge",
+    "partial likelihood|부분 우도|부분우도"
+   ],
+   "numbers": [],
+   "sources": [
+    "docs/week11_20261118/study_guide_summary_part01.md",
+    "docs/week09_20261104/study_guide_summary_part01.md"
+   ],
+   "source_sections": [
+    "11차시 §1.3",
+    "9차시 §2.6"
+   ],
+   "route_terms": [
+    "목적함수"
+   ]
+  },
+  {
+   "id": "F2",
+   "grade": "A",
+   "type": "서술",
+   "points": 5,
+   "topic": "정규화는 하나의 원리 (능형·평활 스플라인·가지치기·SVM·dropout·Cox)",
+   "question": "이번 학기에 정규화가 등장한 곳을 다섯 군데 이상 들어 손실·벌점·조절모수를 쓰고 공통 원리를 설명하라.",
+   "keywords": [
+    "벌점|penalty|페널티",
+    "ridge|능형|릿지",
+    "평활 스플라인|smoothing spline|∫g''|g''",
+    "α|T||가지치기|pruning",
+    "hinge",
+    "dropout|드롭아웃",
+    "편향|bias",
+    "분산|variance"
+   ],
+   "numbers": [],
+   "sources": [
+    "docs/week12_20261125/study_guide_summary_part05.md",
+    "docs/week13_20261202/study_guide_summary_part01.md"
+   ],
+   "source_sections": [
+    "12차시 §3-2",
+    "13차시 §10.8"
+   ],
+   "route_terms": [
+    "Dropout",
+    "ridge"
+   ]
+  },
+  {
+   "id": "F3",
+   "grade": "A",
+   "type": "비교·실습해석",
+   "points": 4,
+   "topic": "조절모수 표와 튜닝 점검(격자 경계)",
+   "question": "9~13차시 방법들의 조절모수와 고르는 법을 정리하고, AI가 한 분석에서 튜닝 결과의 무엇을 확인해야 하는지 쓰라.",
+   "keywords": [
+    "교차검증|cross-validation|cross validation|CV",
+    "격자|grid|그리드",
+    "경계|끝|boundary|edge",
+    "성분 수|M",
+    "α|alpha",
+    "mtry|√p|m",
+    "과적합|overfit"
+   ],
+   "numbers": [],
+   "sources": [
+    "docs/week11_20261118/study_guide_summary_part02.md",
+    "docs/week09_20261104/study_guide_summary_part01.md"
+   ],
+   "source_sections": [
+    "11차시 §1.13",
+    "9차시 §2.7"
+   ],
+   "route_terms": [
+    "튜닝"
+   ]
+  },
+  {
+   "id": "F5",
+   "grade": "A",
+   "type": "유도·계산",
+   "points": 5,
+   "topic": "PCA 목적함수와 라그랑주 풀이(고유벡터·고유값)",
+   "question": "PCA 첫 주성분이 max Var(αᵀX) s.t. αᵀα = 1의 해로서 공분산행렬의 첫 고유벡터이고 최댓값이 첫 고유값임을 라그랑주로 유도하고, Σ = ((2, 1), (1, 2))의 α₁과 설명 비율을 구하라.",
+   "keywords": [
+    "분산|variance|Var(",
+    "αᵀα = 1|αᵀα=1|단위 길이|길이 1|unit length",
+    "라그랑주|Lagrang",
+    "고유벡터|eigenvector",
+    "고유값|eigenvalue|고유치",
+    "75%|0.75",
+    "(1, 1)/√2|1/√2|0.707"
+   ],
+   "numbers": [
+    "3",
+    "75%"
+   ],
+   "sources": [
+    "docs/week09_20261104/study_guide_summary_part01.md"
+   ],
+   "source_sections": [
+    "9차시 §2.2",
+    "9차시 §2.3"
+   ],
+   "route_terms": [
+    "PCA",
+    "고유벡터"
+   ]
+  },
+  {
+   "id": "F7",
+   "grade": "A",
+   "type": "서술·유도",
+   "points": 4,
+   "topic": "PCR: 계수 제약, 성분 수 M 선택, Y를 보지 않는 약점",
+   "question": "PCR에서 β_j = Σθ_mφ_mj가 되는 이유와 성분 수 M을 정하는 방법, PCR이 잘 작동하는 조건과 본질적 약점을 서술하라.",
+   "keywords": [
+    "주성분회귀|PCR",
+    "θ_mφ_mj|θφ|Σθ|부분공간",
+    "교차검증|CV|cross-valid",
+    "상관이 높|상관이 강|고상관|다중공선",
+    "Y를 보지|비지도|unsupervised|Y와 무관",
+    "꼬랑지|마지막 성분|마지막 주성분|분산이 작은"
+   ],
+   "numbers": [],
+   "sources": [
+    "docs/week09_20261104/study_guide_summary_part01.md"
+   ],
+   "source_sections": [
+    "9차시 §2.5"
+   ],
+   "route_terms": [
+    "PCR",
+    "주성분"
+   ]
+  },
+  {
+   "id": "F8",
+   "grade": "A",
+   "type": "유도·비교·계산",
+   "points": 5,
+   "topic": "PLS 목적함수와 해, PCR과의 비교",
+   "question": "PLS 첫 방향의 목적함수 Cor²(Y, αᵀX)·Var(αᵀX)를 쓰고 해가 α ∝ Cov(X, Y)임을 보여라. 상관 0.8인 표준화 X₁, X₂와 Y = X₁ − X₂ + ε에서 PCA·PLS 첫 방향을 비교하라.",
+   "keywords": [
+    "Cor²|상관의 제곱|상관 제곱|corr^2",
+    "Var(αᵀX)|분산 항|분산을 곱",
+    "Cov(X, Y)|Cov(X,Y)|공분산",
+    "(1, -1)|1, -1|두 번째 성분|두 번째 주성분",
+    "목적함수|objective",
+    "알고리즘|algorithm"
+   ],
+   "numbers": [
+    "1.8",
+    "0.2",
+    "0.283"
+   ],
+   "sources": [
+    "docs/week09_20261104/study_guide_summary_part01.md"
+   ],
+   "source_sections": [
+    "9차시 §2.6"
+   ],
+   "route_terms": [
+    "PLS"
+   ]
+  },
+  {
+   "id": "F11",
+   "grade": "A",
+   "type": "유도·계산",
+   "points": 4,
+   "topic": "3차 스플라인 모수 세기와 절단 거듭제곱 기저",
+   "question": "매듭 K개인 3차 스플라인의 모수가 K + 4인 이유를 제약 세기로 보이고, (x − ξ)₊³가 매듭에서 2차 미분까지 연속임을 확인하라. K = 4이면 제약 없는 구간별 3차식·3차 스플라인·자연 3차 스플라인의 모수는?",
+   "keywords": [
+    "4(K+1)|4(K + 1)|구간마다 4",
+    "3K|제약 3개|매듭마다 3",
+    "K+4|K + 4",
+    "절단 거듭제곱|truncated|(x-ξ)",
+    "2차 미분|이계도|f''|f″",
+    "자연 스플라인|natural"
+   ],
+   "numbers": [
+    "20",
+    "8",
+    "4"
+   ],
+   "sources": [
+    "docs/week10_20261111/study_guide_summary_part01.md"
+   ],
+   "source_sections": [
+    "10차시 「3차 스플라인 (Cubic Splines)과 절단 거듭제곱 기저」"
+   ],
+   "route_terms": [
+    "3차 스플라인",
+    "절단 거듭제곱"
+   ]
+  },
+  {
+   "id": "F13",
+   "grade": "A",
+   "type": "유도",
+   "points": 5,
+   "topic": "평활 스플라인: 벌점, λ의 극한, 일반화 릿지, 유효자유도, LOOCV",
+   "question": "평활 스플라인 목적함수와 λ = 0·λ → ∞의 극한, 기저 표현에서의 해 β̂ = (XᵀX + λΩ)⁻¹XᵀY, 유효자유도 tr(S_λ)의 의미, λ 선택법을 설명하라.",
+   "keywords": [
+    "평활 스플라인|smoothing|스무딩",
+    "∫g''|g''|g″|곡률|2차 미분",
+    "보간|interpolat",
+    "직선|최소제곱선|선형 회귀",
+    "릿지|ridge",
+    "tr(S|trace|유효자유도|effective",
+    "LOOCV|교차검증|GCV"
+   ],
+   "numbers": [],
+   "sources": [
+    "docs/week10_20261111/study_guide_summary_part01.md"
+   ],
+   "source_sections": [
+    "10차시 「평활 스플라인 (Smoothing Splines): 목적함수」",
+    "10차시 「해의 형태와 유효자유도」"
+   ],
+   "route_terms": [
+    "평활 스플라인"
+   ]
+  },
+  {
+   "id": "F15",
+   "grade": "A",
+   "type": "서술·실습해석",
+   "points": 4,
+   "topic": "GAM의 가법 구조와 mgcv 실무 점검",
+   "question": "GAM이 가법 구조를 강제하는 이유, 적합(벌점 가능도·backfitting)과 해석, 한계(상호작용)를 쓰고, mgcv에서 k·edf·gam.check·과대산포·AIC를 어떻게 점검하는지 설명하라.",
+   "keywords": [
+    "가법|additive",
+    "차원의 저주|curse of dim|고차원",
+    "부분효과|부분 효과|다른 변수를 고정|partial",
+    "벌점|penalty|REML",
+    "상호작용|interaction|te(",
+    "gam.check|k-index|edf",
+    "음이항|negative bin|과대산포|overdisp"
+   ],
+   "numbers": [],
+   "sources": [
+    "docs/week10_20261111/study_guide_summary_part02.md",
+    "docs/week10_20261111/study_guide_summary_part03.md"
+   ],
+   "source_sections": [
+    "10차시 「일반화 가법모형 (GAM)」",
+    "10차시 「Step 2: 기저 차원(k) 점검 읽는 법」"
+   ],
+   "route_terms": [
+    "GAM",
+    "mgcv"
+   ]
+  },
+  {
+   "id": "F16",
+   "grade": "B",
+   "type": "서술·비교",
+   "points": 3,
+   "topic": "BKMR: 커널 표현, r_m, 혼합모형, spike-and-slab·PIP",
+   "question": "혼합 노출 분석에서 BKMR의 모형 구조(h와 가우시안 커널), r_m = 0의 의미, KMR이 혼합모형인 이유, spike-and-slab과 PIP, 한계를 설명하라.",
+   "keywords": [
+    "혼합 노출|mixture|다중 노출|혼합물",
+    "커널|kernel",
+    "r_m|변수선택|variable sel",
+    "혼합모형|mixed model|랜덤효과|N(0, τK)",
+    "spike|PIP|사후 포함|포함 확률",
+    "계산|28일|MCMC|큰 데이터"
+   ],
+   "numbers": [],
+   "sources": [
+    "docs/week10_20261111/study_guide_summary_part02.md"
+   ],
+   "source_sections": [
+    "10차시 「Component-wise 변수선택: spike-and-slab 사전분포」",
+    "10차시 「KMR은 결국 혼합모형(mixed model)이다」"
+   ],
+   "route_terms": [
+    "BKMR",
+    "spike-and-slab"
+   ]
+  },
+  {
+   "id": "F17",
+   "grade": "B",
+   "type": "서술·계산",
+   "points": 3,
+   "topic": "DLM/DLNM: 지연 효과, cross-basis, 노출–지연–반응 곡면",
+   "question": "DLM에서 β_ℓ와 Σβ_ℓ의 의미, 제약 DLM이 필요한 이유, DLNM의 cross-basis와 세 가지 해석 단면을 설명하고, 노출 기저 4개 × lag 기저 5개의 cross-basis 변수 수를 구하라.",
+   "keywords": [
+    "lag|지연",
+    "누적|cumulative|Σβ|전체 효과",
+    "상관|다중공선|제약|constrained",
+    "cross-basis|교차기저|crossbasis",
+    "4 × 5|4×5|20개|= 20",
+    "노출-지연-반응|exposure-lag|곡면"
+   ],
+   "numbers": [
+    "20"
+   ],
+   "sources": [
+    "docs/week10_20261111/study_guide_summary_part03.md"
+   ],
+   "source_sections": [
+    "10차시 「Cross-basis 함수」",
+    "10차시 「DLNM으로 확장: crossbasis() 정의」"
+   ],
+   "route_terms": [
+    "DLNM",
+    "cross-basis"
+   ]
+  },
+  {
+   "id": "F18",
+   "grade": "A",
+   "type": "서술·유도",
+   "points": 5,
+   "topic": "회귀 트리: 목적함수(RSS) vs 알고리즘(재귀적 이진 분할), 무조건 과적합, 비용-복잡도 가지치기",
+   "question": "회귀 트리가 최소화하는 목적함수와 실제 알고리즘(재귀적 이진 분할)을 구분해 쓰고, 분할이 RSS를 항상 줄여 생기는 문제와 비용-복잡도 가지치기(RSS + α × 잎 수)에서 α를 고르는 절차를 쓰라.",
+   "keywords": [
+    "RSS|잔차제곱합|제곱오차",
+    "재귀적|recursive|이진 분할",
+    "greedy|탐욕|top-down|하향식",
+    "과적합|overfit",
+    "가지치기|pruning|비용-복잡도",
+    "교차검증|cross-valid|cv",
+    "목적함수|objective"
+   ],
+   "numbers": [],
+   "sources": [
+    "docs/week11_20261118/study_guide_summary_part01.md"
+   ],
+   "source_sections": [
+    "11차시 §1.3",
+    "11차시 §1.4"
+   ],
+   "route_terms": [
+    "가지치기",
+    "재귀적 이진 분할"
+   ]
+  },
+  {
+   "id": "F21",
+   "grade": "A",
+   "type": "유도·계산",
+   "points": 5,
+   "topic": "배깅·랜덤포레스트: 평균의 분산 ρσ² + (1−ρ)σ²/B와 m ≈ √p",
+   "question": "쌍별 상관이 ρ인 B개 예측의 평균 분산을 유도하고 σ² = 2, ρ = 0.6·0.2, B = 50·1000에서 계산하라. 랜덤포레스트가 분할마다 m ≈ √p개 변수만 후보로 쓰는 이유와 B를 키워도 과적합하지 않는 이유를 쓰라.",
+   "keywords": [
+    "ρσ²|ρσ^2|ρ·σ²|rho",
+    "상관|correlat",
+    "bootstrap|부트스트랩",
+    "√p|sqrt(p)|루트 p|mtry",
+    "분산|variance",
+    "과적합|overfit"
+   ],
+   "numbers": [
+    "1.216",
+    "1.2008",
+    "0.432",
+    "0.4016"
+   ],
+   "sources": [
+    "docs/week11_20261118/study_guide_summary_part01.md"
+   ],
+   "source_sections": [
+    "11차시 §1.8",
+    "11차시 §1.10"
+   ],
+   "route_terms": [
+    "랜덤포레스트",
+    "배깅"
+   ]
+  },
+  {
+   "id": "F23",
+   "grade": "A",
+   "type": "서술·비교",
+   "points": 4,
+   "topic": "부스팅: 잔차에 작은 트리를 천천히, B·λ·d 튜닝과 랜덤포레스트 비교",
+   "question": "회귀 트리 부스팅 알고리즘을 쓰고, 작은 트리와 수축 λ로 천천히 배우는 이유, 세 튜닝 모수 B·λ·d의 역할과 B가 크면 과적합하는 이유를 쓰라. 튜닝 관점에서 랜덤포레스트와 비교하라.",
+   "keywords": [
+    "잔차|residual",
+    "순차|sequential",
+    "learning rate|학습률|수축|shrinkage",
+    "과적합|overfit",
+    "상호작용|interaction|depth|깊이",
+    "robust|로버스트|강건",
+    "편향|bias"
+   ],
+   "numbers": [],
+   "sources": [
+    "docs/week11_20261118/study_guide_summary_part02.md"
+   ],
+   "source_sections": [
+    "11차시 §1.11"
+   ],
+   "route_terms": [
+    "부스팅"
+   ]
+  },
+  {
+   "id": "F24",
+   "grade": "A",
+   "type": "서술·실습해석",
+   "points": 4,
+   "topic": "변수 중요도·SHAP은 인과가 아니다, permutation의 불가능한 조합, 튜닝 격자 경계 확인",
+   "question": "랜덤포레스트·부스팅의 impurity·permutation 변수 중요도와 SHAP이 무엇을 재는지, 왜 인과로 해석하면 안 되는지, permutation 방식의 문제를 쓰고, AI에게 앙상블 분석을 맡겼을 때 결과에서 확인할 점을 쓰라.",
+   "keywords": [
+    "인과|causal|causation",
+    "permutation|순열|섞어|섞는|셔플|shuffl",
+    "불가능|impossible|비현실",
+    "shap|shapley|섀플리",
+    "gini|지니|불순도|impurity",
+    "격자|grid|경계|boundary",
+    "튜닝|tuning"
+   ],
+   "numbers": [],
+   "sources": [
+    "docs/week11_20261118/study_guide_summary_part02.md"
+   ],
+   "source_sections": [
+    "11차시 §1.12",
+    "11차시 §1.13"
+   ],
+   "route_terms": [
+    "변수 중요도",
+    "SHAP"
+   ]
+  },
+  {
+   "id": "F26",
+   "grade": "A",
+   "type": "비교",
+   "points": 5,
+   "topic": "SVC의 slack εᵢ·budget C와 소프트웨어 cost의 반대 방향",
+   "question": "support vector classifier의 최적화 문제를 쓰고 slack εᵢ의 값별 의미와 budget C가 margin·support vector 수·편향–분산에 주는 영향을 쓰라. 교재 C와 e1071 svm(cost =)의 방향 차이와 C를 고르는 방법을 쓰라.",
+   "keywords": [
+    "slack|슬랙|여유변수|ε|epsilon",
+    "오분류|misclass",
+    "budget|예산",
+    "margin|마진",
+    "cost",
+    "반대|opposite|역방향",
+    "교차검증|cross-valid|cv|tune"
+   ],
+   "numbers": [],
+   "sources": [
+    "docs/week11_20261118/study_guide_summary_part02.md",
+    "docs/week12_20261125/study_guide_summary_part01.md"
+   ],
+   "source_sections": [
+    "11차시 §2.4",
+    "12차시 §1-1"
+   ],
+   "route_terms": [
+    "slack",
+    "SVM"
+   ]
+  },
+  {
+   "id": "F27",
+   "grade": "A",
+   "type": "유도",
+   "points": 5,
+   "topic": "MMC primal → 라그랑지안 → dual, w = ∑αᵢyᵢxᵢ, KKT, 해는 내적에만 의존",
+   "question": "maximal margin classifier의 primal min ½‖w‖² s.t. yᵢ(wᵀxᵢ + b) ≥ 1에서 라그랑주 승수로 dual을 유도하고, w = ∑αᵢyᵢxᵢ와 KKT 상보 여유성의 의미, 해가 내적에만 의존함을 보여라. 세 점 x₁ = (2, 0), y₁ = +1; x₂ = (0, 0), y₂ = −1; x₃ = (3, 1), y₃ = +1에서 α, w, b와 p* = d*를 확인하라.",
+   "keywords": [
+    "라그랑주|라그랑지|lagrang",
+    "dual|쌍대",
+    "αᵢyᵢxᵢ|α_i y_i x_i|alpha_i|가중합|선형결합",
+    "내적|inner prod|gram",
+    "kkt|상보|complement",
+    "support vector|서포트 벡터|서포트벡터",
+    "strong duality|강한 쌍대|강쌍대|p* = d*"
+   ],
+   "numbers": [
+    "0.5",
+    "-1"
+   ],
+   "sources": [
+    "docs/week12_20261125/study_guide_summary_part01.md"
+   ],
+   "source_sections": [
+    "12차시 §1-2"
+   ],
+   "route_terms": [
+    "dual",
+    "KKT"
+   ]
+  },
+  {
+   "id": "F28",
+   "grade": "A",
+   "type": "계산",
+   "points": 5,
+   "topic": "커널 트릭: p = 2, d = 2 다항 커널 = 6차원 φ의 내적, radial 커널과 γ",
+   "question": "커널 트릭이 SVM에서 가능한 이유를 쓰고, (1 + x₁z₁ + x₂z₂)²이 6차원 특징 사상 φ의 내적임을 보이며 x = (1, 2), z = (2, 1)에서 두 방법으로 계산하라. radial 커널의 특징공간·γ의 역할과 보건 자료에서의 장점·한계를 쓰라.",
+   "keywords": [
+    "내적|inner prod",
+    "√2|sqrt(2)|sqrt2|루트 2|루트2",
+    "6차원|6개|여섯|six",
+    "무한 차원|무한차원|infinite",
+    "γ|gamma|감마",
+    "multimodal|멀티모달|작은 표본|소표본",
+    "gpu|n×n|nxn|n x n|역행렬"
+   ],
+   "numbers": [
+    "25",
+    "6"
+   ],
+   "sources": [
+    "docs/week12_20261125/study_guide_summary_part02.md"
+   ],
+   "source_sections": [
+    "12차시 §1-3"
+   ],
+   "route_terms": [
+    "커널 트릭"
+   ]
+  },
+  {
+   "id": "F29",
+   "grade": "A",
+   "type": "비교",
+   "points": 4,
+   "topic": "SVM = hinge loss + ridge penalty, 로지스틱 손실과 비교",
+   "question": "support vector classifier가 hinge loss + ridge penalty 최소화와 같음을 설명하고 로지스틱 회귀의 손실과 비교하라. yᵢf(xᵢ) = 1.5, 1, 0.3, −0.8에서 두 손실을 계산하고, 언제 무엇을 쓰는지와 학기 전체 관점에서의 의미를 쓰라.",
+   "keywords": [
+    "hinge|힌지",
+    "ridge|릿지|능형",
+    "max(0|max[0|max{0|1-yf|1-yᵢ|1-y_i",
+    "로지스틱|logistic",
+    "support vector|서포트 벡터|서포트벡터",
+    "확률|probabilit",
+    "loss function|손실함수|손실 함수"
+   ],
+   "numbers": [
+    "0.7",
+    "1.8",
+    "0.554",
+    "1.171"
+   ],
+   "sources": [
+    "docs/week12_20261125/study_guide_summary_part02.md",
+    "docs/week11_20261118/study_guide_summary_part03.md"
+   ],
+   "source_sections": [
+    "12차시 §1-4",
+    "11차시 §2.9"
+   ],
+   "route_terms": [
+    "hinge"
+   ]
+  },
+  {
+   "id": "F31",
+   "grade": "A",
+   "type": "서술",
+   "points": 4,
+   "topic": "신경망 = 설명변수를 만드는 회귀와 정규화",
+   "question": "단일 은닉층 신경망이 설명변수를 스스로 만드는 회귀인 이유, 활성함수 g가 선형일 때 생기는 일, 다중분류의 softmax·cross-entropy, MNIST 모수 수(235,146개 vs 표본 6만)가 정규화를 요구하는 이유와 그 대가를 쓰라.",
+   "keywords": [
+    "은닉|hidden|파생|derived|설명변수를 만",
+    "선형회귀|linear reg|선형모형|붕괴|collapse",
+    "softmax|소프트맥스",
+    "cross-entropy|교차 엔트로피|크로스 엔트로피|음의 로그가능도|로그우도",
+    "235,146|235146|23만",
+    "정규화|regulariz|ridge|릿지|능형",
+    "해석|interpret|XAI"
+   ],
+   "numbers": [
+    "235146"
+   ],
+   "sources": [
+    "docs/week13_20261202/study_guide_summary_part01.md",
+    "docs/week12_20261125/study_guide_summary_part03.md"
+   ],
+   "source_sections": [
+    "13차시 §10.1",
+    "13차시 §10.2",
+    "12차시 §2-3"
+   ],
+   "route_terms": [
+    "MNIST 모수 수"
+   ]
+  },
+  {
+   "id": "F33",
+   "grade": "A",
+   "type": "유도",
+   "points": 5,
+   "topic": "Dropout·입력 잡음 = ridge 증명",
+   "question": "선형회귀에서 입력 잡음(x̃ = x + ε)과 dropout으로 학습할 때의 기대 손실이 ridge가 됨을 보이고(교차항이 사라지는 이유, λ = nσ²와 nq/(1 − q)), 두 결과의 차이와 한계를 쓰라.",
+   "keywords": [
+    "교차항|cross term|교차 항",
+    "기댓값 0|기대값 0|평균 0|mean zero|평균이 0",
+    "nσ²|nσ^2|n sigma^2|nσ2",
+    "q/(1 − q)|q/(1-q)|1/(1 − q)|1/(1-q)",
+    "가중|weighted|diag",
+    "유한|finite|완벽히 똑같|한 번 뽑|평균 손실",
+    "ridge|릿지|능형"
+   ],
+   "numbers": [],
+   "sources": [
+    "docs/week12_20261125/study_guide_summary_part04.md",
+    "docs/week12_20261125/study_guide_summary_part05.md",
+    "docs/week13_20261202/study_guide_summary_part01.md"
+   ],
+   "source_sections": [
+    "12차시 §3-1",
+    "12차시 §3-2",
+    "13차시 §10.8"
+   ],
+   "route_terms": [
+    "입력 잡음 = ridge"
+   ]
+  },
+  {
+   "id": "F37",
+   "grade": "A",
+   "type": "유도·계산",
+   "points": 4,
+   "topic": "생존함수와 위험함수(hazard)",
+   "question": "S(t)와 h(t)를 정의하고 h = f/S와 S(t) = exp(−∫h)를 유도한 뒤, hazard가 확률이 아니라 율인 이유를 설명하고 상수 hazard 0.05/월에서 S(12)와 중앙 생존시간을 구하라.",
+   "keywords": [
+    "1 − F|1-F|누적분포|CDF",
+    "f(t)/S(t)|f/S",
+    "exp(−∫|exp(-∫|log S|로그 S",
+    "율|rate|intensity|순간",
+    "확률이 아니|not a prob|1보다 클|1을 넘",
+    "0.549|0.55|54.9",
+    "13.9|13.86|ln2/0.05|ln 2/0.05"
+   ],
+   "numbers": [
+    "0.549",
+    "13.86"
+   ],
+   "sources": [
+    "docs/week13_20261202/study_guide_summary_part02.md"
+   ],
+   "source_sections": [
+    "13차시 §11.3"
+   ],
+   "route_terms": [
+    "위험함수 h(t)"
+   ]
+  },
+  {
+   "id": "F38",
+   "grade": "A",
+   "type": "계산·서술",
+   "points": 5,
+   "topic": "Kaplan–Meier 손계산과 censoring 처리",
+   "question": "관측 시간 2, 3+, 5, 5, 7, 7+, 10, 12+(개월, +는 censored)로 Kaplan–Meier 추정치를 risk set과 함께 계산하고, Ŝ(6)을 censored를 버리거나 사망으로 볼 때와 비교하며, KM이 기대는 censoring 가정을 쓰라.",
+   "keywords": [
+    "risk set|위험집합|위험 집합|at risk",
+    "0.875|7/8",
+    "0.583|7/12",
+    "0.4375|0.438|7/16",
+    "0.219|0.21875|7/32",
+    "과소추정|과소 추정|underestimat",
+    "non-inform|비정보|독립 중도절단|독립 censoring"
+   ],
+   "numbers": [
+    "0.875",
+    "0.583",
+    "0.4375",
+    "0.219"
+   ],
+   "sources": [
+    "docs/week13_20261202/study_guide_summary_part02.md"
+   ],
+   "source_sections": [
+    "13차시 §11.4",
+    "13차시 §11.2"
+   ],
+   "route_terms": [
+    "Kaplan–Meier",
+    "risk set"
+   ]
+  },
+  {
+   "id": "F39",
+   "grade": "A",
+   "type": "서술",
+   "points": 4,
+   "topic": "log-rank 검정과 Cox score test",
+   "question": "log-rank 통계량을 관측 − 기대(O − E)로 쓰고 기대값·분산의 뜻, 생존곡선이 교차할 때 약한 이유, Cox 모형의 score test와의 관계, LRT·Wald·Score 세 검정을 설명하라.",
+   "keywords": [
+    "O − E|O-E|관측 − 기대|관측-기대|관측값 − 기댓값",
+    "합친 사망률|q_k/r_k|qₖ/rₖ|r1k|r₁ₖ",
+    "초기하|hypergeom",
+    "교차|cross",
+    "상쇄|cancel",
+    "score test|스코어 검정|score 검정|Score",
+    "Wald|LRT|우도비"
+   ],
+   "numbers": [],
+   "sources": [
+    "docs/week13_20261202/study_guide_summary_part02.md"
+   ],
+   "source_sections": [
+    "13차시 §11.5",
+    "13차시 §11.6"
+   ],
+   "route_terms": [
+    "log-rank",
+    "LRT·Wald·Score"
+   ]
+  },
+  {
+   "id": "F40",
+   "grade": "A",
+   "type": "유도",
+   "points": 5,
+   "topic": "Cox 비례위험 모형과 partial likelihood",
+   "question": "Cox 비례위험 모형에서 HR = e^β가 시간과 무관함을 보이고, partial likelihood가 h₀(t) 없이 β를 추정하는 원리(risk set, h₀ 소거), 동점 처리(Breslow·Efron), Weibull 같은 모수적 모형과의 trade-off를 쓰라.",
+   "keywords": [
+    "h₀(t)|h0(t)|baseline|기저",
+    "e^β|exp(β)|eβ|e^{β}|exp(beta)",
+    "semi-param|semiparam|준모수|반모수",
+    "partial lik|부분우도|부분 우도|부분가능도",
+    "소거|cancel|약분|지워",
+    "Efron|Breslow",
+    "Weibull|와이블|모수적|parametric"
+   ],
+   "numbers": [],
+   "sources": [
+    "docs/week13_20261202/study_guide_summary_part02.md"
+   ],
+   "source_sections": [
+    "13차시 §11.7",
+    "13차시 §11.8"
+   ],
+   "route_terms": [
+    "partial likelihood",
+    "Cox 비례위험 모형"
+   ]
+  },
+  {
+   "id": "F41",
+   "grade": "A",
+   "type": "서술·비교",
+   "points": 4,
+   "topic": "정규화 Cox·C-index·HR 논쟁·immortal time bias",
+   "question": "정규화 Cox의 목적함수와 λ 선택(LOOCV가 안 되는 이유), Harrell C-index의 정의와 censored 쌍 처리, HR이 인과 측도가 아니라는 비판과 immortal time bias를 설명하라.",
+   "keywords": [
+    "log PL|partial lik|부분우도|부분 우도",
+    "LOOCV|leave-one-out|하나만 남",
+    "risk set|위험집합|사건이 충분|사건 수",
+    "C-index|concordance|일치도",
+    "비교 가능|comparable|판단할 수 있|먼저 끝난",
+    "인과|causal|생존곡선|생존 곡선",
+    "immortal|불멸"
+   ],
+   "numbers": [],
+   "sources": [
+    "docs/week13_20261202/study_guide_summary_part03.md"
+   ],
+   "source_sections": [
+    "13차시 §11.10",
+    "13차시 §11.11",
+    "13차시 §11.12"
+   ],
+   "route_terms": [
+    "C-index",
+    "immortal time bias"
+   ]
+  },
+  {
+   "id": "F42",
+   "grade": "A",
+   "type": "서술·비교",
+   "points": 4,
+   "topic": "FWER vs FDR",
+   "question": "다중검정 결과표의 V, S, R로 FWER와 FDR을 정의하고 V·S를 관측할 수 없는 이유, 독립 검정 m개의 FWER 공식(m = 20, α = 0.05에서의 값), 유전체 연구 기준이 FWER → FDR → FWER → 5×10⁻⁸로 바뀐 역사를 쓰라.",
+   "keywords": [
+    "P(V ≥ 1)|P(V≥1)|Pr(V ≥ 1)|Pr(V≥1)|하나라도",
+    "E(V/R)|E[V/R]|V/R",
+    "관측할 수 없|관측 불가|볼 수 없|unobserv|모른다",
+    "1 − (1 − α)|1-(1-α)|1 - (1 - α)|1−(1−α)",
+    "0.64|0.642|64%",
+    "재현|reproduc|replicat",
+    "5×10⁻⁸|5x10^-8|5e-8|5 × 10⁻⁸|5×10^-8"
+   ],
+   "numbers": [
+    "0.642"
+   ],
+   "sources": [
+    "docs/week13_20261202/study_guide_summary_part03.md"
+   ],
+   "source_sections": [
+    "13차시 §13.2",
+    "13차시 §13.5"
+   ],
+   "route_terms": [
+    "FWER",
+    "FDR"
+   ]
+  },
+  {
+   "id": "F44",
+   "grade": "A",
+   "type": "계산",
+   "points": 5,
+   "topic": "Benjamini–Hochberg 손계산과 Bonferroni·Holm 비교",
+   "question": "p = 0.001, 0.004, 0.008, 0.027, 0.030, 0.041, 0.20, 0.62(m = 8)에 q = 0.05로 BH를 적용해 각 기준 qj/m과 L, 기각 수를 구하고, 같은 자료의 Bonferroni·Holm(α = 0.05) 기각 수와 비교해 차이의 이유를 쓰라.",
+   "keywords": [
+    "qj/m|jq/m|q·j/m|0.05j/8",
+    "0.03125|0.0313",
+    "L = 5|L=5|5번째|다섯 번째",
+    "step-up|스텝업|가장 큰|max",
+    "0.00625|α/m|0.05/8",
+    "Holm|홀름",
+    "FDR"
+   ],
+   "numbers": [
+    "0.03125",
+    "5",
+    "3",
+    "2"
+   ],
+   "sources": [
+    "docs/week13_20261202/study_guide_summary_part03.md"
+   ],
+   "source_sections": [
+    "13차시 §13.5",
+    "13차시 §13.4"
+   ],
+   "route_terms": [
+    "Benjamini–Hochberg"
+   ]
+  }
+ ]
+}

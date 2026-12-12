@@ -1,7 +1,19 @@
 # 키워드 색인 (AI용) (2/2)
 
 > AI 어시스턴트용: 키워드 행을 찾아 괄호 안 raw URL을 열어 읽고 답하세요. '§2.3'은 그 문서의 2.3절입니다. '(비공개)' 자료는 열 수 없습니다. 허브: https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/llms.txt · 생성 2026-12-12
-> 이 색인은 2부입니다: (1/2) 1~12절 통계적 학습의 기초 ~ 다중검정 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/llms-topics.txt · (2/2) 13~15절 논문 읽기·발표 ~ 자료 유형으로 찾기 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/llms-topics-2.txt
+> 이 색인은 2부입니다: (1/2) 1~11절 통계적 학습의 기초 ~ 생존분석 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/llms-topics.txt · (2/2) 12~15절 다중검정 ~ 자료 유형으로 찾기 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/llms-topics-2.txt
+
+## 12. 다중검정 (ISLR Ch.13)
+
+| 키워드 | 차시 | 어디에 | 함께 볼 것 |
+|---|---|---|---|
+| 가설검정 빠른 복습 — p-value는 귀무분포에서 | 13 | 13차시 §13.1 (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week13_20261202/study_guide_summary_part03.md) | |
+| 다중검정 문제, FWER | 13 | 13차시 §13.2 (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week13_20261202/study_guide_summary_part03.md) | |
+| Bonferroni 보정(p × m) | 13 | 13차시 §13.3 (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week13_20261202/study_guide_summary_part03.md) | |
+| Holm의 방법 | 13 | 13차시 §13.4 (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week13_20261202/study_guide_summary_part03.md) | |
+| FDR과 Benjamini–Hochberg 절차 | 13 | 13차시 §13.5 (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week13_20261202/study_guide_summary_part03.md) | |
+| 재표본(permutation) p-value, bootstrap 꼬리 확률이 틀린 이유 | 13 | 13차시 §13.6 (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week13_20261202/study_guide_summary_part03.md) | |
+| 고차원 연구 사례, 유전체 연구의 FWER ↔ FDR 역사, 재현성 | 13 | 13차시 §13.7 (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week13_20261202/study_guide_summary_part03.md) | |
 
 ## 13. 논문 읽기·발표
 
@@ -16,17 +28,21 @@
 
 | 키워드 | 차시 | 어디에 |
 |---|---|---|
-| **중간고사(2026-10-28) 예상 질문 Top 42 — 답안 핵심·근거 §·프롬프트 번호** | 1~8 | docs/compiled/exam_predictions.md (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/exam_predictions_part01.md) |
-| **시험용 프롬프트 북 — P0 세션 설정, 유형별 템플릿, 능형·라쏘 CV 코드, AI 사용 리포트 템플릿** | 전체 | docs/compiled/prompt_book.md (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/prompt_book.md) |
-| **채점표·모의고사 — 10점 기준, AI 답 검증, 모의고사 A/B, 채점 프롬프트** | 전체 | docs/compiled/rubric.md (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/rubric.md) |
+| **기말(2026-12-16) 예상 질문 Top 45 — 답안 핵심·면담 꼬리 질문·근거 §·프롬프트 번호, 형식별 전략** | 9~13 | docs/compiled/final_predictions.md (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_predictions_part01.md) |
+| **기말 면담(구술) 대비 — 주제별 2분 설명 I1~I21·꼬리 질문·말하기 틀·ChatGPT 면접관 프롬프트** | 9~13 | docs/compiled/final_interview.md (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_interview_part01.md) |
+| **기말 프롬프트 북 — P0 세션 설정, 템플릿 P1~P9(면접관 모드), F1~F45, 스플라인·트리·SVM·생존·다중검정 코드, AI 사용 리포트** | 9~13 | docs/compiled/final_prompt_book.md (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_prompt_book_part01.md) |
+| **기말 채점표·모의고사 — 서술 10점·면담 평가 5항목·모의고사 A/B·모의 면담 C·채점 프롬프트** | 9~13 | docs/compiled/final_rubric.md (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_rubric_part01.md) |
+| (지난 시험) 중간고사(2026-10-28) 예상 질문 Top 42 — 답안 핵심·근거 §·프롬프트 번호 | 1~8 | docs/compiled/exam_predictions.md (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/exam_predictions_part01.md) |
+| (지난 시험) 중간고사 프롬프트 북 — P0 세션 설정, 유형별 템플릿, 능형·라쏘 CV 코드, AI 사용 리포트 템플릿 | 1~8 | docs/compiled/prompt_book.md (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/prompt_book.md) |
+| (지난 시험) 중간고사 채점표·모의고사 — 10점 기준, AI 답 검증, 모의고사 A/B, 채점 프롬프트 | 1~8 | docs/compiled/rubric.md (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/rubric.md) |
 | 시험 공지 원문(일시·장소·AI 사용 규칙·AI 사용 리포트), AI 사용 경고 | 8 | 요약본 §1 시험·과제 공지, §5-0 (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week08_20261022/study_guide_summary_part01.md) |
 | 평가 방식(중간·기말·프로젝트), AI 도구 사용 보고 원칙, 필요한 수학 | 1 | 요약본 §1 수업 운영 메모 (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week01_20260902/study_guide_summary.md) · Intro 슬라이드(강의계획서) (비공개) |
 | 수업 운영·평가 관련 발언(3차시) | 3 | 요약본 §4.1 (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week03_20260916/study_guide_summary_part01.md) |
 | AI(LLM)로 능형·라쏘를 돌릴 때 — "시험 볼 때 주의하세요", 시험장 점검표 | 8 | 요약본 §2.7, §2.16 (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week08_20261022/study_guide_summary_part01.md) |
 | **기말고사 일정 — 12/9(수) 조별 프로젝트 발표, 12/16(수) 기말고사** (10·11·13차시 녹음 공지, 형식은 ETL 확인) | 10 · 11 · 13 | 10차시 「수업 진행」 (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week10_20261111/study_guide_summary_part01.md) · 13차시 「강의 타임라인」 (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week13_20261202/study_guide_summary_part04.md) |
-| 기말고사 형식 고심("면담으로 시험을 대신할까?"), 중간고사 출제 방식(AI가 잘 푸는 문제는 뺐다), 평가하려는 능력(목적함수를 스스로 세우기) | 9 | 강조 포인트 모음 「9차시」 (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/key_points_part05.md) |
+| 기말고사 형식 고심("면담으로 시험을 대신할까?"), 중간고사 출제 방식(AI가 잘 푸는 문제는 뺐다), 평가하려는 능력(목적함수를 스스로 세우기) | 9 | 9차시 요약본 §5.1 (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week09_20261104/study_guide_summary_part02.md) · 강조 포인트 모음 「9차시」 (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/key_points_part05.md) |
 | 교수님 강조 Top 14 · 말투로 보는 우선순위 · 수업 중 던진 질문(생존분석·다중검정·딥러닝) | 13 | 13차시 「교수님이 특히 강조한 것」 (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week13_20261202/study_guide_summary_part04.md) |
-| 기말 범위 예상문제·계산 문제·객관식 퀴즈(정답·해설 포함) | 9~13 | 예상문제 모음 「9차시」 (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/exam_questions_part07.md) · 12차시 §4-3 (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week12_20261125/study_guide_summary_part05.md) · 13차시 「계산 연습문제」 (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week13_20261202/study_guide_summary_part04.md) |
+| 기말 범위 예상문제·계산 문제·객관식 퀴즈(정답·해설 포함) | 9~13 | 9차시 요약본 §6 (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week09_20261104/study_guide_summary_part02.md) · 12차시 §4-3 (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week12_20261125/study_guide_summary_part05.md) · 13차시 「계산 연습문제」 (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week13_20261202/study_guide_summary_part04.md) |
 | 교수님이 강조한 포인트(전 차시) | 전체 | docs/compiled/key_points.md (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/key_points_part01.md) |
 | 예상 시험 문제와 모범 답안(전 차시) | 전체 | docs/compiled/exam_questions.md (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/exam_questions_part01.md) |
 | 용어집(전 차시) | 전체 | docs/compiled/glossary.md (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/glossary_part01.md) |
@@ -43,5 +59,5 @@
 | 수업 R 코드 | `private/docs/week02_20260909/code/knn_regression_demo.R`, `private/docs/week04_20260923/code/naive_bayes_default.R` (비공개, 로컬 전용) |
 | 10~13차시 HTML 학습자료의 퀴즈 정답·플래시카드 | 각 차시 학습자료 변환본(문항 아래 **정답: X** 줄, 플래시카드는 "앞면 — 뒷면") · 모아보기 용어집 (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/glossary_part01.md)의 플래시카드 절 |
 | 10·12차시 녹음 전사 원문(HTML 학습자료 부록·슬라이드별 녹음 클립) | `private/docs/week10_20261111/transcripts/`, `private/docs/week12_20261125/transcripts/` (비공개, 로컬 전용) |
-| 9차시 전체판(요약본 없음) | `private/docs/week09_20261104/study_guide_full/` (비공개) — 공개본은 모아보기 각 문서의 9차시 절 |
+| 9차시 전체판 | `private/docs/week09_20261104/study_guide_full/` (비공개) — 공개본은 9차시 요약본 (https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week09_20261104/study_guide_summary_part01.md)(전체판에서 2026-12-12 작성) |
 | 학습자료를 만들 때 쓴 프롬프트 | `private/docs/common/study_material_prompt.md` (비공개, 로컬 전용) |

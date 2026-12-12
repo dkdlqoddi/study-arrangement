@@ -643,17 +643,43 @@
    "date": "2026-11-04",
    "title": "6.3 차원축소(PCA·PCR·PLS)와 6장 정리 · Ch7 Moving Beyond Linearity 도입(다항회귀 → 구간 다항식 → 스플라인 → 평활 스플라인) · 기말 형식(면담) 고심 발언",
    "topics": [
-    "종합점수 Z = αᵀX, 차원축소의 비용(정보 손실)",
-    "PCA = 분산 최대화 = 공분산행렬의 첫 고유벡터(라그랑주)",
-    "두 번째 주성분·설명 비율 90%·단위와 표준화",
-    "PCR: 성분 수는 CV, 상관이 높을 때 효과적, Y를 보지 않는 본질적 문제",
-    "PLS: Cor²(Y, αᵀX)·Var(αᵀX) — 목적함수가 알고리즘보다 중요",
-    "6장 정리: 제약 없이 쓰는 CV, 희소 → 라쏘 · 조밀 → 릿지, 라쏘 vs 오라클 시뮬레이션",
-    "비선형이 필요한 이유(기온–사망률, 환경역학)",
-    "다항회귀·계단함수·구간 다항식·스플라인·평활 스플라인·국소회귀·GAM(B701–B718)",
-    "기말고사 형식 미정 — 면담(구술) 고심, 중간고사 출제 방식(AI가 쉽게 푸는 문제 제외)"
+    "PCA(분산 최대화 = 공분산행렬의 고유벡터)·PCR·PLS(Cor²·Var)",
+    "6장 정리(CV, 희소 → 라쏘·조밀 → 릿지, 라쏘 vs 오라클)",
+    "Ch7 도입: 기온–사망률, 다항회귀 → 스플라인 → 평활 스플라인·GAM",
+    "기말 형식(면담) 고심, 목적함수가 알고리즘보다 중요"
    ],
-   "entries": [],
+   "entries": [
+    {
+     "category": "study_guide_summary",
+     "title": "9차시 시험대비 학습자료 (요약본)",
+     "files": [
+      {
+       "path": "docs/week09_20261104/study_guide_summary_part01.md",
+       "tokens": 11151,
+       "chars": 18715
+      },
+      {
+       "path": "docs/week09_20261104/study_guide_summary_part02.md",
+       "tokens": 10340,
+       "chars": 17232
+      },
+      {
+       "path": "docs/week09_20261104/study_guide_summary_part03.md",
+       "tokens": 8590,
+       "chars": 13272
+      }
+     ],
+     "source": "machine_learning_for_health_science/20261104/9차시 시험대비 학습자료(요약본).md",
+     "method": "markdown",
+     "note": "",
+     "stats": {
+      "method": "markdown",
+      "pages": 0
+     },
+     "public": true,
+     "index": "docs/week09_20261104/study_guide_summary.md"
+    }
+   ],
    "reuse": [],
    "skip": [
     [
@@ -663,14 +689,10 @@
    ],
    "photos": 0,
    "audio": 0,
-   "src_bytes": 18958559,
-   "exam_focus": "PCA 문제 max Var(αᵀX) s.t. αᵀα = 1 → 공분산행렬의 첫 고유벡터·최댓값 = 첫 고유값(\"손으로 풀 수 있어요\") · PCR이 Y를 보지 않는 본질적 문제(\"허황된 꿈\", 꼬랑지 성분) vs PLS의 Cor²·Var · 표준화(\"패키지 10%는 안 해 줌\") · \"목적함수를 이해하는 게 100배, 1000배 중요\" · 다항회귀 → 스플라인 → 평활 스플라인의 흐름 · 면담형 2~3분 설명(전체판 5-4)",
+   "src_bytes": 19049088,
+   "exam_focus": "PCA 문제 max Var(αᵀX) s.t. αᵀα = 1 → 공분산행렬의 첫 고유벡터·최댓값 = 첫 고유값(\"손으로 풀 수 있어요\") · PCR이 Y를 보지 않는 본질적 문제(\"허황된 꿈\", 꼬랑지 성분) vs PLS의 Cor²·Var · 표준화(\"패키지 10%는 안 해 줌\") · \"목적함수를 이해하는 게 100배, 1000배 중요\" · 다항회귀 → 스플라인 → 평활 스플라인의 흐름 · 면담형 2~3분 설명(요약본 §6.4)",
    "exam_label": "2026-12-16 기말고사 대비 — 형식은 ETL 공지 확인",
-   "compiled_keywords": {
-    "overviews.md": [
-     "이번 차시의 흐름"
-    ]
-   }
+   "compiled_keywords": {}
   },
   {
    "n": 10,
@@ -1072,57 +1094,120 @@
  "compiled": [
   {
    "category": "compiled",
-   "title": "예상 시험 질문 Top 42 (답안 핵심·근거·프롬프트)",
+   "title": "기말 예상 질문 Top 45 (9~13차시 · 답안 핵심·면담 꼬리 질문·근거·프롬프트)",
    "files": [
     {
-     "path": "docs/compiled/exam_predictions_part01.md",
-     "tokens": 11477,
-     "chars": 17806
+     "path": "docs/compiled/final_predictions_part01.md",
+     "tokens": 9234,
+     "chars": 14696
     },
     {
-     "path": "docs/compiled/exam_predictions_part02.md",
-     "tokens": 9460,
-     "chars": 15507
+     "path": "docs/compiled/final_predictions_part02.md",
+     "tokens": 9177,
+     "chars": 14226
+    },
+    {
+     "path": "docs/compiled/final_predictions_part03.md",
+     "tokens": 7777,
+     "chars": 12148
+    },
+    {
+     "path": "docs/compiled/final_predictions_part04.md",
+     "tokens": 7320,
+     "chars": 11272
+    },
+    {
+     "path": "docs/compiled/final_predictions_part05.md",
+     "tokens": 6120,
+     "chars": 9831
+    },
+    {
+     "path": "docs/compiled/final_predictions_part06.md",
+     "tokens": 11322,
+     "chars": 18916
+    },
+    {
+     "path": "docs/compiled/final_predictions_part07.md",
+     "tokens": 2896,
+     "chars": 6688
     }
    ],
-   "source": "tools/content/exam_predictions.md",
+   "source": "tools/content/final_predictions.md",
    "method": "manual",
-   "note": "2026-10-28 중간고사 대비. 등급(A/B/C)별 예상 질문 42개와 각 질문의 답안 핵심·흔한 실수·근거 차시 §·프롬프트 번호. 유형별 답안 틀, 3일 공부 순서, 자주 여는 URL. AI 정리본(교수님 말씀 아님).",
+   "note": "2026-12-16 기말고사 대비(형식 미정 — 면담 가능). 등급(A/B/C)별 예상 질문 45개와 각 질문의 답안 핵심·흔한 실수·근거 차시 §·면담 꼬리 질문·프롬프트 번호, 유형별 답안 틀, 4일 공부 순서, 자주 여는 URL. AI 정리본(교수님 말씀 아님).",
    "stats": {},
    "public": true,
-   "index": "docs/compiled/exam_predictions.md"
+   "place": "front",
+   "index": "docs/compiled/final_predictions.md"
   },
   {
    "category": "compiled",
-   "title": "시험용 프롬프트 북 (P0 세션 설정·유형별 템플릿·코드·AI 사용 리포트)",
+   "title": "기말 면담(구술) 대비 — 주제별 2분 설명·꼬리 질문·연습법",
    "files": [
     {
-     "path": "docs/compiled/prompt_book.md",
-     "tokens": 8357,
-     "chars": 14125
+     "path": "docs/compiled/final_interview_part01.md",
+     "tokens": 11007,
+     "chars": 18225
+    },
+    {
+     "path": "docs/compiled/final_interview_part02.md",
+     "tokens": 5840,
+     "chars": 10495
     }
    ],
-   "source": "tools/content/prompt_book.md",
+   "source": "tools/content/final_interview.md",
    "method": "manual",
-   "note": "ChatGPT에 그대로 붙여 넣는 프롬프트: 세션 설정 P0, 유형별 템플릿 P1~P9, 예상 질문별 한 줄 프롬프트 Q1~Q42, 능형·라쏘 CV 코드 프롬프트(교수님 점검 항목 내장), AI 사용 리포트 템플릿, 문제 상황 대처. AI 정리본.",
+   "note": "면담형 기말 대비: 말하기 틀, 9~13차시 주제별 2~3분 설명 스크립트와 교수님이 이어 물을 꼬리 질문·답, 학기를 꿰는 질문, ChatGPT 면접관 연습 프롬프트, 자기 평가표. AI 정리본.",
    "stats": {},
-   "public": true
+   "public": true,
+   "place": "front",
+   "index": "docs/compiled/final_interview.md"
   },
   {
    "category": "compiled",
-   "title": "답안 채점표와 모의고사 (평가 기준·AI 답 검증·모의고사 A/B)",
+   "title": "기말 프롬프트 북 (P0 세션 설정·템플릿·F1~F45·코드·면접관 모드·AI 사용 리포트)",
    "files": [
     {
-     "path": "docs/compiled/rubric.md",
-     "tokens": 4148,
-     "chars": 6740
+     "path": "docs/compiled/final_prompt_book_part01.md",
+     "tokens": 6519,
+     "chars": 10707
+    },
+    {
+     "path": "docs/compiled/final_prompt_book_part02.md",
+     "tokens": 7598,
+     "chars": 14223
     }
    ],
-   "source": "tools/content/rubric.md",
+   "source": "tools/content/final_prompt_book.md",
    "method": "manual",
-   "note": "서술형 10점 채점 기준과 감점 항목, 유형별 체크리스트, ChatGPT 답변 신뢰도 점검, 모의고사 A(이론 100점)·B(AI 실습 50점)와 채점 포인트, 채점 프롬프트, 기계 채점 도구 안내. AI 정리본.",
+   "note": "AI 사용이 허용되면 그대로 붙여 넣는 프롬프트: 세션 설정 P0, 유형별 템플릿 P1~P9, 예상 질문별 한 줄 프롬프트 F1~F45, 스플라인·GAM·PCR/PLS·트리·RF·부스팅·SVM·생존분석·다중검정 코드 프롬프트(점검 항목 내장), AI 사용 리포트 템플릿, 문제 상황 대처, 전날·당일 점검표. AI 정리본.",
    "stats": {},
-   "public": true
+   "public": true,
+   "place": "front",
+   "index": "docs/compiled/final_prompt_book.md"
+  },
+  {
+   "category": "compiled",
+   "title": "기말 채점표와 모의고사 (서술 10점·면담 평가·모의고사 A/B·모의 면담 C)",
+   "files": [
+    {
+     "path": "docs/compiled/final_rubric_part01.md",
+     "tokens": 11592,
+     "chars": 18429
+    },
+    {
+     "path": "docs/compiled/final_rubric_part02.md",
+     "tokens": 1051,
+     "chars": 1930
+    }
+   ],
+   "source": "tools/content/final_rubric.md",
+   "method": "manual",
+   "note": "서술형 10점 채점 기준과 감점 항목, 면담 답변 평가 기준, ChatGPT 답 검증 기준, 모의고사 A(이론 100점)·B(AI 실습 50점)·모의 면담 C와 채점 포인트, 채점 프롬프트, 기계 채점 도구 안내. AI 정리본.",
+   "stats": {},
+   "public": true,
+   "place": "front",
+   "index": "docs/compiled/final_rubric.md"
   },
   {
    "category": "compiled",
@@ -1135,8 +1220,8 @@
     },
     {
      "path": "docs/compiled/overviews_part02.md",
-     "tokens": 11479,
-     "chars": 20940
+     "tokens": 11361,
+     "chars": 20716
     }
    ],
    "source": "각 차시 학습자료",
@@ -1164,8 +1249,8 @@
     },
     {
      "path": "docs/compiled/summary_tables_part03.md",
-     "tokens": 10079,
-     "chars": 16808
+     "tokens": 9701,
+     "chars": 16200
     },
     {
      "path": "docs/compiled/summary_tables_part04.md",
@@ -1193,8 +1278,8 @@
     },
     {
      "path": "docs/compiled/glossary_part02.md",
-     "tokens": 10338,
-     "chars": 19041
+     "tokens": 10495,
+     "chars": 19279
     },
     {
      "path": "docs/compiled/glossary_part03.md",
@@ -1237,13 +1322,13 @@
     },
     {
      "path": "docs/compiled/key_points_part05.md",
-     "tokens": 10564,
-     "chars": 18610
+     "tokens": 10778,
+     "chars": 18976
     },
     {
      "path": "docs/compiled/key_points_part06.md",
-     "tokens": 7250,
-     "chars": 13772
+     "tokens": 7125,
+     "chars": 13507
     }
    ],
    "source": "각 차시 학습자료",
@@ -1291,23 +1376,23 @@
     },
     {
      "path": "docs/compiled/exam_questions_part07.md",
-     "tokens": 11681,
-     "chars": 19055
+     "tokens": 11635,
+     "chars": 19004
     },
     {
      "path": "docs/compiled/exam_questions_part08.md",
-     "tokens": 11356,
-     "chars": 18951
+     "tokens": 10332,
+     "chars": 17006
     },
     {
      "path": "docs/compiled/exam_questions_part09.md",
-     "tokens": 10787,
-     "chars": 19430
+     "tokens": 11544,
+     "chars": 20457
     },
     {
      "path": "docs/compiled/exam_questions_part10.md",
-     "tokens": 2679,
-     "chars": 4721
+     "tokens": 3988,
+     "chars": 6995
     },
     {
      "path": "docs/compiled/exam_questions_part11.md",
@@ -1335,8 +1420,8 @@
     },
     {
      "path": "docs/compiled/checklists_part02.md",
-     "tokens": 6308,
-     "chars": 10901
+     "tokens": 6327,
+     "chars": 10922
     }
    ],
    "source": "각 차시 학습자료",
@@ -1347,6 +1432,63 @@
    },
    "public": true,
    "index": "docs/compiled/checklists.md"
+  },
+  {
+   "category": "compiled",
+   "title": "(지난 시험) 중간고사 예상 질문 Top 42 (답안 핵심·근거·프롬프트)",
+   "files": [
+    {
+     "path": "docs/compiled/exam_predictions_part01.md",
+     "tokens": 11484,
+     "chars": 17816
+    },
+    {
+     "path": "docs/compiled/exam_predictions_part02.md",
+     "tokens": 9467,
+     "chars": 15517
+    }
+   ],
+   "source": "tools/content/exam_predictions.md",
+   "method": "manual",
+   "note": "2026-10-28 중간고사(1~8차시) 대비. 등급(A/B/C)별 예상 질문 42개와 각 질문의 답안 핵심·흔한 실수·근거 차시 §·프롬프트 번호. 유형별 답안 틀, 3일 공부 순서, 자주 여는 URL. AI 정리본(교수님 말씀 아님).",
+   "stats": {},
+   "public": true,
+   "place": "midterm",
+   "index": "docs/compiled/exam_predictions.md"
+  },
+  {
+   "category": "compiled",
+   "title": "(지난 시험) 중간고사 프롬프트 북 (P0 세션 설정·유형별 템플릿·코드·AI 사용 리포트)",
+   "files": [
+    {
+     "path": "docs/compiled/prompt_book.md",
+     "tokens": 8363,
+     "chars": 14134
+    }
+   ],
+   "source": "tools/content/prompt_book.md",
+   "method": "manual",
+   "note": "ChatGPT에 그대로 붙여 넣는 프롬프트: 세션 설정 P0, 유형별 템플릿 P1~P9, 예상 질문별 한 줄 프롬프트 Q1~Q42, 능형·라쏘 CV 코드 프롬프트(교수님 점검 항목 내장), AI 사용 리포트 템플릿, 문제 상황 대처. AI 정리본.",
+   "stats": {},
+   "public": true,
+   "place": "midterm"
+  },
+  {
+   "category": "compiled",
+   "title": "(지난 시험) 중간고사 채점표와 모의고사 (평가 기준·AI 답 검증·모의고사 A/B)",
+   "files": [
+    {
+     "path": "docs/compiled/rubric.md",
+     "tokens": 4154,
+     "chars": 6750
+    }
+   ],
+   "source": "tools/content/rubric.md",
+   "method": "manual",
+   "note": "서술형 10점 채점 기준과 감점 항목, 유형별 체크리스트, ChatGPT 답변 신뢰도 점검, 모의고사 A(이론 100점)·B(AI 실습 50점)와 채점 포인트, 채점 프롬프트, 기계 채점 도구 안내. AI 정리본.",
+   "stats": {},
+   "public": true,
+   "place": "midterm"
   },
   {
    "category": "compiled",
@@ -1362,7 +1504,8 @@
    "method": "manual",
    "note": "수업에서 다룬 핵심 수식을 LaTeX로 정리하고 어느 차시 요약본 절에 나오는지 표시. AI 정리본(교수님 말씀 아님).",
    "stats": {},
-   "public": true
+   "public": true,
+   "place": ""
   }
  ]
 }

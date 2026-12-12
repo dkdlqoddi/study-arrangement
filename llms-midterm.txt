@@ -1,6 +1,20 @@
 # 중간고사 범위(1~8차시) 절 색인 — 「보건학을 위한 기계학습」 허브의 보조 색인
 
-> 허브 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/llms.txt 의 3절에서 이 차시들은 제목·키워드만 두고, 파트별 raw URL과 절 제목은 여기에 둡니다. 생성 2026-12-12 · 사용 규칙은 허브 0절과 같습니다(고른 파트를 끝까지 읽고 "N차시 요약본 §x.y"로 출처 표시).
+> 허브 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/llms.txt 의 3절에서 이 차시들은 제목만 두고, 키워드·파트별 raw URL·절 제목은 여기에 둡니다. 생성 2026-12-12 · 사용 규칙은 허브 0절과 같습니다(고른 파트를 끝까지 읽고 "N차시 요약본 §x.y"로 출처 표시).
+
+## 중간고사(2026-10-28, 지난 시험) 대비 문서
+
+1~8차시 문제를 연습할 때: 예상 질문 Top 42(답안 핵심) → 프롬프트 북(P0·Q1~Q42·능형·라쏘 코드) → 채점표·모의고사.
+
+- **(지난 시험) 중간고사 예상 질문 Top 42 (답안 핵심·근거·프롬프트)** — 2026-10-28 중간고사(1~8차시) 대비. 등급(A/B/C)별 예상 질문 42개와 각 질문의 답안 핵심·흔한 실수·근거 차시 §·프롬프트 번호. 유형별 답안 틀, 3일 공부 순서, 자주 여는 URL. AI 정리본(교수님 말씀 아님).
+  - (1/2) https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/exam_predictions_part01.md
+  - (2/2) https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/exam_predictions_part02.md
+- **(지난 시험) 중간고사 프롬프트 북 (P0 세션 설정·유형별 템플릿·코드·AI 사용 리포트)** — ChatGPT에 그대로 붙여 넣는 프롬프트: 세션 설정 P0, 유형별 템플릿 P1~P9, 예상 질문별 한 줄 프롬프트 Q1~Q42, 능형·라쏘 CV 코드 프롬프트(교수님 점검 항목 내장), AI 사용 리포트 템플릿, 문제 상황 대처. AI 정리본.
+  - https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/prompt_book.md
+- **(지난 시험) 중간고사 채점표와 모의고사 (평가 기준·AI 답 검증·모의고사 A/B)** — 서술형 10점 채점 기준과 감점 항목, 유형별 체크리스트, ChatGPT 답변 신뢰도 점검, 모의고사 A(이론 100점)·B(AI 실습 50점)와 채점 포인트, 채점 프롬프트, 기계 채점 도구 안내. AI 정리본.
+  - https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/rubric.md
+
+## 차시별 요약본 절 색인
 
 ### 1차시 (2026-09-02) — 과목 소개 · Chap1 Introduction · Chap2 Part I (Statistical Learning)
 

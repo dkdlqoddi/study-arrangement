@@ -1,5 +1,5 @@
 <!-- 자동 생성 파일: tools/convert_sources.py 가 원본에서 변환. 직접 수정하지 말고 원본/스크립트를 고치세요. -->
-# 예상 시험 질문 Top 42 (답안 핵심·근거·프롬프트) (2/2)
+# (지난 시험) 중간고사 예상 질문 Top 42 (답안 핵심·근거·프롬프트) (2/2)
 
 > 원본: `tools/content/exam_predictions.md` · 변환 방식: manual · 생성일: 2026-12-12
 > [◀ 이전 부분](exam_predictions_part01.md) · [주차 인덱스](../../INDEX.md) · [전체 인덱스](../../INDEX.md)

@@ -1,6 +1,6 @@
 # 주제별 찾기 — 키워드 → 어느 차시, 어느 문서
 
-> 각 차시 「시험대비 학습자료(요약본)」의 절 번호(§)를 기준으로 정리했습니다. 2차시 요약본은 전체판에서 새로 작성한 것(2026-10-25)입니다. 전체판·슬라이드·코드 등 **(비공개)** 표시 자료는 GitHub에 없고 로컬 `private/` 폴더에만 있습니다. ChatGPT에 물을 때는 [llms.txt](llms.txt) URL 하나만 주면 됩니다. 2026-10-28 중간고사 대비 문서(예상 질문·프롬프트 북·채점표)는 14절 첫 세 행에, 기말(2026-12-16) 일정·형식 관련 행은 그 아래에 있습니다. 9~13차시(7~12절)는 2026-12-12에 추가했고, 10~13차시는 HTML 학습자료 변환본이라 절 번호(§1.4 · §1-3 · §11.4)나 「슬라이드 제목」으로 가리킵니다. 9차시는 요약본이 없어 모아보기의 9차시 절로 연결합니다. 학기 전체를 한 파일로 보려면 [docs/compiled/](docs/compiled/)(용어집·예상문제·강조 포인트·체크리스트·요약표)를 쓰세요. 작성 2026-10-24.
+> 각 차시 「시험대비 학습자료(요약본)」의 절 번호(§)를 기준으로 정리했습니다. 2차시 요약본은 전체판에서 새로 작성한 것(2026-10-25)이고, 9차시 요약본도 같은 방식으로 작성했습니다(2026-12-12). 전체판·슬라이드·코드 등 **(비공개)** 표시 자료는 GitHub에 없고 로컬 `private/` 폴더에만 있습니다. ChatGPT에 물을 때는 [llms.txt](llms.txt) URL 하나만 주면 됩니다. 2026-10-28 중간고사 대비 문서(예상 질문·프롬프트 북·채점표)는 14절 첫 세 행에, 기말(2026-12-16) 일정·형식 관련 행은 그 아래에 있습니다. 9~13차시(7~12절)는 2026-12-12에 추가했고, 10~13차시는 HTML 학습자료 변환본이라 절 번호(§1.4 · §1-3 · §11.4)나 「슬라이드 제목」으로 가리킵니다. 9차시는 요약본이 없어 모아보기의 9차시 절로 연결합니다. 학기 전체를 한 파일로 보려면 [docs/compiled/](docs/compiled/)(용어집·예상문제·강조 포인트·체크리스트·요약표)를 쓰세요. 작성 2026-10-24.
 
 표기: `요약본 §2.3` = 해당 주차 `study_guide_summary.md`의 2.3절 · `전체판` = `study_guide_full/` · `S0xx/M0x/B0x/T0x/V0x/AB0x/OP0x` = 전체판의 슬라이드 번호(S=Ch.4, M=Ch.6 ModelSelection, B=Binary classifier, T=Bootstrap, V=CV, AB=AIC/BIC, OP=Other penalties)
 
@@ -96,10 +96,10 @@
 | Elastic net, 튜닝 파라미터 2개, grouping effect | 8 | [요약본 §2.10, §2.13](docs/week08_20261022/study_guide_summary.md) | |
 | Bridge 벌점, generalized·fused lasso | 8 | [요약본 §2.11, §2.13](docs/week08_20261022/study_guide_summary.md) | |
 | 차원축소 PCR·PLS (교재 기준 예고) | 7 · 8 | [7차시 §2.14](docs/week07_20261014/study_guide_summary.md) · [8차시 §2.15](docs/week08_20261022/study_guide_summary.md) | 실제 강의는 9차시 (아래 행) |
-| 차원축소의 발상 Z = αᵀX, 비용은 정보 손실 · PCA = 투영 분산 최대화 = 공분산행렬의 첫 고유벡터(라그랑주) · 설명 비율 90%·표준화 | 9 | [요약표 모음 「9차시」](docs/compiled/summary_tables.md) · [강조 포인트 모음 「9차시」](docs/compiled/key_points.md) | 9차시 전체판 2장 M40–M48 (비공개) |
-| PCR(주성분회귀) — 성분 수는 CV, 상관이 높을 때 효과적, Y를 보지 않는 본질적 한계 · PLS — Cor²(Y, αᵀX)·Var 최대화 | 9 | [예상문제 모음 「9차시」](docs/compiled/exam_questions.md) · [용어 정리 모음 「9차시」](docs/compiled/glossary.md) | 9차시 전체판 M49–M53 (비공개) |
-| 6장 정리 — 제약 없이 쓰는 CV, sparse → 라쏘 · dense → 릿지, 라쏘 vs 오라클 시뮬레이션 과제, "목적함수를 이해하는 게 100배, 1000배 중요" | 9 | [강조 포인트 모음 「9차시」](docs/compiled/key_points.md) | |
-| 면담형(구술) 대비 — 2~3분 안에 말로 설명해 보기 | 9 | [예상문제 모음 「면담형」](docs/compiled/exam_questions.md) | |
+| 차원축소의 발상 Z = αᵀX, 비용은 정보 손실 · PCA = 투영 분산 최대화 = 공분산행렬의 첫 고유벡터(라그랑주) · 설명 비율 90%·표준화 | 9 | [9차시 요약본 §2.1–2.4](docs/week09_20261104/study_guide_summary.md) | [요약표 모음 「9차시」](docs/compiled/summary_tables.md) · 9차시 전체판 M40–M48 (비공개) |
+| PCR(주성분회귀) — 성분 수는 CV, 상관이 높을 때 효과적, Y를 보지 않는 본질적 한계 · PLS — Cor²(Y, αᵀX)·Var 최대화 | 9 | [9차시 요약본 §2.5–2.6](docs/week09_20261104/study_guide_summary.md) | [용어 정리 모음 「9차시」](docs/compiled/glossary.md) · 9차시 전체판 M49–M53 (비공개) |
+| 6장 정리 — 제약 없이 쓰는 CV, sparse → 라쏘 · dense → 릿지, 라쏘 vs 오라클 시뮬레이션 과제, "목적함수를 이해하는 게 100배, 1000배 중요" | 9 | [9차시 요약본 §2.7·§5.2](docs/week09_20261104/study_guide_summary.md) | [강조 포인트 모음 「9차시」](docs/compiled/key_points.md) |
+| 면담형(구술) 대비 — 2~3분 안에 말로 설명해 보기 | 9 | [9차시 요약본 §6.4](docs/week09_20261104/study_guide_summary.md) · [기말 면담 대비 문서](docs/compiled/final_interview.md) | [예상문제 모음 「면담형」](docs/compiled/exam_questions.md) |
 
 ## 7. 비선형 모형 (ISLR Ch.7 Moving Beyond Linearity)
 
@@ -107,8 +107,8 @@
 
 | 키워드 | 차시 | 어디에 | 함께 볼 것 |
 |---|---|---|---|
-| 선형 가정을 넘어서는 다섯 도구(기저함수 확장), 기온–사망률 예("환경역학 모델의 이론적인 코어") | 9 · 10 | [10차시 「선형 가정이 충분하지 않을 때」](docs/week10_20261111/study_guide_summary.md) · [강조 포인트 모음 「9차시」](docs/compiled/key_points.md) | |
-| 다항회귀·다항 로지스틱 회귀(전역 모형의 한계), 계단함수(더미변수) | 9 · 10 | [10차시 「다항회귀 (Polynomial Regression)」·「계단함수 (Step Functions)」](docs/week10_20261111/study_guide_summary.md) | |
+| 선형 가정을 넘어서는 다섯 도구(기저함수 확장), 기온–사망률 예("환경역학 모델의 이론적인 코어") | 9 · 10 | [9차시 요약본 §2.8](docs/week09_20261104/study_guide_summary.md) · [10차시 「선형 가정이 충분하지 않을 때」](docs/week10_20261111/study_guide_summary.md) | [강조 포인트 모음 「9차시」](docs/compiled/key_points.md) |
+| 다항회귀·다항 로지스틱 회귀(전역 모형의 한계), 계단함수(더미변수) | 9 · 10 | [9차시 요약본 §2.9–2.10](docs/week09_20261104/study_guide_summary.md) · [10차시 「다항회귀 (Polynomial Regression)」·「계단함수 (Step Functions)」](docs/week10_20261111/study_guide_summary.md) | |
 | 구간별 다항식, 3차 스플라인(K+4 자유도), 절단 거듭제곱 기저 | 10 | [10차시 「구간별 다항식」·「3차 스플라인 (Cubic Splines)」](docs/week10_20261111/study_guide_summary.md) | |
 | 자연 3차 스플라인(경계 선형), R `bs()`·`ns()`, knot 배치와 자유도 | 10 | [10차시 「자연 3차 스플라인」·「Knot 배치와 자유도」](docs/week10_20261111/study_guide_summary.md) | |
 | 평활 스플라인 — RSS + λ∫g''², 유효자유도 tr(S_λ), λ 고르기(LOOCV 공식) | 10 | [10차시 「평활 스플라인 (Smoothing Splines)」·「λ 고르기」](docs/week10_20261111/study_guide_summary.md) | |
@@ -200,17 +200,21 @@
 
 | 키워드 | 차시 | 어디에 |
 |---|---|---|
-| **중간고사(2026-10-28) 예상 질문 Top 42 — 답안 핵심·근거 §·프롬프트 번호** | 1~8 | [docs/compiled/exam_predictions.md](docs/compiled/exam_predictions.md) |
-| **시험용 프롬프트 북 — P0 세션 설정, 유형별 템플릿, 능형·라쏘 CV 코드, AI 사용 리포트 템플릿** | 전체 | [docs/compiled/prompt_book.md](docs/compiled/prompt_book.md) |
-| **채점표·모의고사 — 10점 기준, AI 답 검증, 모의고사 A/B, 채점 프롬프트** | 전체 | [docs/compiled/rubric.md](docs/compiled/rubric.md) |
+| **기말(2026-12-16) 예상 질문 Top 45 — 답안 핵심·면담 꼬리 질문·근거 §·프롬프트 번호, 형식별 전략** | 9~13 | [docs/compiled/final_predictions.md](docs/compiled/final_predictions.md) |
+| **기말 면담(구술) 대비 — 주제별 2분 설명 I1~I21·꼬리 질문·말하기 틀·ChatGPT 면접관 프롬프트** | 9~13 | [docs/compiled/final_interview.md](docs/compiled/final_interview.md) |
+| **기말 프롬프트 북 — P0 세션 설정, 템플릿 P1~P9(면접관 모드), F1~F45, 스플라인·트리·SVM·생존·다중검정 코드, AI 사용 리포트** | 9~13 | [docs/compiled/final_prompt_book.md](docs/compiled/final_prompt_book.md) |
+| **기말 채점표·모의고사 — 서술 10점·면담 평가 5항목·모의고사 A/B·모의 면담 C·채점 프롬프트** | 9~13 | [docs/compiled/final_rubric.md](docs/compiled/final_rubric.md) |
+| (지난 시험) 중간고사(2026-10-28) 예상 질문 Top 42 — 답안 핵심·근거 §·프롬프트 번호 | 1~8 | [docs/compiled/exam_predictions.md](docs/compiled/exam_predictions.md) |
+| (지난 시험) 중간고사 프롬프트 북 — P0 세션 설정, 유형별 템플릿, 능형·라쏘 CV 코드, AI 사용 리포트 템플릿 | 1~8 | [docs/compiled/prompt_book.md](docs/compiled/prompt_book.md) |
+| (지난 시험) 중간고사 채점표·모의고사 — 10점 기준, AI 답 검증, 모의고사 A/B, 채점 프롬프트 | 1~8 | [docs/compiled/rubric.md](docs/compiled/rubric.md) |
 | 시험 공지 원문(일시·장소·AI 사용 규칙·AI 사용 리포트), AI 사용 경고 | 8 | [요약본 §1 시험·과제 공지, §5-0](docs/week08_20261022/study_guide_summary.md) |
 | 평가 방식(중간·기말·프로젝트), AI 도구 사용 보고 원칙, 필요한 수학 | 1 | [요약본 §1 수업 운영 메모](docs/week01_20260902/study_guide_summary.md) · Intro 슬라이드(강의계획서) (비공개) |
 | 수업 운영·평가 관련 발언(3차시) | 3 | [요약본 §4.1](docs/week03_20260916/study_guide_summary.md) |
 | AI(LLM)로 능형·라쏘를 돌릴 때 — "시험 볼 때 주의하세요", 시험장 점검표 | 8 | [요약본 §2.7, §2.16](docs/week08_20261022/study_guide_summary.md) |
 | **기말고사 일정 — 12/9(수) 조별 프로젝트 발표, 12/16(수) 기말고사** (10·11·13차시 녹음 공지, 형식은 ETL 확인) | 10 · 11 · 13 | [10차시 「수업 진행」](docs/week10_20261111/study_guide_summary.md) · [13차시 「강의 타임라인」](docs/week13_20261202/study_guide_summary.md) |
-| 기말고사 형식 고심("면담으로 시험을 대신할까?"), 중간고사 출제 방식(AI가 잘 푸는 문제는 뺐다), 평가하려는 능력(목적함수를 스스로 세우기) | 9 | [강조 포인트 모음 「9차시」](docs/compiled/key_points.md) |
+| 기말고사 형식 고심("면담으로 시험을 대신할까?"), 중간고사 출제 방식(AI가 잘 푸는 문제는 뺐다), 평가하려는 능력(목적함수를 스스로 세우기) | 9 | [9차시 요약본 §5.1](docs/week09_20261104/study_guide_summary.md) · [강조 포인트 모음 「9차시」](docs/compiled/key_points.md) |
 | 교수님 강조 Top 14 · 말투로 보는 우선순위 · 수업 중 던진 질문(생존분석·다중검정·딥러닝) | 13 | [13차시 「교수님이 특히 강조한 것」](docs/week13_20261202/study_guide_summary.md) |
-| 기말 범위 예상문제·계산 문제·객관식 퀴즈(정답·해설 포함) | 9~13 | [예상문제 모음 「9차시」](docs/compiled/exam_questions.md) · [12차시 §4-3](docs/week12_20261125/study_guide_summary.md) · [13차시 「계산 연습문제」](docs/week13_20261202/study_guide_summary.md) |
+| 기말 범위 예상문제·계산 문제·객관식 퀴즈(정답·해설 포함) | 9~13 | [9차시 요약본 §6](docs/week09_20261104/study_guide_summary.md) · [12차시 §4-3](docs/week12_20261125/study_guide_summary.md) · [13차시 「계산 연습문제」](docs/week13_20261202/study_guide_summary.md) |
 | 교수님이 강조한 포인트(전 차시) | 전체 | [docs/compiled/key_points.md](docs/compiled/key_points.md) |
 | 예상 시험 문제와 모범 답안(전 차시) | 전체 | [docs/compiled/exam_questions.md](docs/compiled/exam_questions.md) |
 | 용어집(전 차시) | 전체 | [docs/compiled/glossary.md](docs/compiled/glossary.md) |
@@ -227,5 +231,5 @@
 | 수업 R 코드 | `private/docs/week02_20260909/code/knn_regression_demo.R`, `private/docs/week04_20260923/code/naive_bayes_default.R` (비공개, 로컬 전용) |
 | 10~13차시 HTML 학습자료의 퀴즈 정답·플래시카드 | 각 차시 학습자료 변환본(문항 아래 **정답: X** 줄, 플래시카드는 "앞면 — 뒷면") · 모아보기 [용어집](docs/compiled/glossary.md)의 플래시카드 절 |
 | 10·12차시 녹음 전사 원문(HTML 학습자료 부록·슬라이드별 녹음 클립) | `private/docs/week10_20261111/transcripts/`, `private/docs/week12_20261125/transcripts/` (비공개, 로컬 전용) |
-| 9차시 전체판(요약본 없음) | `private/docs/week09_20261104/study_guide_full/` (비공개) — 공개본은 모아보기 각 문서의 9차시 절 |
+| 9차시 전체판 | `private/docs/week09_20261104/study_guide_full/` (비공개) — 공개본은 [9차시 요약본](docs/week09_20261104/study_guide_summary.md)(전체판에서 2026-12-12 작성) |
 | 학습자료를 만들 때 쓴 프롬프트 | `private/docs/common/study_material_prompt.md` (비공개, 로컬 전용) |
