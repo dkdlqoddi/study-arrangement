@@ -434,6 +434,22 @@ def test_normalize_latex_matches_unicode_keywords():
     assert eg.keyword_hit(r"$\hat\beta = (X^TX)^{-1}X^Ty$", "xᵀy")
     assert eg.keyword_hit(r"$\log(x)$", "log")
     assert not eg.keyword_hit("SVM의 cost", "성분 수|ncomp")
+    # 분수·이스케이프된 중괄호·적분·퍼센트
+    assert eg.keyword_hit(r"$\frac{q}{1-q}$", "q/(1 − q)|q/(1-q)")
+    assert eg.keyword_hit(r"$h(t) = \frac{f(t)}{S(t)}$", "f(t)/S(t)|f/S")
+    assert eg.keyword_hit(r"$\frac{\text{RSS}}{n-d-1}$", "RSS/(n − d − 1)")
+    assert eg.keyword_hit(r"$\mathbb{E}\left[\frac{V}{R}\right]$", "E(V/R)|E[V/R]")
+    assert eg.keyword_hit(r"$\max\{0,\, 1 - y_i f(x_i)\}$", "max(0|max[0|max{0")
+    assert eg.keyword_hit(r"$S(t) = \exp\left(-\int_0^t h(u)\,du\right)$", "exp(−∫")
+    assert eg.keyword_hit(r"약 $63\%$", "63%")
+    # 유니코드 위·아래첨자 키워드와 LaTeX 첨자
+    assert eg.keyword_hit(r"$\sum_i \alpha_i y_i x_i$", "αᵢyᵢxᵢ")
+    assert eg.keyword_hit(r"$\frac{q_k}{r_k}$", "qₖ/rₖ")
+    assert eg.keyword_hit(r"$r_{1k}$", "r₁ₖ")
+    assert eg.keyword_hit(r"$n\sigma^2$", "nσ²")
+    assert eg.keyword_hit(r"$5 \times 10^{-8}$", "5×10⁻⁸")
+    assert eg.keyword_hit(r"$\mathrm{tr}(J^{-1}I)$", "tr(J⁻¹I)")
+    assert "≠" not in eg.normalize(r"$\neg A$")
 
 
 def _trivial_alt(alt: str) -> bool:

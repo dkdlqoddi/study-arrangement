@@ -35,7 +35,14 @@ RUBRIC_URL = "https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main
 JUDGE_AREAS = "정확성 4 · 근거/유도 3 · 수업 맥락 2 · 구조 1"  # 세트에 "judge_areas" 가 없을 때(중간고사 채점표 1절)
 
 # 답안·키워드 양쪽에 같은 정규화를 적용해 기호 표기 차이(−/-, ∣/|, 전각 공백 등)를 흡수한다
-_NORMALIZE = str.maketrans({"−": "-", "–": "-", "—": "-", "∣": "|", "　": " ", "‖": "||", "ᵀ": "T", "ʼ": "'", "’": "'"})
+# 중괄호·밑줄은 표기일 뿐이라 양쪽에서 지운다(max{0 = \max\{0, y_i = yᵢ = yi).
+_NORMALIZE = str.maketrans({"−": "-", "–": "-", "—": "-", "∣": "|", "　": " ", "‖": "||", "ᵀ": "T", "ʼ": "'", "’": "'",
+                            "{": None, "}": None, "_": None})
+# 유니코드 위·아래첨자는 LaTeX 쪽 표기로 맞춘다: σ² = σ^2, 10⁻⁸ = 10^-8, r₁ₖ = r_{1k} = r1k
+_SUP = str.maketrans(dict(zip("⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺", "0123456789-+")))
+_SUB = str.maketrans(dict(zip("₀₁₂₃₄₅₆₇₈₉ₐₑₒₓₕₖₗₘₙₚₛₜᵢⱼᵣᵤᵥ", "0123456789aeoxhklmnpstijruv")))
+_SUP_RUN = re.compile("[⁻⁺]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+")
+_SUB_RUN = re.compile("[₀-₉ₐₑₒₓₕ-ₜᵢⱼᵣᵤᵥ]+")
 
 
 def load_eval_set(path: Path = EVAL_SET) -> dict:
@@ -48,21 +55,70 @@ _GREEK = {"alpha": "α", "beta": "β", "gamma": "γ", "delta": "δ", "epsilon": 
           "eta": "η", "theta": "θ", "kappa": "κ", "lambda": "λ", "mu": "μ", "nu": "ν", "xi": "ξ", "pi": "π", "rho": "ρ",
           "sigma": "σ", "tau": "τ", "phi": "φ", "varphi": "φ", "chi": "χ", "psi": "ψ", "omega": "ω",
           "Gamma": "Γ", "Delta": "Δ", "Theta": "Θ", "Lambda": "Λ", "Sigma": "Σ", "Phi": "Φ", "Omega": "Ω"}
-_LATEX_SUBS = [
+# \frac를 풀기 전에: 줄바꿈·간격 명령은 공백, 이스케이프 문자(\{ \% \_)는 문자 그대로, 크기 조절(\left)은 지움
+_LATEX_PRE = [
+    (re.compile(r"\\\\"), " "),
+    (re.compile(r"\\[,;:! ]|\\q?quad(?![a-zA-Z])"), " "),
+    (re.compile(r"\\([{}%&#_$])"), r"\1"),
     (re.compile(r"\\(?:left|right|[Bb]igg?[lr]?)(?![a-zA-Z])"), ""),
+]
+_FRAC = re.compile(r"\\[dtc]?frac(?![a-zA-Z])")
+
+
+def _brace_arg(s: str, i: int) -> tuple[str | None, int]:
+    """s[i:]의 인자 하나를 읽는다: {…}(중첩 허용)이면 안쪽, 아니면 명령 하나나 글자 하나. 짝이 안 맞으면 None."""
+    while i < len(s) and s[i] == " ":
+        i += 1
+    if i >= len(s):
+        return None, i
+    if s[i] != "{":
+        m = re.match(r"\\[a-zA-Z]+", s[i:])
+        return (m.group(0), i + m.end()) if m else (s[i], i + 1)
+    depth = 0
+    for j in range(i, len(s)):
+        depth += {"{": 1, "}": -1}.get(s[j], 0)
+        if depth == 0:
+            return s[i + 1:j], j + 1
+    return None, i
+
+
+def _frac_part(x: str) -> str:
+    x = x.strip()
+    if re.search(r"[+\-−]", x[1:]) and not (x.startswith("(") and x.endswith(")")):
+        return f"({x})"
+    return x
+
+
+def _defrac(text: str) -> str:
+    """\frac{a}{b} → a/b (분자·분모에 +, − 가 있으면 괄호: \frac{q}{1-q} → q/(1-q))."""
+    out, i = [], 0
+    while (m := _FRAC.search(text, i)):
+        num, j = _brace_arg(text, m.end())
+        den, k = _brace_arg(text, j) if num is not None else (None, j)
+        if num is None or den is None:
+            out.append(text[i:m.end()])
+            i = m.end()
+            continue
+        out.append(text[i:m.start()] + f"{_frac_part(_defrac(num))}/{_frac_part(_defrac(den))}")
+        i = k
+    return "".join(out) + text[i:]
+
+
+_LATEX_SUBS = [
     (re.compile(r"\\sqrt\s*\{([^{}]*)\}"), r"√\1"),
     (re.compile(r"\\sqrt\s*([A-Za-z0-9])"), r"√\1"),
     (re.compile(r"\^\s*\{\s*(?:\\top|T|\\intercal)\s*\}|\^\s*(?:\\top|\\intercal)(?![a-zA-Z])|\^T"), "ᵀ"),
     (re.compile(r"\^\s*\{\s*\*\s*\}|\^\s*\*"), "*"),
     (re.compile(r"\\times(?![a-zA-Z])"), "×"), (re.compile(r"\\cdot(?![a-zA-Z])"), "·"),
     (re.compile(r"\\(?:leq?|leqslant)(?![a-zA-Z])"), "≤"), (re.compile(r"\\(?:geq?|geqslant)(?![a-zA-Z])"), "≥"),
-    (re.compile(r"\\(?:neq?|not\s*=)"), "≠"), (re.compile(r"\\(?:approx|simeq)(?![a-zA-Z])"), "≈"),
+    (re.compile(r"\\neq?(?![a-zA-Z])|\\not\s*="), "≠"), (re.compile(r"\\(?:approx|simeq)(?![a-zA-Z])"), "≈"),
     (re.compile(r"\\(?:[lr]?Vert)(?![a-zA-Z])|\\\|"), "‖"), (re.compile(r"\\[lr]?vert(?![a-zA-Z])|\\mid(?![a-zA-Z])"), "|"),
+    (re.compile(r"\\int(?![a-zA-Z])"), "∫"), (re.compile(r"\\[lc]?dots[cbo]?(?![a-zA-Z])"), "…"),
     (re.compile(r"\\sum(?![a-zA-Z])"), "Σ"), (re.compile(r"\\prod(?![a-zA-Z])"), "Π"), (re.compile(r"\\infty(?![a-zA-Z])"), "∞"),
     (re.compile(r"\\(?:to|rightarrow)(?![a-zA-Z])"), "→"), (re.compile(r"\\(?:partial)(?![a-zA-Z])"), "∂"),
     (re.compile(r"\\(" + "|".join(sorted(_GREEK, key=len, reverse=True)) + r")(?![a-zA-Z])"), lambda m: _GREEK[m.group(1)]),
     # 표기만 바꾸는 명령은 지우고(\hat{β} → β), 나머지 명령은 이름만 남긴다(\log → log, \max → max)
-    (re.compile(r"\\(?:hat|bar|tilde|widehat|widetilde|vec|mathbf|mathrm|mathit|mathcal|boldsymbol|text|textbf|operatorname|displaystyle)(?![a-zA-Z])"), ""),
+    (re.compile(r"\\(?:hat|bar|tilde|widehat|widetilde|vec|mathbf|mathrm|mathit|mathcal|boldsymbol|mathbb|mathsf|mathfrak|text|textbf|textrm|textit|mbox|operatorname|displaystyle)\*?(?![a-zA-Z])"), ""),
     (re.compile(r"\\([a-zA-Z]+)"), r"\1"),
     (re.compile(r"[{}$]"), ""),
 ]
@@ -71,13 +127,19 @@ _LATEX_SUBS = [
 def _delatex(text: str) -> str:
     if "\\" not in text and "^" not in text and "$" not in text:
         return text
+    for pat, rep in _LATEX_PRE:
+        text = pat.sub(rep, text)
+    text = _defrac(text)
     for pat, rep in _LATEX_SUBS:
         text = pat.sub(rep, text)
     return text
 
 
 def normalize(text: str) -> str:
-    t = _delatex(text).translate(_NORMALIZE).lower()
+    t = _delatex(text)
+    t = _SUP_RUN.sub(lambda m: "^" + m.group().translate(_SUP), t)
+    t = _SUB_RUN.sub(lambda m: m.group().translate(_SUB), t)
+    t = t.translate(_NORMALIZE).lower()
     t = re.sub(r"\s+", " ", t)
     return t
 
