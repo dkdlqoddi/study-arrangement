@@ -1,6 +1,6 @@
 # 전체 문서 인덱스 — 보건학을 위한 기계학습 (2026-2)
 
-> 자동 생성 2026-12-12 (`python3 tools/convert_sources.py --index-only`) · 공개 문서 97개 · 총 874,545 tokens · 파일 하나는 최대 12,000 tokens(ChatGPT 웹에서 한 번에 읽히는 크기) · 공개 범위: 시험대비 학습자료 **요약본**과 **모아보기**만 (전체판·강의노트·슬라이드·받아쓰기·논문과제는 비공개)
+> 자동 생성 2026-12-12 (`python3 tools/convert_sources.py --index-only`) · 공개 문서 97개 · 총 875,112 tokens · 파일 하나는 최대 12,000 tokens(ChatGPT 웹에서 한 번에 읽히는 크기) · 공개 범위: 시험대비 학습자료 **요약본**과 **모아보기**만 (전체판·강의노트·슬라이드·받아쓰기·논문과제는 비공개)
 
 > **ChatGPT에는 URL 하나만**: `https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/llms.txt` 를 주면 그 안의 색인을 보고 알맞은 문서를 찾아 읽습니다(README의 질문 템플릿 참고). 중간고사 범위(1~8차시)의 파트별 절 색인은 허브가 링크하는 [llms-midterm.txt](llms-midterm.txt)에 있습니다.
 

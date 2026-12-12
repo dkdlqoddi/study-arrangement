@@ -5,10 +5,10 @@
 
 | 부 | 포함된 절(제목) | tokens | raw URL |
 |---|---|---|---|
-| [1부](final_predictions_part01.md) | 기말 예상 질문 Top 45 — 답안 핵심·면담 꼬리 질문·근거·프롬프트 (2026-12-16 기말고사) · 0. 시험 정보와 형식별 준비 전략 · 1. 학기를 꿰는 질문 — 목적함수·정규화·튜닝·해석 (A급, 9~13차시 전체) · 2. 차원축소 — PCA·PCR·PLS (9차시) | 9,374 | `https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_predictions_part01.md` |
-| [2부](final_predictions_part02.md) | 3. 비선형 모형 — 다항회귀·스플라인·평활 스플라인·국소회귀·GAM (9~10차시) · 4. 환경보건 응용 — BKMR·DLM/DLNM (10차시) | 9,309 | `https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_predictions_part02.md` |
+| [1부](final_predictions_part01.md) | 기말 예상 질문 Top 45 — 답안 핵심·면담 꼬리 질문·근거·프롬프트 (2026-12-16 기말고사) · 0. 시험 정보와 형식별 준비 전략 · 1. 학기를 꿰는 질문 — 목적함수·정규화·튜닝·해석 (A급, 9~13차시 전체) · 2. 차원축소 — PCA·PCR·PLS (9차시) | 9,606 | `https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_predictions_part01.md` |
+| [2부](final_predictions_part02.md) | 3. 비선형 모형 — 다항회귀·스플라인·평활 스플라인·국소회귀·GAM (9~10차시) · 4. 환경보건 응용 — BKMR·DLM/DLNM (10차시) | 9,475 | `https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_predictions_part02.md` |
 | [3부](final_predictions_part03.md) | 5. 트리와 앙상블 — 가지치기·배깅·랜덤포레스트·부스팅·변수 중요도 (10~11차시) | 7,813 | `https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_predictions_part03.md` |
-| [4부](final_predictions_part04.md) | 6. 서포트 벡터 머신 — 마진·soft margin·dual·커널·hinge loss (11~12차시) | 7,453 | `https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_predictions_part04.md` |
+| [4부](final_predictions_part04.md) | 6. 서포트 벡터 머신 — 마진·soft margin·dual·커널·hinge loss (11~12차시) | 7,622 | `https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_predictions_part04.md` |
 | [5부](final_predictions_part05.md) | 7. 딥러닝 — 신경망·정규화·CNN/RNN·double descent (12~13차시) | 6,130 | `https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_predictions_part05.md` |
 | [6부](final_predictions_part06.md) | 8. 생존분석 — 중도절단·hazard·Kaplan–Meier·log-rank·Cox·C-index (… · 9. 다중검정 — FWER·FDR·Bonferroni·Holm·BH·permutation (13차시) | 11,739 | `https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_predictions_part06.md` |
 | [7부](final_predictions_part07.md) | 10. 유형별 답안 틀 · 11. 4일 공부 순서(12/12~12/15)와 출제 확률이 낮은 것 · 12. 자주 여는 문서의 raw URL (ChatGPT에 바로 붙여 넣기) | 3,480 | `https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_predictions_part07.md` |
