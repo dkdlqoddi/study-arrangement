@@ -14,6 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SKIP_DIRS = {"machine_learning_for_health_science", ".git", "node_modules", ".venv"}
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
+RAW_RE = re.compile(r"https://raw\.githubusercontent\.com/dkdlqoddi/study-arrangement/main/([^\s`)|>]+?)(?=[\s`)|>]|$)")
 
 
 def md_files():
@@ -59,15 +60,26 @@ def main() -> int:
                 dest = (p.parent / mm.group(1).split("#")[0]).resolve() if not mm.group(1).startswith(("http", "#", "mailto")) else None
                 if dest and "private" in dest.relative_to(ROOT).parts[:1]:
                     leaks.append((str(p.relative_to(ROOT)), mm.group(1)))
-        for root_md in ("README.md", "INDEX.md", "TOPICS.md", "llms.txt"):
+        dead_raw = []
+        for root_md in ["README.md", "INDEX.md", "TOPICS.md"] + sorted(q.name for q in ROOT.glob("llms*.txt")):
             q = ROOT / root_md
             if q.exists():
-                for mm in LINK_RE.finditer(q.read_text(encoding="utf-8", errors="replace")):
+                body = q.read_text(encoding="utf-8", errors="replace")
+                for mm in LINK_RE.finditer(body):
                     t = mm.group(1)
                     if t.startswith("private/") or "/private/" in t:
                         leaks.append((root_md, t))
+                # 허브·색인의 raw URL: 저장소 안 공개 파일을 가리켜야 한다(없는 파일·private/ 경로 금지)
+                for path in RAW_RE.findall(body):
+                    if path.startswith("private/"):
+                        leaks.append((root_md, path))
+                    elif not (ROOT / path).exists():
+                        dead_raw.append((root_md, path))
         print(f"공개 문서에서 비공개 경로를 가리키는 링크 {len(leaks)}개")
         for src, t in leaks:
+            print(f"  {src} -> {t}")
+        print(f"허브·색인의 raw URL 중 없는 파일 {len(dead_raw)}개")
+        for src, t in dead_raw:
             print(f"  {src} -> {t}")
         over = [f for f in files if f["tokens"] > limit]
         missing = [f["path"] for f in files if not (ROOT / f["path"]).exists()]
@@ -76,7 +88,7 @@ def main() -> int:
             print(f"  초과: {f['path']} {f['tokens']:,}")
         for f in missing:
             print(f"  누락: {f}")
-        return 1 if (broken or over or missing or leaks) else 0
+        return 1 if (broken or over or missing or leaks or dead_raw) else 0
     return 1 if broken else 0
 
 

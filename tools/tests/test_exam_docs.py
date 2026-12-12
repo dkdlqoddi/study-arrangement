@@ -142,7 +142,8 @@ def test_manual_compiled_registers_exam_docs_first():
     names = [t[0] for t in cs.MANUAL_COMPILED]
     assert names[:3] == ["exam_predictions.md", "prompt_book.md", "rubric.md"]
     assert all(t[4] for t in cs.MANUAL_COMPILED[:3]) and not cs.MANUAL_COMPILED[-1][4]
-    assert cs.EXAM_MODE and set(cs.EXAM_MODE["docs"]) <= set(names)
+    for mode in (cs.EXAM_MODE, cs.MIDTERM_EXAM_MODE):  # 켜진 시험 모드와 보관한 중간고사 설정 모두 등록된 문서만 가리킨다
+        assert not mode or set(mode["docs"]) <= set(names)
 
 
 # ------------------------------------------------------------------ 빌드 산출물
@@ -177,7 +178,12 @@ def test_prediction_url_table_points_to_existing_files():
         assert (ROOT / rel).exists(), rel
 
 
-def test_hub_has_exam_mode_block(manifest, hub):
+def test_hub_exam_mode_block_matches_setting(manifest, hub):
+    """EXAM_MODE 가 켜져 있으면 허브 맨 위에 시험 블록과 문서·파트 링크가, 꺼져 있으면(시험 뒤) 블록이 없어야 한다."""
+    assert cs.tokens(hub) <= cs.HUB_BUDGET_TOKENS
+    if not cs.EXAM_MODE:
+        assert "## ★ 시험 모드" not in hub
+        return
     assert "## ★ 시험 모드" in hub
     by_src = {Path(e["source"]).name: e for e in manifest["compiled"]}
     for name in cs.EXAM_MODE["docs"]:
@@ -185,9 +191,39 @@ def test_hub_has_exam_mode_block(manifest, hub):
             assert cs.RAW_BASE + f["path"] in hub, f["path"]
     for path, _ in cs.EXAM_MODE["links"]:
         assert cs.RAW_BASE + path in hub and (ROOT / path).exists(), path
-    assert cs.tokens(hub) <= cs.HUB_BUDGET_TOKENS
-    # 절 제목이 잘리지 않을 만큼 예산 안에 있어야 라우팅이 유지된다(44자까지 줄면 경고)
-    assert "2.12 1차원 라쏘의 해 — soft thresholding" in hub
+
+
+def test_midterm_exam_mode_config_kept_for_reuse():
+    # 중간고사 때 쓴 설정은 기말 시험 모드의 틀로 남겨 둔다(문서·링크가 여전히 존재해야 재사용 가능)
+    m = cs.MIDTERM_EXAM_MODE
+    assert {"title", "facts", "docs", "links", "rule"} <= set(m)
+    for path, _ in m["links"]:
+        assert (ROOT / path).exists(), path
+
+
+def test_split_index_linked_and_keeps_full_headings(hub):
+    """1~8차시의 자세한 절 색인은 보조 색인 파일로 옮겼다: 허브가 그 파일을 링크하고, 파일은 문서 한도 안이며
+    절 제목이 잘리지 않아야(70자) 라우팅이 유지된다."""
+    sub = ROOT / cs.SPLIT_INDEX["file"]
+    assert cs.RAW_BASE + cs.SPLIT_INDEX["file"] in hub
+    assert sub.exists()
+    text = _read(sub)
+    assert cs.tokens(text) <= cs.MAX_TOKENS
+    assert "2.12 1차원 라쏘의 해 — soft thresholding" in text
+    for n in cs.SPLIT_INDEX["weeks"]:
+        assert re.search(rf"^### {n}차시 ", text, flags=re.M), n
+        assert re.search(rf"^### {n}차시 ", hub, flags=re.M), n  # 허브에도 제목·키워드는 남는다
+
+
+def test_hub_lists_parts_of_weeks_after_split(manifest, hub):
+    # 허브에서 떼어 내지 않은 차시(9차시~)는 공개 요약본의 모든 파트 URL이 허브에 바로 있어야 한다
+    for w in manifest["weeks"]:
+        if w["n"] in cs.SPLIT_INDEX["weeks"]:
+            continue
+        for e in w["entries"]:
+            if e["category"] == "study_guide_summary":
+                for f in e["files"]:
+                    assert cs.RAW_BASE + f["path"] in hub, f["path"]
 
 
 def test_week_readmes_show_exam_focus():
@@ -197,7 +233,10 @@ def test_week_readmes_show_exam_focus():
             pytest.skip("주차 README 없음")
         text = _read(readme)
         assert "## 시험 포인트" in text and w["exam_focus"][:20] in text, w["slug"]
-        assert "../compiled/exam_predictions.md" in text
+        if w.get("exam_label"):  # 중간고사 이후 차시: 기말 대비 라벨과 모아보기 링크
+            assert w["exam_label"] in text and "../compiled/exam_questions.md" in text, w["slug"]
+        else:
+            assert "../compiled/exam_predictions.md" in text
 
 
 # ------------------------------------------------------------------ 평가 세트·채점 도구
@@ -249,6 +288,32 @@ def test_parse_answers_markdown(tmp_path):
 
 
 def test_hub_routing_terms_present(eval_set, hub):
-    res = eg.routing_check(eval_set, hub)
+    res = eg.routing_check(eval_set, eg.hub_bundle_text())
     bad = [r for r in res if not r["ok"]]
     assert not bad, bad
+
+
+def test_topics_heading_and_section_refs_resolve():
+    """TOPICS.md 의 「슬라이드 제목」·§N-M 참조가 대상 문서(여러 부면 해당 부)의 실제 제목을 가리켜야 한다
+    (llms-topics.txt 가 이 참조로 파트 URL을 고르므로, 틀리면 AI가 엉뚱한 파트를 연다)."""
+    text = _read(ROOT / "TOPICS.md")
+    checked = 0
+    for label, target in re.findall(r"\[([^\]]+)\]\(([^)\s]+\.md)\)", text):
+        if not (ROOT / target).exists():
+            continue
+        sec = re.search(r"§\s*([\d.]+(?:[–-][\d.]+)*)", label)
+        heads = [] if sec else re.findall(r"「([^」]+)」", label)
+        if sec and re.fullmatch(r"\d+(?:-\d+)+", sec.group(1).split("–")[0]):
+            heads_needed = [(None, sec.group(1).split("–")[0])]
+        else:
+            heads_needed = [(h, None) for h in heads]
+        for h, num in heads_needed:
+            part = cs._resolve_section(target, num, h)
+            lines = _read(ROOT / part).splitlines()
+            if h:
+                ok = any(re.match(r"^#{2,5}\s", ln) and h in ln for ln in lines)
+            else:
+                ok = any(re.match(r"^#{2,5}\s+" + re.escape(num) + r"\.?(?![\d-])", ln) for ln in lines)
+            assert ok, (label, target, part)
+            checked += 1
+    assert checked >= 30

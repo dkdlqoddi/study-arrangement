@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-예상 시험 질문 평가 세트(tools/eval/eval_set.json)로 답안을 기계 채점하고, 허브(llms.txt)만으로
-각 문항의 근거 파트를 찾아갈 수 있는지 점검한다.
+예상 시험 질문 평가 세트(tools/eval/eval_set.json)로 답안을 기계 채점하고, 허브(llms.txt)와 허브가 링크한
+보조 절 색인(llms-midterm.txt, 1~8차시)만으로 각 문항의 근거 파트를 찾아갈 수 있는지 점검한다.
 
     python3 tools/eval_grade.py --template answers.md   # 답안 틀 생성(문항마다 '## Q1' 절)
     python3 tools/eval_grade.py answers.md              # 채점: 키워드 커버리지·출처 인용·점수 표
-    python3 tools/eval_grade.py --routing               # 허브 라우팅 점검(라우팅 용어·근거 URL이 허브에 있는가)
+    python3 tools/eval_grade.py --routing               # 허브 라우팅 점검(라우팅 용어·근거 URL이 허브·보조 절 색인에 있는가)
     python3 tools/eval_grade.py --judge Q7              # ChatGPT에 보낼 채점 프롬프트 출력
     python3 tools/eval_grade.py --list                  # 문항 목록
 
@@ -24,6 +24,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 EVAL_SET = ROOT / "tools" / "eval" / "eval_set.json"
 HUB = ROOT / "llms.txt"
+RAW_BASE = "https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/"
+# 허브에서 한 번 더 열어 파트를 고르는 보조 절 색인(convert_sources.SPLIT_INDEX). 키워드 색인 llms-topics.txt는 넣지 않는다.
+SUB_INDEXES = ("llms-midterm.txt",)
 RUBRIC_URL = "https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/rubric.md"
 
 # 답안·키워드 양쪽에 같은 정규화를 적용해 기호 표기 차이(−/-, ∣/|, 전각 공백 등)를 흡수한다
@@ -109,6 +112,16 @@ def write_template(path: Path, data: dict) -> None:
     path.write_text("\n".join(lines), encoding="utf-8")
 
 
+def hub_bundle_text() -> str:
+    """허브 + 허브가 raw URL로 링크한 보조 절 색인. 링크되지 않은 보조 색인은 ChatGPT가 찾을 수 없으므로 넣지 않는다."""
+    text = HUB.read_text(encoding="utf-8")
+    for name in SUB_INDEXES:
+        sub = ROOT / name
+        if RAW_BASE + name in text and sub.exists():
+            text += "\n\n" + sub.read_text(encoding="utf-8")
+    return text
+
+
 def routing_check(data: dict, hub_text: str) -> list[dict]:
     hub_norm = normalize(hub_text)
     hub_nospace = hub_norm.replace(" ", "")
@@ -162,11 +175,11 @@ def main() -> int:
         if not HUB.exists():
             print("llms.txt 가 없습니다. python3 tools/convert_sources.py --index-only 로 먼저 생성하세요.")
             return 1
-        res = routing_check(data, HUB.read_text(encoding="utf-8"))
+        res = routing_check(data, hub_bundle_text())
         bad = [r for r in res if not r["ok"]]
-        print(f"허브 라우팅 점검: {len(res)}문항 중 통과 {len(res) - len(bad)}개, 실패 {len(bad)}개")
+        print(f"허브 라우팅 점검(허브 + 보조 절 색인 {', '.join(SUB_INDEXES)}): {len(res)}문항 중 통과 {len(res) - len(bad)}개, 실패 {len(bad)}개")
         for r in bad:
-            print(f"  {r['id']}: 허브에 없는 라우팅 용어 {r['missing_terms']} · 없는 URL {r['missing_urls']}")
+            print(f"  {r['id']}: 색인에 없는 라우팅 용어 {r['missing_terms']} · 없는 URL {r['missing_urls']}")
         return 1 if bad else 0
 
     if args.judge:

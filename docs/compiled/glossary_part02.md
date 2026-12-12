@@ -1,8 +1,8 @@
 <!-- 자동 생성 파일: tools/convert_sources.py 가 원본에서 변환. 직접 수정하지 말고 원본/스크립트를 고치세요. -->
-# 용어 정리 모음 (학기 용어집) (2/2)
+# 용어 정리 모음 (학기 용어집) (2/3)
 
-> 원본: `docs/week*/study_guide_*.md` · 변환 방식: compiled · 생성일: 2026-10-25 · 8개 차시
-> [◀ 이전 부분](glossary_part01.md) · [주차 인덱스](../../INDEX.md) · [전체 인덱스](../../INDEX.md)
+> 원본: `docs/week*/study_guide_*.md` · 변환 방식: compiled · 생성일: 2026-12-12 · 12개 차시
+> [◀ 이전 부분](glossary_part01.md) · [다음 부분 ▶](glossary_part03.md) · [주차 인덱스](../../INDEX.md) · [전체 인덱스](../../INDEX.md)
 
 ---
 ## 7차시 (2026-10-14) — Cross-Validation 완결(k-fold·LOOCV 지름길·1-SE 규칙·올바른 CV) · Model Selection(subset selection·Cp/AIC/BIC/adjR²·AIC vs BIC 철학) · 축소법 시작(능형회귀·라쏘)
@@ -146,3 +146,176 @@ _출처: [study_guide_summary_part01.md](../week08_20261022/study_guide_summary_
 | 용어 | 뜻 | 관련 슬라이드 |
 | --- | --- | --- |
 | scikit-learn 인자 | alpha = λ(벌점 크기), l1 ratio = 섞는 비율, RidgeCV 기본 alphas (0.1, _ 1, 10), LassoCV 기본 cv = 5, LogisticRegression 기본 C = 1(= 1/λ, ℓ2 벌점), 표준화는 StandardScaler | 6장 6-7 |
+
+
+## 9차시 (2026-11-04) — 6.3 차원축소(PCA·PCR·PLS)와 6장 정리 · Ch7 Moving Beyond Linearity 도입(다항회귀 → 구간 다항식 → 스플라인 → 평활 스플라인) · 기말 형식(면담) 고심 발언
+
+_출처: 시험대비 학습자료(전체판)(비공개, 로컬 private/ 폴더) · [주차 인덱스](../week09_20261104/README.md)_
+
+### 4-2. 용어표
+
+| 용어 | 뜻 | 관련 슬라이드 |
+| --- | --- | --- |
+| 차원축소 (dimension reduction) | 예측변수를 M < p개의 선형결합으로 바꾼 뒤 그 위에서 회귀 | M40–M43 |
+| 종합점수·지수 (composite score, index) Z m _ | Σⱼ φ mj X j — 노트의 "종합점수", 녹음의 IQ 예 _ _ | M42 |
+| 적재값 (loadings) φ mj, α _ | 선형결합의 가중치. PCA에서는 Σⱼ φ mj² = 1 _ | M42, M44 |
+| 주성분 점수 (PC scores) z im _ | 각 관측의 성분 값 = 적재값과 (중심화된) 변수의 내적 | M45–M47 |
+| 정사영 (orthogonal projection) | 점에서 직선(α 축)으로 수직으로 내린 위치. ‖α‖ = 1이면 좌표 = αᵀx | M44 판서 |
+| 공분산행렬 Σ | Var(X) — 대각선은 분산, 나머지는 공분산. Var(αᵀX) = αᵀΣα | M44 |
+| Rayleigh 몫 | αᵀΣα/αᵀα — 최댓값 = 최대 고유값 | M44 판서 18:53 |
+| 고유값·고유벡터 (eigenvalue·eigenvector) | Σα = λα를 만족하는 λ(고유치)와 α. PCA = Σ의 고유분해 | M44 |
+| 설명 비율 (PVE) | λ k / (λ₁ + ⋯ + λ p). 누적 90%는 rule of thumb _ _ | M44 |
+| scree plot | 고유값(또는 PVE)을 성분 순서대로 그린 그림 — 앞에서 "뚝"떨어지면 차원축소가 잘 됨 | M49 (AI 보충) |
+| 표준화 (normalize, standardize) | 평균 0·표준편차 1로 변환 — 단위 영향 제거, 상관행렬의 PCA와 같음 | M44, 교재 p.236 |
+| 잠재변수 (latent variable) | 관측되지 않지만 여러 변수를 함께 만들어 내는 요인 — 있으면 변수 간 상관이 높다 | M44 녹음 30:48 |
+| 주성분회귀 (PCR) | 처음 M개 주성분으로 OLS. 비지도 방향, 변수 선택 아님, 능형과 가까움 | M44, M49 |
+| 부분최소제곱 (PLS) | Y와의 공분산(상관)을 반영한 지도 방식 방향으로 OLS. 두 번째 방향은 잔차로 반복 | M50–M52 |
+| 지도 / 비지도 (supervised / unsupervised) | Y를 쓰느냐 안 쓰느냐 — PCA는 비지도, PLS는 지도 | M50–M51 |
+| 목적함수 (objective function), 손실함수 (loss function) | 방법이 최소화·최대화하는 함수. 알고리즘은 그것을 계산하는 절차일 뿐 | M52 |
+| 화학계량학 (chemometrics) | 분광 신호처럼 변수가 매우 많은 화학 자료 분석 분야 — PLS 가 많이 쓰임 | M52, 교재 p.238 |
+| 희소 (sparse) / 조밀 (dense) | 소수의 변수만 효과 / 많은 변수가 작은 효과 — 각각 라쏘 /릿지가 유리 | M53 |
+| 다항회귀 (polynomial regression) | yᵢ = β₀ + β₁xᵢ + β₂xᵢ² + ⋯ + β d xᵢᵈ + εᵢ — 전역 함수 _ | B703–B704 |
+| 계단함수 (step function) | X를 구간으로 잘라 구간마다 상수(가변수) — cut() | B705–B706 |
+| 매듭 (knot) ξ k _ | 구간별 다항식이 바뀌는 점 | B707–B711 |
+| 절단 거듭제곱 기저 (truncated power basis) | (x − ξ)₊³ = max(0, x − ξ)³ — 매듭에서 2차 도함수까지 연속인 3차 스플라인을 만든다 | B708 |
+| 자연 스플라인 (natural spline) | 경계 매듭 바깥에서 선형이 되도록 한 3차 스플라인 — 꼬리가 안정, 자유도 K | B709–B711 |
+| 평활 스플라인 (smoothing spline) | RSS + λ∫g″(t)²dt를 최소화 — 모든 xᵢ에 매듭, 매끄러움은 λ로 | B712–B714 |
+| 유효 자유도 df λ _ | Σᵢ {S λ}ᵢᵢ = tr(S λ) _ _ | B713 |
+
+
+| 용어 | 뜻 | 관련 슬라이드 |
+| --- | --- | --- |
+| 국소회귀 (local regression, loess) | 목표점 근처만 가중해 선형 적합을 반복 — span이 조절모수 | B715 |
+| 일반화 가법 모형 (GAM) | 변수별 비선형 함수의 합. 로지스틱 GAM도 가능 | B716–B718 |
+
+
+
+
+## 10차시 (2026-11-11) — Ch7 Moving Beyond Linearity(다항·계단·스플라인·평활 스플라인·국소회귀·GAM) · BKMR · DLM/DLNM · GAM 실습(mgcv) · Ch8 트리 기반 방법(트리·가지치기·배깅·RF·부스팅)
+
+_출처: [study_guide_summary_part01.md](../week10_20261111/study_guide_summary_part01.md) · [주차 인덱스](../week10_20261111/README.md)_
+
+### [Claude 정리] 용어집
+
+| 용어 | 뜻 |
+| --- | --- |
+| 기저함수 (basis function) | $x$를 변환한 새 변수들. 이들의 선형결합으로 비선형 함수를 표현 |
+| knot / cut point | 구간을 나누는 점 |
+| 절단 거듭제곱 기저 | $(x-\xi)^3_+$: $\xi$ 오른쪽에서만 살아 있는 3차 함수 |
+| 자연 스플라인 | 경계 knot 밖에서 선형인 3차 스플라인 |
+| 평활 스플라인 | 모든 $x_i$를 knot으로 두고 굴곡 벌점 $\lambda\int g''^2$로 수축한 스플라인 |
+| 유효자유도 (edf) | 평활행렬의 대각합 $\operatorname{tr}(S_\lambda)$. 벌점 모형의 복잡도 |
+| span | 국소회귀에서 이웃으로 쓰는 데이터 비율 |
+| GAM | $g(\mu)=\beta_0+\sum f_j(x_j)$ 형태의 가법 비선형 모형 |
+| REML | mgcv가 평활모수 $\lambda$를 자동 추정하는 기본 방법 중 하나 |
+| 등방성 평활 `s(x1,x2)` | 모든 방향으로 같은 매끄러움을 가정. 같은 단위 변수용 |
+| 텐서곱 평활 `te(x1,x2)` | 변수별 기저를 곱해 만듦. 단위가 다른 변수용 |
+| k-index | `gam.check()` 지표. 1보다 작고 p가 작으면 잔차 패턴 존재 |
+| 과대산포 | 분산 > 평균. 포아송 대신 음이항 고려 |
+| 혼합물 노출 | 여러 물질에 동시에 노출되는 상황 |
+| 커널 | 두 관측치의 유사도 함수. 예: 가우시안 커널 |
+| 가우시안 과정 | 함수에 대한 정규분포 사전분포. $\mathbf h\sim N(0,\tau K)$ |
+| spike-and-slab | 0의 점질량(spike)과 퍼진 분포(slab)를 섞은 변수선택용 사전분포 |
+| PIP | 사후포함확률. 노출(그룹)이 모형에 포함된 사후 비율 |
+| 계층적 변수선택 | 그룹 PIP + 그룹 내 조건부 PIP |
+| 지연효과 (lag) | 노출 효과가 이후 여러 날에 걸쳐 나타남 |
+| cross-basis | 노출 기저와 lag 기저의 텐서곱으로 만든 설명변수 |
+| 재귀적 이진 분할 | 하향식·탐욕적으로 공간을 둘씩 나누는 트리 성장 방법 |
+| 잎 노드 (terminal node) | 더 나뉘지 않는 마지막 영역. 예측값 = 영역 평균(다수 클래스) |
+| 비용-복잡도 가지치기 | RSS $+\alpha\vert T\vert $ 기준으로 큰 트리를 잘라 부분 트리를 고름 |
+| 지니 지수 / 교차엔트로피 | 노드 순도 측정. 작을수록 한 클래스에 몰림 |
+| 배깅 | 부트스트랩 표본마다 트리를 만들어 평균(다수결) |
+| OOB | 부트스트랩에 뽑히지 않은 약 1/3 관측치. 검증용 오차 추정 |
+| 랜덤포레스트 | 분할마다 무작위 $m$개 변수만 후보로 하여 트리를 탈상관 |
+| 부스팅 | 잔차에 작은 트리를 순차적으로 맞추고 수축해 더함 |
+| 변수 중요도 | 해당 변수 분할로 줄어든 RSS(지니)의 트리 평균 |
+| 정형(tabular) 데이터 | 행 = 관측치, 열 = 변수인 엑셀형 데이터 |
+
+
+## 12차시 (2026-11-25) — SVM 2부(primal → dual, 내적만 필요한 이유, KKT, 커널 트릭, 다중클래스, hinge loss + ridge) · Ch10 딥러닝(신경망·CNN·RNN·SGD·double descent) · Dropout·입력 잡음 = ridge 증명
+
+_출처: [study_guide_summary_part01.md](../week12_20261125/study_guide_summary_part01.md) · [주차 인덱스](../week12_20261125/README.md)_
+
+### 4-6. 플래시카드
+
+**Maximal margin classifier** — 분리 가능한 데이터에서 가장 가까운 점까지의 거리(마진)를 최대화하는 초평면. $\min\frac12\|w\|^2$ s.t. $y_i(w^\top x_i+b)\ge1$.
+
+**±1 코딩의 장점** — $y_if(x_i)>0$ 하나로 정분류를 표현, $y_if(x_i)/\|\beta\|$가 곧 부호 있는 거리.
+
+**Lagrange multiplier의 역할** — 제약조건을 목적함수 안으로 “숨겨” 제약 없는 문제로 바꾼다 (α ≥ 0, 제약 위반 시 벌점).
+
+**Stationarity 조건 (SVM)** — $w=\sum\alpha_iy_ix_i$, $\sum\alpha_iy_i=0$.
+
+**SVM dual 목적함수** — $\sum\alpha_i-\frac12\sum_{i,j}\alpha_i\alpha_jy_iy_j\langle x_i,x_j\rangle$, s.t. $\alpha_i\ge0,\ \sum\alpha_iy_i=0$.
+
+**강쌍대성 (strong duality)** — primal 최적값 = dual 최적값 ($p^*=d^*$). 볼록 2차계획인 SVM에서 성립 → dual을 풀어도 된다.
+
+**KKT 상보성** — $\alpha_i[y_i(w^\top x_i+b)-1]=0$ → support vector만 $\alpha_i>0$.
+
+**Gram 행렬** — 모든 쌍의 내적 $\langle x_i,x_j\rangle$를 담은 n×n 행렬. dual은 이것만 있으면 풀린다.
+
+**커널의 정의** — $K(x,x')=\langle\phi(x),\phi(x')\rangle$ — 고차원으로 보낸 뒤의 내적을 원래 공간에서 바로 계산하는 함수.
+
+**커널 트릭** — 해가 내적에만 의존하므로 내적을 커널로 치환해 φ를 계산하지 않고 고차원(무한 차원 가능)에서 선형 분류. 사용자는 커널만 고른다.
+
+**다항 커널** — $(1+\langle x,x'\rangle)^d$ — d차 이하 다항식 기저 $\binom{p+d}{d}$개의 내적.
+
+**Radial(RBF, Gaussian) 커널** — $\exp(-\gamma\|x-x'\|^2)$ — 무한 차원, 국소적, 실무 기본값. γ = 튜닝 모수.
+
+**Support vector classifier의 budget C** — 허용하는 slack 총량. C↑ → 마진 넓음, SV 많음, 분산↓ 편향↑.
+
+**Hinge loss** — $\max(0,1-y_if(x_i))$. SVC = hinge loss + ridge penalty.
+
+**OVA vs OVO** — OVA: K개(k vs 나머지), 최대 $\hat f_k$로 분류. OVO: $\binom K2$개 쌍별, 다수결. K가 크지 않으면 OVO.
+
+**SVM vs 로지스틱 회귀** — 거의 분리 가능하면 SVM(·LDA)이 낫고, 아니면 ridge LR과 비슷. 확률이 필요하면 LR.
+
+**Multimodality와 커널** — 이미지·텍스트·신호 사이의 커널을 정의하면 작은 표본에서도 여러 종류의 데이터를 한 모형에 넣을 수 있다.
+
+**텐서** — 행렬이 여러 층 쌓인 배열(예: RGB 이미지 32×32×3). 스칼라 → 벡터 → 행렬 → 텐서.
+
+**Activation (활성값)** — $A_k=g(w_{k0}+\sum_jw_{kj}X_j)$ — 신경망이 만든 파생 설명변수.
+
+**ReLU** — $\max(0,z)$. 양수에서 기울기 1 → 기울기 소실 완화, 계산 간단.
+
+**기울기 소실** — 역전파에서 $g'$가 층마다 곱해져 앞쪽 층 기울기가 0에 가까워지는 현상(sigmoid: $g'\le1/4$).
+
+**Softmax** — $f_m(X)=e^{Z_m}/\sum_\ell e^{Z_\ell}$ — 점수를 합 1인 확률로.
+
+**Cross-entropy** — $-\sum_i\sum_my_{im}\log f_m(x_i)$ = 다항 음의 로그우도. one-hot이면 정답 클래스의 −log 확률.
+
+**MNIST 네트워크 모수 수** — 784–256–128–10 → 200,960 + 32,896 + 1,290 = 235,146.
+
+**Convolution filter** — 작은 가중치 행렬을 이미지 위로 밀며 내적 → 패턴이 있는 곳에서 큰 값. 값은 학습되며 위치마다 공유.
+
+**Max pooling** — 겹치지 않는 2×2 블록의 최댓값 → 크기 1/4, 위치 불변성.
+
+**Bag-of-words** — 사전 10K 단어의 출현 여부 이진 벡터로 문서를 표현. 순서·문맥 손실. bigram/m-gram으로 보완.
+
+**Word embedding** — one-hot(10K) 대신 m차원 실수 벡터(word2vec, GloVe). 비슷한 단어 → 가까운 벡터.
+
+**RNN 은닉상태 갱신식** — $A_{\ell k}=g(w_{k0}+\sum_jw_{kj}X_{\ell j}+\sum_su_{ks}A_{\ell-1,s})$.
+
+**LSTM** — 단기 기억($A_{\ell-1}$)에 더해 먼 과거에 닿는 장기 기억 경로를 둔 RNN. IMDB 87%.
+
+**AR(L)** — $v_t$를 직전 L개 값에 OLS 회귀. NYSE에서 AR(5) R² 0.41 ≈ RNN 0.42.
+
+**Occam's razor (Ch10)** — 비슷하게 잘 되면 단순한 모형을 — 해석 가능.
+
+**경사하강 업데이트** — $\theta^{t+1}=\theta^t-\rho\nabla R(\theta^t)$, ρ = 학습률.
+
+**Backpropagation** — 미분의 연쇄법칙으로 잔차를 출력 → 입력 방향으로 전달해 모든 가중치의 기울기를 효율적으로 계산.
+
+**SGD와 epoch** — 무작위 미니배치로 기울기 계산. epoch = n개가 한 번씩 처리되는 업데이트 수(n/batch).
+
+**Early stopping** — 작은 학습률로 검증오차가 오르기 전에 멈춤 → ridge와 비슷한 규제 효과.
+
+**Dropout** — SGD마다 유닛을 확률 q(φ)로 끄고 남은 가중치를 1/(1−q)배. 선형회귀에서 $\frac q{1-q}\beta^\top D\beta$ ridge.
+
+**Data augmentation** — 입력을 자연스럽게 변형한 복사본(라벨 그대로)으로 학습. OLS에서 입력 잡음 = ridge($\lambda=n\sigma^2$).
+
+**Double descent** — 복잡도가 보간 임계점(d = n)을 넘으면 테스트 오차가 다시 감소 — 최소 노름 해 덕분.
+
+**최소 노름 해** — 0-잔차 해 중 $\|\beta\|^2$ 최소 = λ → 0⁺ ridge 해 = 0에서 시작한 SGD가 찾는 해.
+
+(녹음 전사 부록 「부록. 강의 녹음 전체 전사 (자동 음성인식)」은 비공개 자료로 분리했습니다.)

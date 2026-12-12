@@ -1,7 +1,7 @@
 <!-- 자동 생성 파일: tools/convert_sources.py 가 원본에서 변환. 직접 수정하지 말고 원본/스크립트를 고치세요. -->
 # 답안 채점표와 모의고사 (평가 기준·AI 답 검증·모의고사 A/B)
 
-> 원본: `tools/content/rubric.md` · 변환 방식: manual · 생성일: 2026-10-25
+> 원본: `tools/content/rubric.md` · 변환 방식: manual · 생성일: 2026-12-12
 > [주차 인덱스](../../INDEX.md) · [전체 인덱스](../../INDEX.md)
 
 ---

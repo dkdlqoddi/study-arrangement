@@ -1,6 +1,6 @@
 # 주제별 찾기 — 키워드 → 어느 차시, 어느 문서
 
-> 각 차시 「시험대비 학습자료(요약본)」의 절 번호(§)를 기준으로 정리했습니다. 2차시 요약본은 전체판에서 새로 작성한 것(2026-10-25)입니다. 전체판·슬라이드·코드 등 **(비공개)** 표시 자료는 GitHub에 없고 로컬 `private/` 폴더에만 있습니다. ChatGPT에 물을 때는 [llms.txt](llms.txt) URL 하나만 주면 됩니다. 2026-10-28 중간고사 대비 문서(예상 질문·프롬프트 북·채점표)는 8절 첫 세 행에 있습니다. 학기 전체를 한 파일로 보려면 [docs/compiled/](docs/compiled/)(용어집·예상문제·강조 포인트·체크리스트·요약표)를 쓰세요. 작성 2026-10-24.
+> 각 차시 「시험대비 학습자료(요약본)」의 절 번호(§)를 기준으로 정리했습니다. 2차시 요약본은 전체판에서 새로 작성한 것(2026-10-25)입니다. 전체판·슬라이드·코드 등 **(비공개)** 표시 자료는 GitHub에 없고 로컬 `private/` 폴더에만 있습니다. ChatGPT에 물을 때는 [llms.txt](llms.txt) URL 하나만 주면 됩니다. 2026-10-28 중간고사 대비 문서(예상 질문·프롬프트 북·채점표)는 14절 첫 세 행에, 기말(2026-12-16) 일정·형식 관련 행은 그 아래에 있습니다. 9~13차시(7~12절)는 2026-12-12에 추가했고, 10~13차시는 HTML 학습자료 변환본이라 절 번호(§1.4 · §1-3 · §11.4)나 「슬라이드 제목」으로 가리킵니다. 9차시는 요약본이 없어 모아보기의 9차시 절로 연결합니다. 학기 전체를 한 파일로 보려면 [docs/compiled/](docs/compiled/)(용어집·예상문제·강조 포인트·체크리스트·요약표)를 쓰세요. 작성 2026-10-24.
 
 표기: `요약본 §2.3` = 해당 주차 `study_guide_summary.md`의 2.3절 · `전체판` = `study_guide_full/` · `S0xx/M0x/B0x/T0x/V0x/AB0x/OP0x` = 전체판의 슬라이드 번호(S=Ch.4, M=Ch.6 ModelSelection, B=Binary classifier, T=Bootstrap, V=CV, AB=AIC/BIC, OP=Other penalties)
 
@@ -95,10 +95,99 @@
 | 1차원 라쏘의 해 — soft thresholding | 8 | [요약본 §2.12](docs/week08_20261022/study_guide_summary.md) | 기타 벌점 함수 슬라이드 (비공개) |
 | Elastic net, 튜닝 파라미터 2개, grouping effect | 8 | [요약본 §2.10, §2.13](docs/week08_20261022/study_guide_summary.md) | |
 | Bridge 벌점, generalized·fused lasso | 8 | [요약본 §2.11, §2.13](docs/week08_20261022/study_guide_summary.md) | |
-| 차원축소 PCR·PLS (교재 기준, 미진행) | 7 · 8 | [7차시 §2.14](docs/week07_20261014/study_guide_summary.md) · [8차시 §2.15](docs/week08_20261022/study_guide_summary.md) | |
-| Moving Beyond Linearity (Ch.7) — 배포만 됨 | 8 | — | Ch7 슬라이드 (비공개) · 보충 증명 (비공개) |
+| 차원축소 PCR·PLS (교재 기준 예고) | 7 · 8 | [7차시 §2.14](docs/week07_20261014/study_guide_summary.md) · [8차시 §2.15](docs/week08_20261022/study_guide_summary.md) | 실제 강의는 9차시 (아래 행) |
+| 차원축소의 발상 Z = αᵀX, 비용은 정보 손실 · PCA = 투영 분산 최대화 = 공분산행렬의 첫 고유벡터(라그랑주) · 설명 비율 90%·표준화 | 9 | [요약표 모음 「9차시」](docs/compiled/summary_tables.md) · [강조 포인트 모음 「9차시」](docs/compiled/key_points.md) | 9차시 전체판 2장 M40–M48 (비공개) |
+| PCR(주성분회귀) — 성분 수는 CV, 상관이 높을 때 효과적, Y를 보지 않는 본질적 한계 · PLS — Cor²(Y, αᵀX)·Var 최대화 | 9 | [예상문제 모음 「9차시」](docs/compiled/exam_questions.md) · [용어 정리 모음 「9차시」](docs/compiled/glossary.md) | 9차시 전체판 M49–M53 (비공개) |
+| 6장 정리 — 제약 없이 쓰는 CV, sparse → 라쏘 · dense → 릿지, 라쏘 vs 오라클 시뮬레이션 과제, "목적함수를 이해하는 게 100배, 1000배 중요" | 9 | [강조 포인트 모음 「9차시」](docs/compiled/key_points.md) | |
+| 면담형(구술) 대비 — 2~3분 안에 말로 설명해 보기 | 9 | [예상문제 모음 「면담형」](docs/compiled/exam_questions.md) | |
 
-## 7. 논문 읽기·발표
+## 7. 비선형 모형 (ISLR Ch.7 Moving Beyond Linearity)
+
+> 9차시에 도입(다항회귀까지), 10차시에 Ch7 전체와 환경보건 응용(BKMR·DLNM·mgcv)을 다뤘습니다. 10차시 학습자료는 슬라이드 단위라 「…」 안 글자가 든 슬라이드 제목을 찾으면 됩니다.
+
+| 키워드 | 차시 | 어디에 | 함께 볼 것 |
+|---|---|---|---|
+| 선형 가정을 넘어서는 다섯 도구(기저함수 확장), 기온–사망률 예("환경역학 모델의 이론적인 코어") | 9 · 10 | [10차시 「선형 가정이 충분하지 않을 때」](docs/week10_20261111/study_guide_summary.md) · [강조 포인트 모음 「9차시」](docs/compiled/key_points.md) | |
+| 다항회귀·다항 로지스틱 회귀(전역 모형의 한계), 계단함수(더미변수) | 9 · 10 | [10차시 「다항회귀 (Polynomial Regression)」·「계단함수 (Step Functions)」](docs/week10_20261111/study_guide_summary.md) | |
+| 구간별 다항식, 3차 스플라인(K+4 자유도), 절단 거듭제곱 기저 | 10 | [10차시 「구간별 다항식」·「3차 스플라인 (Cubic Splines)」](docs/week10_20261111/study_guide_summary.md) | |
+| 자연 3차 스플라인(경계 선형), R `bs()`·`ns()`, knot 배치와 자유도 | 10 | [10차시 「자연 3차 스플라인」·「Knot 배치와 자유도」](docs/week10_20261111/study_guide_summary.md) | |
+| 평활 스플라인 — RSS + λ∫g''², 유효자유도 tr(S_λ), λ 고르기(LOOCV 공식) | 10 | [10차시 「평활 스플라인 (Smoothing Splines)」·「λ 고르기」](docs/week10_20261111/study_guide_summary.md) | |
+| 국소회귀(loess) | 10 | [10차시 「국소회귀 (Local Regression」](docs/week10_20261111/study_guide_summary.md) | |
+| GAM(일반화 가법모형) — 가법 구조, backfitting, 로지스틱 GAM | 10 | [10차시 「일반화 가법모형 (GAM)」·「분류를 위한 GAM」](docs/week10_20261111/study_guide_summary.md) | |
+| GAM 실습(mgcv) — `s()`·`te()`, k 점검(`gam.check`), 포아송·음이항, AIC로 모형 선택 | 10 | [10차시 「GAM in practice」](docs/week10_20261111/study_guide_summary.md) | |
+| BKMR — 혼합 노출, 가우시안 커널, KMR = 혼합모형, spike-and-slab·계층적 변수선택(PIP) | 10 | [10차시 「Bayesian Kernel Machine Regression」](docs/week10_20261111/study_guide_summary.md) | |
+| DLM/DLNM — 지연효과, cross-basis, 노출-지연-반응 곡면 | 10 | [10차시 「Distributed Lag Linear」](docs/week10_20261111/study_guide_summary.md) | |
+| Ch7 핵심 공식 모음 · 종합 예상 문제 · 용어집 (Claude 정리) | 10 | [10차시 「핵심 공식 모음」](docs/week10_20261111/study_guide_summary.md) | |
+
+## 8. 트리 기반 방법 (ISLR Ch.8)
+
+| 키워드 | 차시 | 어디에 | 함께 볼 것 |
+|---|---|---|---|
+| 목적함수(loss + penalty) vs 알고리즘 — 새 방법을 보는 순서 | 11 | [11차시 §1.3](docs/week11_20261118/study_guide_summary.md) | |
+| 회귀 트리 — RSS 최소 박스, 재귀적 이진 분할(top-down·greedy), "무조건 과적합" | 10 · 11 | [11차시 §1.2–1.3](docs/week11_20261118/study_guide_summary.md) · [10차시 「재귀적 이진 분할」](docs/week10_20261111/study_guide_summary.md) | |
+| 비용-복잡도 가지치기 RSS + α\|T\|, α는 CV | 10 · 11 | [11차시 §1.4](docs/week11_20261118/study_guide_summary.md) · [10차시 「비용-복잡도 가지치기」](docs/week10_20261111/study_guide_summary.md) | |
+| 분류 트리 — 오류율·Gini·cross-entropy(이진 Gini 2p(1−p)) | 10 · 11 | [11차시 §1.5](docs/week11_20261118/study_guide_summary.md) · [10차시 「지니 지수와 교차엔트로피」](docs/week10_20261111/study_guide_summary.md) | |
+| 트리 vs 선형 모형, 트리의 장단점 | 10 · 11 | [11차시 §1.6–1.7](docs/week11_20261118/study_guide_summary.md) · [10차시 「트리의 장점과 단점」](docs/week10_20261111/study_guide_summary.md) | |
+| 배깅(평균은 분산을 줄인다), OOB 오차 | 10 · 11 | [11차시 §1.8–1.9](docs/week11_20261118/study_guide_summary.md) · [10차시 「OOB(Out-of-Bag) 오차 추정」](docs/week10_20261111/study_guide_summary.md) | |
+| 랜덤포레스트 — m ≈ √p로 트리 간 상관↓, Var = ρσ² + (1−ρ)σ²/B | 10 · 11 | [11차시 §1.10](docs/week11_20261118/study_guide_summary.md) · [10차시 「랜덤포레스트」](docs/week10_20261111/study_guide_summary.md) | |
+| 부스팅 — 작은 트리·shrinkage λ·B·d, B가 크면 과적합 | 10 · 11 | [11차시 §1.11](docs/week11_20261118/study_guide_summary.md) · [10차시 「부스팅의 튜닝 모수」](docs/week10_20261111/study_guide_summary.md) | |
+| 변수 중요도·SHAP·XAI (예측 기여 ≠ 인과) | 10 · 11 | [11차시 §1.12](docs/week11_20261118/study_guide_summary.md) · [10차시 「변수 중요도」](docs/week10_20261111/study_guide_summary.md) | |
+| Ch8 요약("튜닝의 싸움"), 튜닝 파라미터와 R 함수, 헷갈리기 쉬운 포인트 TOP 15 | 11 | [11차시 §1.13](docs/week11_20261118/study_guide_summary.md) · [11차시 §3.3–3.4](docs/week11_20261118/study_guide_summary.md) | |
+
+## 9. 서포트 벡터 머신 (ISLR Ch.9)
+
+| 키워드 | 차시 | 어디에 | 함께 볼 것 |
+|---|---|---|---|
+| 초평면, maximal margin classifier | 11 · 12 | [11차시 §2.1–2.2](docs/week11_20261118/study_guide_summary.md) · [12차시 §1-1](docs/week12_20261125/study_guide_summary.md) | |
+| support vector classifier(soft margin) — slack·budget C, ISLR의 C와 소프트웨어 cost는 반대 | 11 | [11차시 §2.3–2.4](docs/week11_20261118/study_guide_summary.md) · [11차시 §3.4](docs/week11_20261118/study_guide_summary.md) | |
+| primal → dual(라그랑주 승수), w = Σαᵢyᵢxᵢ, 해가 내적에만 의존, KKT 상보성(support vector만 αᵢ > 0) | 11 · 12 | [12차시 §1-2](docs/week12_20261125/study_guide_summary.md) · [11차시 §2.10](docs/week11_20261118/study_guide_summary.md) | |
+| feature expansion → 커널 트릭: 다항 커널(p=2, d=2 → 6차원), radial 커널(무한 차원, γ) | 11 · 12 | [12차시 §1-3](docs/week12_20261125/study_guide_summary.md) · [11차시 §2.5–2.6](docs/week11_20261118/study_guide_summary.md) | |
+| Heart 데이터·ROC, 다중클래스(OVA vs OVO), SVM = hinge loss + ridge, 로지스틱 회귀와 비교 | 11 · 12 | [12차시 §1-4](docs/week12_20261125/study_guide_summary.md) · [11차시 §2.7–2.9](docs/week11_20261118/study_guide_summary.md) | |
+
+## 10. 딥러닝 (ISLR Ch.10)
+
+| 키워드 | 차시 | 어디에 | 함께 볼 것 |
+|---|---|---|---|
+| 단층 신경망, 활성함수(sigmoid → ReLU), "설명변수를 스스로 만드는 모형" | 12 · 13 | [13차시 §10.1](docs/week13_20261202/study_guide_summary.md) · [12차시 §2-2](docs/week12_20261125/study_guide_summary.md) | 회귀→경사하강→신경망: 3차시 |
+| 다층 신경망, MNIST(모수 ≫ 표본), softmax·cross-entropy | 12 · 13 | [13차시 §10.2](docs/week13_20261202/study_guide_summary.md) · [12차시 §2-3](docs/week12_20261125/study_guide_summary.md) | |
+| CNN — 합성곱·풀링 | 12 · 13 | [13차시 §10.3](docs/week13_20261202/study_guide_summary.md) · [12차시 §2-4](docs/week12_20261125/study_guide_summary.md) | |
+| 문서 분류(bag-of-words + 라쏘 로지스틱), RNN, 단어 임베딩 | 12 · 13 | [13차시 §10.4](docs/week13_20261202/study_guide_summary.md) · [12차시 §2-5·2-6](docs/week12_20261125/study_guide_summary.md) | |
+| 시계열 예측 — RNN vs AR(NYSE) | 12 · 13 | [13차시 §10.5](docs/week13_20261202/study_guide_summary.md) · [12차시 §2-7](docs/week12_20261125/study_guide_summary.md) | |
+| 언제 딥러닝을 쓰나 — tabular·낮은 SNR·작은 표본, Occam's razor | 12 · 13 | [13차시 §10.6](docs/week13_20261202/study_guide_summary.md) · [12차시 §2-8](docs/week12_20261125/study_guide_summary.md) | |
+| 경사하강법·역전파·SGD | 12 · 13 | [13차시 §10.7](docs/week13_20261202/study_guide_summary.md) · [12차시 §2-9](docs/week12_20261125/study_guide_summary.md) | |
+| 정규화 요령 — dropout·데이터 증강·early stopping = ridge의 친척 | 12 · 13 | [13차시 §10.8](docs/week13_20261202/study_guide_summary.md) · [12차시 §2-10](docs/week12_20261125/study_guide_summary.md) | |
+| 증명: Dropout = ridge penalty, 입력 잡음 = ridge penalty | 12 | [12차시 §3-1·3-2](docs/week12_20261125/study_guide_summary.md) | |
+| Double descent, 최소 노름 해 | 12 · 13 | [13차시 §10.9](docs/week13_20261202/study_guide_summary.md) · [12차시 §2-11](docs/week12_20261125/study_guide_summary.md) | Belkin et al.: 3차시 §2.2 |
+
+## 11. 생존분석 (ISLR Ch.11)
+
+| 키워드 | 차시 | 어디에 | 함께 볼 것 |
+|---|---|---|---|
+| 생존분석이 의료보건의 핵심 모델인 이유, time zero·outcome 정의 | 13 | [13차시 §11.1](docs/week13_20261202/study_guide_summary.md) | |
+| 중도절단(censoring) 종류, (Y, δ), 비정보적(non-informative) 중도절단 가정 | 13 | [13차시 §11.2](docs/week13_20261202/study_guide_summary.md) | |
+| 생존함수 S(t)·위험함수 h(t) — hazard는 확률이 아니라 순간 율 | 13 | [13차시 §11.3](docs/week13_20261202/study_guide_summary.md) | |
+| Kaplan–Meier 추정량(risk set의 곱) | 13 | [13차시 §11.4](docs/week13_20261202/study_guide_summary.md) | |
+| Log-rank 검정(Mantel–Haenszel), 교차하는 곡선에서 약함 | 13 | [13차시 §11.5](docs/week13_20261202/study_guide_summary.md) | |
+| LRT·Wald·Score 검정 "3대장", log-rank = Cox의 score test | 13 | [13차시 §11.6](docs/week13_20261202/study_guide_summary.md) | |
+| Cox 비례위험 모형(semi-parametric), HR = e^β, PH 가정 | 13 | [13차시 §11.7](docs/week13_20261202/study_guide_summary.md) | |
+| Partial likelihood — h0 소거, 생존분석의 loss function | 13 | [13차시 §11.8](docs/week13_20261202/study_guide_summary.md) | |
+| Cox 결과 해석(BrainCancer·Publication) | 13 | [13차시 §11.9](docs/week13_20261202/study_guide_summary.md) | |
+| Cox 축소추정(−log PL + λ), 모형 평가 C-index·Uno's C, LOOCV 불가 | 13 | [13차시 §11.10–11.11](docs/week13_20261202/study_guide_summary.md) | |
+| HR 논쟁, immortal time bias, time-dependent covariate, survival ML 확장 | 13 | [13차시 §11.12](docs/week13_20261202/study_guide_summary.md) | |
+
+## 12. 다중검정 (ISLR Ch.13)
+
+| 키워드 | 차시 | 어디에 | 함께 볼 것 |
+|---|---|---|---|
+| 가설검정 빠른 복습 — p-value는 귀무분포에서 | 13 | [13차시 §13.1](docs/week13_20261202/study_guide_summary.md) | |
+| 다중검정 문제, FWER | 13 | [13차시 §13.2](docs/week13_20261202/study_guide_summary.md) | |
+| Bonferroni 보정(p × m) | 13 | [13차시 §13.3](docs/week13_20261202/study_guide_summary.md) | |
+| Holm의 방법 | 13 | [13차시 §13.4](docs/week13_20261202/study_guide_summary.md) | |
+| FDR과 Benjamini–Hochberg 절차 | 13 | [13차시 §13.5](docs/week13_20261202/study_guide_summary.md) | |
+| 재표본(permutation) p-value, bootstrap 꼬리 확률이 틀린 이유 | 13 | [13차시 §13.6](docs/week13_20261202/study_guide_summary.md) | |
+| 고차원 연구 사례, 유전체 연구의 FWER ↔ FDR 역사, 재현성 | 13 | [13차시 §13.7](docs/week13_20261202/study_guide_summary.md) | |
+
+## 13. 논문 읽기·발표
 
 | 키워드 | 차시 | 어디에 | 함께 볼 것 |
 |---|---|---|---|
@@ -107,7 +196,7 @@
 | Belkin et al. (2019) Double descent | 3 | [요약본 §2.2](docs/week03_20260916/study_guide_summary.md) | |
 | TRIPOD / PROBAST 발표 | 4 | [요약본 §2.11](docs/week04_20260923/study_guide_summary.md) | |
 
-## 8. 수업 운영·시험·AI 도구
+## 14. 수업 운영·시험·AI 도구
 
 | 키워드 | 차시 | 어디에 |
 |---|---|---|
@@ -118,11 +207,15 @@
 | 평가 방식(중간·기말·프로젝트), AI 도구 사용 보고 원칙, 필요한 수학 | 1 | [요약본 §1 수업 운영 메모](docs/week01_20260902/study_guide_summary.md) · Intro 슬라이드(강의계획서) (비공개) |
 | 수업 운영·평가 관련 발언(3차시) | 3 | [요약본 §4.1](docs/week03_20260916/study_guide_summary.md) |
 | AI(LLM)로 능형·라쏘를 돌릴 때 — "시험 볼 때 주의하세요", 시험장 점검표 | 8 | [요약본 §2.7, §2.16](docs/week08_20261022/study_guide_summary.md) |
+| **기말고사 일정 — 12/9(수) 조별 프로젝트 발표, 12/16(수) 기말고사** (10·11·13차시 녹음 공지, 형식은 ETL 확인) | 10 · 11 · 13 | [10차시 「수업 진행」](docs/week10_20261111/study_guide_summary.md) · [13차시 「강의 타임라인」](docs/week13_20261202/study_guide_summary.md) |
+| 기말고사 형식 고심("면담으로 시험을 대신할까?"), 중간고사 출제 방식(AI가 잘 푸는 문제는 뺐다), 평가하려는 능력(목적함수를 스스로 세우기) | 9 | [강조 포인트 모음 「9차시」](docs/compiled/key_points.md) |
+| 교수님 강조 Top 14 · 말투로 보는 우선순위 · 수업 중 던진 질문(생존분석·다중검정·딥러닝) | 13 | [13차시 「교수님이 특히 강조한 것」](docs/week13_20261202/study_guide_summary.md) |
+| 기말 범위 예상문제·계산 문제·객관식 퀴즈(정답·해설 포함) | 9~13 | [예상문제 모음 「9차시」](docs/compiled/exam_questions.md) · [12차시 §4-3](docs/week12_20261125/study_guide_summary.md) · [13차시 「계산 연습문제」](docs/week13_20261202/study_guide_summary.md) |
 | 교수님이 강조한 포인트(전 차시) | 전체 | [docs/compiled/key_points.md](docs/compiled/key_points.md) |
 | 예상 시험 문제와 모범 답안(전 차시) | 전체 | [docs/compiled/exam_questions.md](docs/compiled/exam_questions.md) |
 | 용어집(전 차시) | 전체 | [docs/compiled/glossary.md](docs/compiled/glossary.md) |
 
-## 9. 자료 유형으로 찾기
+## 15. 자료 유형으로 찾기
 
 | 찾는 것 | 어디에 |
 |---|---|
@@ -132,4 +225,7 @@
 | 교재 대응 쪽수 | 전체판의 `**교재 보충 · ISLR p.N**` 박스 (1판 기준) |
 | 슬라이드 원문(영문) 텍스트 | 각 주차 `slides/*.md` (이미지 슬라이드는 OCR) |
 | 수업 R 코드 | `private/docs/week02_20260909/code/knn_regression_demo.R`, `private/docs/week04_20260923/code/naive_bayes_default.R` (비공개, 로컬 전용) |
+| 10~13차시 HTML 학습자료의 퀴즈 정답·플래시카드 | 각 차시 학습자료 변환본(문항 아래 **정답: X** 줄, 플래시카드는 "앞면 — 뒷면") · 모아보기 [용어집](docs/compiled/glossary.md)의 플래시카드 절 |
+| 10·12차시 녹음 전사 원문(HTML 학습자료 부록·슬라이드별 녹음 클립) | `private/docs/week10_20261111/transcripts/`, `private/docs/week12_20261125/transcripts/` (비공개, 로컬 전용) |
+| 9차시 전체판(요약본 없음) | `private/docs/week09_20261104/study_guide_full/` (비공개) — 공개본은 모아보기 각 문서의 9차시 절 |
 | 학습자료를 만들 때 쓴 프롬프트 | `private/docs/common/study_material_prompt.md` (비공개, 로컬 전용) |

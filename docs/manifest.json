@@ -1,5 +1,5 @@
 {
- "generated": "2026-10-25",
+ "generated": "2026-12-12",
  "max_tokens": 12000,
  "scope": "public",
  "weeks": [
@@ -52,7 +52,9 @@
    "photos": 0,
    "audio": 3,
    "src_bytes": 26650323,
-   "exam_focus": "통계학 vs 기계학습(두 문화) · prediction vs inference · 제곱오차의 최적 예측자 E[Y|X] 유도 · parametric vs non-parametric · 차원의 저주 — 서술·비교형(C급)"
+   "exam_focus": "통계학 vs 기계학습(두 문화) · prediction vs inference · 제곱오차의 최적 예측자 E[Y|X] 유도 · parametric vs non-parametric · 차원의 저주 — 서술·비교형(C급)",
+   "exam_label": "",
+   "compiled_keywords": {}
   },
   {
    "n": 2,
@@ -161,7 +163,9 @@
    "photos": 0,
    "audio": 3,
    "src_bytes": 66968472,
-   "exam_focus": "편향–분산 분해 유도(\"연습 삼아서라도 꼭 해 보라\") · 훈련/검정 MSE와 과적합 · Bayes 분류기·Bayes 오류율 · \"문헌을 볼 때 loss function부터\""
+   "exam_focus": "편향–분산 분해 유도(\"연습 삼아서라도 꼭 해 보라\") · 훈련/검정 MSE와 과적합 · Bayes 분류기·Bayes 오류율 · \"문헌을 볼 때 loss function부터\"",
+   "exam_label": "",
+   "compiled_keywords": {}
   },
   {
    "n": 3,
@@ -220,7 +224,9 @@
    "photos": 16,
    "audio": 5,
    "src_bytes": 88588543,
-   "exam_focus": "선형회귀 두 관점(true model vs projection) · 우도와 MLE = OLS, Fisher 정보 · 경사하강 → 신경망 · 0-1 손실 → cross-entropy(surrogate)"
+   "exam_focus": "선형회귀 두 관점(true model vs projection) · 우도와 MLE = OLS, Fisher 정보 · 경사하강 → 신경망 · 0-1 손실 → cross-entropy(surrogate)",
+   "exam_label": "",
+   "compiled_keywords": {}
   },
   {
    "n": 4,
@@ -292,7 +298,9 @@
    "photos": 29,
    "audio": 3,
    "src_bytes": 246595131,
-   "exam_focus": "환자-대조군 로지스틱(선택지표 S 증명: 기울기 불변·절편 이동) · odds ratio·confounding · 판별분석의 출발(Bayes 정리로 뒤집기) · complete separation"
+   "exam_focus": "환자-대조군 로지스틱(선택지표 S 증명: 기울기 불변·절편 이동) · odds ratio·confounding · 판별분석의 출발(Bayes 정리로 뒤집기) · complete separation",
+   "exam_label": "",
+   "compiled_keywords": {}
   },
   {
    "n": 5,
@@ -375,7 +383,9 @@
    "photos": 9,
    "audio": 6,
    "src_bytes": 352758892,
-   "exam_focus": "LDA p=1 판별점수 유도(항 상쇄)·모수 추정(n−K) · 다변량 정규 밀도·\"외우라\"는 두 성질 · naive Bayes·Laplace 평활 · 정확도의 함정·ROC"
+   "exam_focus": "LDA p=1 판별점수 유도(항 상쇄)·모수 추정(n−K) · 다변량 정규 밀도·\"외우라\"는 두 성질 · naive Bayes·Laplace 평활 · 정확도의 함정·ROC",
+   "exam_label": "",
+   "compiled_keywords": {}
   },
   {
    "n": 6,
@@ -434,7 +444,9 @@
    "photos": 17,
    "audio": 3,
    "src_bytes": 226278843,
-   "exam_focus": "AUC = c-통계량 증명(구분구적법) · 판별 vs 보정, AUC 한계(증분) · PPV와 유병률 계산 · 부트스트랩 원리·백분위 구간 · (1−1/n)ⁿ → 예측오차는 CV"
+   "exam_focus": "AUC = c-통계량 증명(구분구적법) · 판별 vs 보정, AUC 한계(증분) · PPV와 유병률 계산 · 부트스트랩 원리·백분위 구간 · (1−1/n)ⁿ → 예측오차는 CV",
+   "exam_label": "",
+   "compiled_keywords": {}
   },
   {
    "n": 7,
@@ -519,7 +531,9 @@
    "photos": 10,
    "audio": 3,
    "src_bytes": 219286918,
-   "exam_focus": "올바른 CV vs 틀린 CV(V23 퀴즈, 정답 0.5) · LOOCV 지름길·K의 편향–분산 · AIC vs BIC 철학 · R² 금지·자코비안 함정 · 제약 ⟺ 벌점(라그랑지안)"
+   "exam_focus": "올바른 CV vs 틀린 CV(V23 퀴즈, 정답 0.5) · LOOCV 지름길·K의 편향–분산 · AIC vs BIC 철학 · R² 금지·자코비안 함정 · 제약 ⟺ 벌점(라그랑지안)",
+   "exam_label": "",
+   "compiled_keywords": {}
   },
   {
    "n": 8,
@@ -618,7 +632,441 @@
    "photos": 36,
    "audio": 3,
    "src_bytes": 310545229,
-   "exam_focus": "1차원 라쏘 soft thresholding(\"풀어보세요\") · 1차원 능형 MSE·λ* · 닫힌 해·척도 동변성·표준화 · λ는 CV(넓은 격자·U자) · sparse/dense · AIC·BIC 유도 큰 그림 · AI 점검표"
+   "exam_focus": "1차원 라쏘 soft thresholding(\"풀어보세요\") · 1차원 능형 MSE·λ* · 닫힌 해·척도 동변성·표준화 · λ는 CV(넓은 격자·U자) · sparse/dense · AIC·BIC 유도 큰 그림 · AI 점검표",
+   "exam_label": "",
+   "compiled_keywords": {}
+  },
+  {
+   "n": 9,
+   "slug": "week09_20261104",
+   "folder": "20261104",
+   "date": "2026-11-04",
+   "title": "6.3 차원축소(PCA·PCR·PLS)와 6장 정리 · Ch7 Moving Beyond Linearity 도입(다항회귀 → 구간 다항식 → 스플라인 → 평활 스플라인) · 기말 형식(면담) 고심 발언",
+   "topics": [
+    "종합점수 Z = αᵀX, 차원축소의 비용(정보 손실)",
+    "PCA = 분산 최대화 = 공분산행렬의 첫 고유벡터(라그랑주)",
+    "두 번째 주성분·설명 비율 90%·단위와 표준화",
+    "PCR: 성분 수는 CV, 상관이 높을 때 효과적, Y를 보지 않는 본질적 문제",
+    "PLS: Cor²(Y, αᵀX)·Var(αᵀX) — 목적함수가 알고리즘보다 중요",
+    "6장 정리: 제약 없이 쓰는 CV, 희소 → 라쏘 · 조밀 → 릿지, 라쏘 vs 오라클 시뮬레이션",
+    "비선형이 필요한 이유(기온–사망률, 환경역학)",
+    "다항회귀·계단함수·구간 다항식·스플라인·평활 스플라인·국소회귀·GAM(B701–B718)",
+    "기말고사 형식 미정 — 면담(구술) 고심, 중간고사 출제 방식(AI가 쉽게 푸는 문제 제외)"
+   ],
+   "entries": [],
+   "reuse": [],
+   "skip": [
+    [
+     "강의노트·녹음·칠판 사진·슬라이드",
+     "이번에 받은 자료는 전체판 PDF뿐(전체판이 강의노트 65쪽·녹음 56.1분·칠판 17장·슬라이드 71장을 이미 반영). 슬라이드는 6·8차시에서 변환됨"
+    ]
+   ],
+   "photos": 0,
+   "audio": 0,
+   "src_bytes": 18958559,
+   "exam_focus": "PCA 문제 max Var(αᵀX) s.t. αᵀα = 1 → 공분산행렬의 첫 고유벡터·최댓값 = 첫 고유값(\"손으로 풀 수 있어요\") · PCR이 Y를 보지 않는 본질적 문제(\"허황된 꿈\", 꼬랑지 성분) vs PLS의 Cor²·Var · 표준화(\"패키지 10%는 안 해 줌\") · \"목적함수를 이해하는 게 100배, 1000배 중요\" · 다항회귀 → 스플라인 → 평활 스플라인의 흐름 · 면담형 2~3분 설명(전체판 5-4)",
+   "exam_label": "2026-12-16 기말고사 대비 — 형식은 ETL 공지 확인",
+   "compiled_keywords": {
+    "overviews.md": [
+     "이번 차시의 흐름"
+    ]
+   }
+  },
+  {
+   "n": 10,
+   "slug": "week10_20261111",
+   "folder": "20261111",
+   "date": "2026-11-11",
+   "title": "Ch7 Moving Beyond Linearity(다항·계단·스플라인·평활 스플라인·국소회귀·GAM) · BKMR · DLM/DLNM · GAM 실습(mgcv) · Ch8 트리 기반 방법(트리·가지치기·배깅·RF·부스팅)",
+   "topics": [
+    "기저함수 확장: 다항회귀(전역)·계단함수",
+    "구간 다항식·3차 스플라인(K+4)·절단 거듭제곱 기저·자연 스플라인",
+    "R bs()·ns(), knot 배치와 자유도",
+    "평활 스플라인: 벌점 λ∫g''², 유효자유도 tr(S_λ), LOOCV 지름길",
+    "국소회귀(loess)",
+    "GAM: 가법 구조·backfitting·로지스틱 GAM",
+    "BKMR: 혼합 노출, 가우시안 커널, KMR = 혼합모형, spike-and-slab·계층적 변수선택(PIP)",
+    "DLM/DLNM: 지연효과, cross-basis, 노출-지연-반응 곡면",
+    "mgcv: s()·te(), k 점검(gam.check), 포아송·음이항, AIC 선택",
+    "트리: 재귀적 이진 분할, 비용-복잡도 가지치기, Gini·교차엔트로피",
+    "배깅·OOB·랜덤포레스트·부스팅·변수 중요도",
+    "정형(tabular) 데이터에서 트리 앙상블 vs 딥러닝(TabPFN)"
+   ],
+   "entries": [
+    {
+     "category": "study_guide_summary",
+     "title": "10차시 학습자료 (HTML 학습자료 변환본)",
+     "files": [
+      {
+       "path": "docs/week10_20261111/study_guide_summary_part01.md",
+       "tokens": 10837,
+       "chars": 20151
+      },
+      {
+       "path": "docs/week10_20261111/study_guide_summary_part02.md",
+       "tokens": 11228,
+       "chars": 21388
+      },
+      {
+       "path": "docs/week10_20261111/study_guide_summary_part03.md",
+       "tokens": 11712,
+       "chars": 22565
+      },
+      {
+       "path": "docs/week10_20261111/study_guide_summary_part04.md",
+       "tokens": 11701,
+       "chars": 21577
+      },
+      {
+       "path": "docs/week10_20261111/study_guide_summary_part05.md",
+       "tokens": 10557,
+       "chars": 19305
+      }
+     ],
+     "source": "machine_learning_for_health_science/20261111/index.html",
+     "method": "html-guide",
+     "note": "",
+     "stats": {
+      "method": "html-guide",
+      "title": "ML for Health Science 11/11",
+      "transcript_blocks": 14,
+      "body_chars": 102371,
+      "transcript_chars": 38771,
+      "katex_annot": 0,
+      "katex_rebuilt": 0,
+      "mathjax": 619,
+      "mcq": 0,
+      "flashcards": 0,
+      "details": 38
+     },
+     "public": true,
+     "index": "docs/week10_20261111/study_guide_summary.md"
+    }
+   ],
+   "reuse": [],
+   "skip": [],
+   "photos": 0,
+   "audio": 0,
+   "src_bytes": 424148,
+   "exam_focus": "다섯 비선형 도구의 공통점(기저함수 확장 + 최소제곱/GLM)과 전역 vs 국소 · 3차 스플라인 모수 K+4, 자연 스플라인은 경계 선형 제약 · 평활 스플라인 λ = 0 보간 / λ → ∞ 직선, 유효자유도 = tr(S_λ) · GAM의 가법 구조와 해석 · BKMR·DLNM은 환경보건 응용(혼합 노출·지연효과) · 트리: RSS 최소 박스·탐욕적 분할·α|T| 가지치기 → 배깅·RF·부스팅 (Claude 정리 '시험 포인트' 기준)",
+   "exam_label": "2026-12-16 기말고사 대비 — 형식은 ETL 공지 확인",
+   "compiled_keywords": {
+    "overviews.md": [
+     "수업 진행",
+     "한눈에 보기"
+    ],
+    "summary_tables.md": [
+     "핵심 공식 모음"
+    ],
+    "glossary.md": [
+     "용어집"
+    ],
+    "exam_questions.md": [
+     "종합 예상 문제"
+    ]
+   }
+  },
+  {
+   "n": 11,
+   "slug": "week11_20261118",
+   "folder": "20261118",
+   "date": "2026-11-18",
+   "title": "Ch8 트리 기반 방법(회귀·분류 트리, 가지치기, 배깅·OOB, 랜덤포레스트, 부스팅, 변수 중요도·XAI) · Ch9 SVM 1부(초평면, maximal margin, support vector classifier, feature expansion)",
+   "topics": [
+    "목적함수(loss + penalty) vs 알고리즘 구분",
+    "회귀 트리: RSS 최소화 박스, recursive binary splitting(top-down·greedy)",
+    "cost complexity pruning RSS + α|T|, α는 CV",
+    "분류 트리: 오류율·Gini·cross-entropy",
+    "트리 vs 선형 모형, 장단점",
+    "배깅: 평균은 분산을 줄인다, OOB 오차",
+    "랜덤포레스트: m ≈ √p로 트리 간 상관↓, Var = ρσ² + (1−ρ)σ²/B",
+    "부스팅: 작은 트리·shrinkage λ·B·d",
+    "변수 중요도·SHAP(예측 기여 ≠ 인과)",
+    "hyperplane, maximal margin classifier",
+    "support vector classifier: slack·budget C",
+    "feature expansion → kernel(예습), primal → dual 보충"
+   ],
+   "entries": [
+    {
+     "category": "study_guide_summary",
+     "title": "11차시 학습자료 (HTML 학습자료 변환본)",
+     "files": [
+      {
+       "path": "docs/week11_20261118/study_guide_summary_part01.md",
+       "tokens": 11647,
+       "chars": 22385
+      },
+      {
+       "path": "docs/week11_20261118/study_guide_summary_part02.md",
+       "tokens": 11871,
+       "chars": 23283
+      },
+      {
+       "path": "docs/week11_20261118/study_guide_summary_part03.md",
+       "tokens": 11736,
+       "chars": 21589
+      },
+      {
+       "path": "docs/week11_20261118/study_guide_summary_part04.md",
+       "tokens": 1964,
+       "chars": 3914
+      }
+     ],
+     "source": "machine_learning_for_health_science/20261118/ML4HS_20261118_study_guide.html",
+     "method": "html-guide",
+     "note": "",
+     "stats": {
+      "method": "html-guide",
+      "title": "ML4HS 11/18 학습자료",
+      "transcript_blocks": 0,
+      "body_chars": 68888,
+      "transcript_chars": 0,
+      "katex_annot": 0,
+      "katex_rebuilt": 698,
+      "mathjax": 0,
+      "mcq": 0,
+      "flashcards": 0,
+      "details": 40
+     },
+     "public": true,
+     "index": "docs/week11_20261118/study_guide_summary.md"
+    }
+   ],
+   "reuse": [],
+   "skip": [],
+   "photos": 0,
+   "audio": 0,
+   "src_bytes": 6981824,
+   "exam_focus": "새 방법은 objective function(loss + penalty)과 algorithm을 구분 · 분할은 RSS를 항상 줄인다 → 감소폭 기준, greedy라 결과는 무조건 과적합 → 가지치기(α는 CV) · 이진 Gini 2p(1−p) · 배깅 평균의 분산 ρσ² + (1−ρ)σ²/B → RF의 탈상관 · 부스팅은 B가 크면 과적합 · 변수 중요도는 인과가 아님 · ISLR의 C(budget)와 소프트웨어 cost는 반대 방향",
+   "exam_label": "2026-12-16 기말고사 대비 — 형식은 ETL 공지 확인",
+   "compiled_keywords": {
+    "overviews.md": [
+     "오늘 강의 큰 그림"
+    ],
+    "summary_tables.md": [
+     "핵심 공식 한 장 정리",
+     "한눈에 비교",
+     "튜닝 파라미터와 R 함수"
+    ],
+    "key_points.md": [
+     "헷갈리기 쉬운 포인트"
+    ],
+    "exam_questions.md": [
+     "3.5 셀프 테스트"
+    ]
+   }
+  },
+  {
+   "n": 12,
+   "slug": "week12_20261125",
+   "folder": "20261125",
+   "date": "2026-11-25",
+   "title": "SVM 2부(primal → dual, 내적만 필요한 이유, KKT, 커널 트릭, 다중클래스, hinge loss + ridge) · Ch10 딥러닝(신경망·CNN·RNN·SGD·double descent) · Dropout·입력 잡음 = ridge 증명",
+   "topics": [
+    "MMC의 primal → Lagrangian → dual, 강쌍대성",
+    "w = Σαᵢyᵢxᵢ, 해가 내적(Gram 행렬)에만 의존",
+    "KKT 상보성: support vector만 αᵢ > 0",
+    "커널 트릭: 다항 커널(p=2, d=2 → 6차원), radial 커널(무한 차원, γ)",
+    "ROC·다중클래스(OVA vs OVO)",
+    "SVC = hinge loss + ridge penalty, 로지스틱과 비교",
+    "단층·다층 신경망, 활성함수(sigmoid → ReLU), MNIST 모수 수",
+    "CNN(합성곱·풀링), 문서 분류(bag-of-words), RNN, 시계열(NYSE)",
+    "경사하강·역전파·SGD, early stopping",
+    "Dropout = 데이터 가중 ridge, 입력 잡음 = ridge (증명)",
+    "Double descent, 최소 노름 해"
+   ],
+   "entries": [
+    {
+     "category": "study_guide_summary",
+     "title": "12차시 학습자료 (HTML 학습자료 변환본)",
+     "files": [
+      {
+       "path": "docs/week12_20261125/study_guide_summary_part01.md",
+       "tokens": 9597,
+       "chars": 17695
+      },
+      {
+       "path": "docs/week12_20261125/study_guide_summary_part02.md",
+       "tokens": 11775,
+       "chars": 22071
+      },
+      {
+       "path": "docs/week12_20261125/study_guide_summary_part03.md",
+       "tokens": 11320,
+       "chars": 21536
+      },
+      {
+       "path": "docs/week12_20261125/study_guide_summary_part04.md",
+       "tokens": 11252,
+       "chars": 21135
+      },
+      {
+       "path": "docs/week12_20261125/study_guide_summary_part05.md",
+       "tokens": 10541,
+       "chars": 19625
+      },
+      {
+       "path": "docs/week12_20261125/study_guide_summary_part06.md",
+       "tokens": 3985,
+       "chars": 7265
+      }
+     ],
+     "source": "machine_learning_for_health_science/20261125/20261125_학습자료.html",
+     "method": "html-guide",
+     "note": "",
+     "stats": {
+      "method": "html-guide",
+      "title": "11/25 강의 학습자료 — SVM · Deep Learning · Dropout/Noise = Ridge",
+      "transcript_blocks": 1,
+      "body_chars": 106112,
+      "transcript_chars": 64592,
+      "katex_annot": 724,
+      "katex_rebuilt": 0,
+      "mathjax": 0,
+      "mcq": 16,
+      "flashcards": 40,
+      "details": 63
+     },
+     "public": true,
+     "index": "docs/week12_20261125/study_guide_summary.md"
+    }
+   ],
+   "reuse": [],
+   "skip": [],
+   "photos": 0,
+   "audio": 0,
+   "src_bytes": 8228305,
+   "exam_focus": "Lagrange multiplier(\"평생 써먹을 테크닉\") → w = Σαᵢyᵢxᵢ, 해가 내적에만 의존 → 커널 트릭 · KKT: support vector만 αᵢ > 0 · p = 2, d = 2 다항 커널 = 6차원 φ의 내적 · SVM = hinge loss + ridge penalty · 딥러닝 = 설명변수를 스스로 만드는 회귀, 모수 ≫ 표본 → regularization · dropout·입력 잡음의 기댓값 = ridge penalty(증명) · \"Regularization이 현 시점에서 가장 중요한 키워드\"",
+   "exam_label": "2026-12-16 기말고사 대비 — 형식은 ETL 공지 확인",
+   "compiled_keywords": {
+    "overviews.md": [
+     "오늘 수업의 큰 그림"
+    ],
+    "summary_tables.md": [
+     "한 장 요약 노트"
+    ],
+    "key_points.md": [
+     "교수님이 강조한 것"
+    ],
+    "exam_questions.md": [
+     "서술형 예상문제",
+     "계산 문제",
+     "객관식 퀴즈"
+    ],
+    "glossary.md": [
+     "플래시카드"
+    ]
+   }
+  },
+  {
+   "n": 13,
+   "slug": "week13_20261202",
+   "folder": "20261202",
+   "date": "2026-12-02",
+   "title": "Ch10 딥러닝 정리(신경망·CNN·RNN·역전파·정규화 요령·double descent) · Ch11 생존분석(중도절단, S(t)·h(t), Kaplan–Meier, log-rank, Cox PH, partial likelihood, C-index) · Ch13 다중검정(FWER·Bonferroni·Holm·FDR·BH·permutation)",
+   "topics": [
+    "신경망 = 선형결합 → 비선형 활성화, softmax·cross-entropy",
+    "CNN·RNN·단어 임베딩, RNN vs AR",
+    "경사하강·역전파, 정규화 요령(dropout·증강·early stopping)",
+    "언제 딥러닝을 쓰나(tabular·낮은 SNR), double descent",
+    "중도절단(censoring) 종류, (Y, δ), 독립 중도절단 가정",
+    "생존함수 S(t)·위험함수 h(t)",
+    "Kaplan–Meier 추정량(risk set), log-rank 검정(Mantel–Haenszel)",
+    "LRT·Wald·Score 검정(log-rank = Cox의 score test)",
+    "Cox 비례위험 모형(semi-parametric), HR = e^β, partial likelihood",
+    "Cox 정규화(축소), C-index, immortal time bias",
+    "다중검정: FWER, Bonferroni, Holm",
+    "FDR, Benjamini–Hochberg, permutation p-value, 재현성(RDR)"
+   ],
+   "entries": [
+    {
+     "category": "study_guide_summary",
+     "title": "13차시 학습자료 (HTML 학습자료 변환본)",
+     "files": [
+      {
+       "path": "docs/week13_20261202/study_guide_summary_part01.md",
+       "tokens": 10581,
+       "chars": 21729
+      },
+      {
+       "path": "docs/week13_20261202/study_guide_summary_part02.md",
+       "tokens": 10392,
+       "chars": 20307
+      },
+      {
+       "path": "docs/week13_20261202/study_guide_summary_part03.md",
+       "tokens": 11507,
+       "chars": 22893
+      },
+      {
+       "path": "docs/week13_20261202/study_guide_summary_part04.md",
+       "tokens": 9738,
+       "chars": 18913
+      },
+      {
+       "path": "docs/week13_20261202/study_guide_summary_part05.md",
+       "tokens": 2801,
+       "chars": 4952
+      },
+      {
+       "path": "docs/week13_20261202/study_guide_summary_part06.md",
+       "tokens": 11838,
+       "chars": 22281
+      },
+      {
+       "path": "docs/week13_20261202/study_guide_summary_part07.md",
+       "tokens": 1656,
+       "chars": 3354
+      }
+     ],
+     "source": "machine_learning_for_health_science/20261202/20261202_study_guide.html",
+     "method": "html-guide",
+     "note": "",
+     "stats": {
+      "method": "html-guide",
+      "title": "ML for Health Science · 12/2 강의 학습자료 (Ch10 · Ch11 · Ch13)",
+      "transcript_blocks": 0,
+      "body_chars": 110615,
+      "transcript_chars": 0,
+      "katex_annot": 585,
+      "katex_rebuilt": 0,
+      "mathjax": 0,
+      "mcq": 49,
+      "flashcards": 56,
+      "details": 38
+     },
+     "public": true,
+     "index": "docs/week13_20261202/study_guide_summary.md"
+    }
+   ],
+   "reuse": [],
+   "skip": [],
+   "photos": 0,
+   "audio": 0,
+   "src_bytes": 9713072,
+   "exam_focus": "hazard는 확률이 아니라 순간 사망률, HR = e^β(PH 가정) · censoring은 버리지 않는다 (Y, δ) · KM(risk set의 곱)·log-rank(= Cox의 score test) 손계산 · Cox = semi-parametric, partial likelihood = 생존분석의 loss → 정규화·C-index · HR은 인과 측도가 아님, immortal time bias · 딥러닝 = 비선형 g로 설명변수를 만드는 모형, 정규화는 하나의 원리(ridge) · FWER(Bonferroni·Holm) vs FDR(BH) · p-value는 귀무분포에서(부트스트랩 꼬리 ✗ → permutation)",
+   "exam_label": "2026-12-16 기말고사 대비 — 형식은 ETL 공지 확인",
+   "compiled_keywords": {
+    "overviews.md": [
+     "한눈에 보는 세 챕터",
+     "강의 타임라인"
+    ],
+    "summary_tables.md": [
+     "공식 요약"
+    ],
+    "key_points.md": [
+     "교수님이 특히 강조한 것",
+     "교수님 말투로 보는 우선순위",
+     "교수님이 수업 중 던진 질문"
+    ],
+    "exam_questions.md": [
+     "계산 연습문제",
+     "개념 퀴즈"
+    ],
+    "glossary.md": [
+     "플래시카드"
+    ]
+   }
   }
  ],
  "compiled": [
@@ -683,19 +1131,19 @@
     {
      "path": "docs/compiled/overviews_part01.md",
      "tokens": 9935,
-     "chars": 18187
+     "chars": 18188
     },
     {
      "path": "docs/compiled/overviews_part02.md",
-     "tokens": 2444,
-     "chars": 4174
+     "tokens": 11479,
+     "chars": 20940
     }
    ],
    "source": "각 차시 학습자료",
    "method": "compiled",
    "note": "각 차시 학습자료의 '강의 개요' 절만 모았습니다. 학기 흐름을 한눈에 볼 때.",
    "stats": {
-    "weeks": 8
+    "weeks": 13
    },
    "public": true,
    "index": "docs/compiled/overviews.md"
@@ -707,24 +1155,29 @@
     {
      "path": "docs/compiled/summary_tables_part01.md",
      "tokens": 8322,
-     "chars": 13949
+     "chars": 13950
     },
     {
      "path": "docs/compiled/summary_tables_part02.md",
      "tokens": 10269,
-     "chars": 17080
+     "chars": 17081
     },
     {
      "path": "docs/compiled/summary_tables_part03.md",
-     "tokens": 6424,
-     "chars": 10537
+     "tokens": 10079,
+     "chars": 16808
+    },
+    {
+     "path": "docs/compiled/summary_tables_part04.md",
+     "tokens": 6596,
+     "chars": 13251
     }
    ],
    "source": "각 차시 학습자료",
    "method": "compiled",
    "note": "질문/한 줄 답/출처 형식의 요약표. 시험 직전 복습용.",
    "stats": {
-    "weeks": 6
+    "weeks": 11
    },
    "public": true,
    "index": "docs/compiled/summary_tables.md"
@@ -736,19 +1189,24 @@
     {
      "path": "docs/compiled/glossary_part01.md",
      "tokens": 10601,
-     "chars": 21808
+     "chars": 21809
     },
     {
      "path": "docs/compiled/glossary_part02.md",
-     "tokens": 6070,
-     "chars": 11044
+     "tokens": 10338,
+     "chars": 19041
+    },
+    {
+     "path": "docs/compiled/glossary_part03.md",
+     "tokens": 3921,
+     "chars": 8189
     }
    ],
    "source": "각 차시 학습자료",
    "method": "compiled",
    "note": "각 차시의 용어 정리 절을 모은 학기 용어집.",
    "stats": {
-    "weeks": 8
+    "weeks": 12
    },
    "public": true,
    "index": "docs/compiled/glossary.md"
@@ -760,34 +1218,39 @@
     {
      "path": "docs/compiled/key_points_part01.md",
      "tokens": 11699,
-     "chars": 20817
+     "chars": 20818
     },
     {
      "path": "docs/compiled/key_points_part02.md",
      "tokens": 9491,
-     "chars": 17304
+     "chars": 17305
     },
     {
      "path": "docs/compiled/key_points_part03.md",
      "tokens": 7054,
-     "chars": 12738
+     "chars": 12739
     },
     {
      "path": "docs/compiled/key_points_part04.md",
      "tokens": 10451,
-     "chars": 18269
+     "chars": 18270
     },
     {
      "path": "docs/compiled/key_points_part05.md",
-     "tokens": 8415,
-     "chars": 14760
+     "tokens": 10564,
+     "chars": 18610
+    },
+    {
+     "path": "docs/compiled/key_points_part06.md",
+     "tokens": 7250,
+     "chars": 13772
     }
    ],
    "source": "각 차시 학습자료",
    "method": "compiled",
    "note": "녹음·강의노트에서 교수님이 반복·강조한 내용(시험 관련 발언 포함).",
    "stats": {
-    "weeks": 8
+    "weeks": 12
    },
    "public": true,
    "index": "docs/compiled/key_points.md"
@@ -799,44 +1262,64 @@
     {
      "path": "docs/compiled/exam_questions_part01.md",
      "tokens": 10237,
-     "chars": 18409
+     "chars": 18411
     },
     {
      "path": "docs/compiled/exam_questions_part02.md",
      "tokens": 11323,
-     "chars": 18536
+     "chars": 18538
     },
     {
      "path": "docs/compiled/exam_questions_part03.md",
      "tokens": 7133,
-     "chars": 11240
+     "chars": 11242
     },
     {
      "path": "docs/compiled/exam_questions_part04.md",
      "tokens": 11452,
-     "chars": 18299
+     "chars": 18301
     },
     {
      "path": "docs/compiled/exam_questions_part05.md",
      "tokens": 8205,
-     "chars": 13711
+     "chars": 13713
     },
     {
      "path": "docs/compiled/exam_questions_part06.md",
      "tokens": 8295,
-     "chars": 13162
+     "chars": 13164
     },
     {
      "path": "docs/compiled/exam_questions_part07.md",
-     "tokens": 11347,
-     "chars": 18495
+     "tokens": 11681,
+     "chars": 19055
+    },
+    {
+     "path": "docs/compiled/exam_questions_part08.md",
+     "tokens": 11356,
+     "chars": 18951
+    },
+    {
+     "path": "docs/compiled/exam_questions_part09.md",
+     "tokens": 10787,
+     "chars": 19430
+    },
+    {
+     "path": "docs/compiled/exam_questions_part10.md",
+     "tokens": 2679,
+     "chars": 4721
+    },
+    {
+     "path": "docs/compiled/exam_questions_part11.md",
+     "tokens": 9481,
+     "chars": 17290
     }
    ],
    "source": "각 차시 학습자료",
    "method": "compiled",
    "note": "객관식·단답·서술형 예상문제와 답. 근거 출처 표시 [노트]/[녹음]/[교재]/[추가].",
    "stats": {
-    "weeks": 8
+    "weeks": 13
    },
    "public": true,
    "index": "docs/compiled/exam_questions.md"
@@ -852,15 +1335,15 @@
     },
     {
      "path": "docs/compiled/checklists_part02.md",
-     "tokens": 5001,
-     "chars": 8768
+     "tokens": 6308,
+     "chars": 10901
     }
    ],
    "source": "각 차시 학습자료",
    "method": "compiled",
    "note": "☐ 항목으로 된 자가 점검표.",
    "stats": {
-    "weeks": 8
+    "weeks": 9
    },
    "public": true,
    "index": "docs/compiled/checklists.md"

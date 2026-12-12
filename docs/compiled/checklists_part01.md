@@ -1,11 +1,11 @@
 <!-- 자동 생성 파일: tools/convert_sources.py 가 원본에서 변환. 직접 수정하지 말고 원본/스크립트를 고치세요. -->
 # 셀프 체크리스트 모음 (1/2)
 
-> 원본: `docs/week*/study_guide_*.md` · 변환 방식: compiled · 생성일: 2026-10-25 · 8개 차시
+> 원본: `docs/week*/study_guide_*.md` · 변환 방식: compiled · 생성일: 2026-12-12 · 9개 차시
 > [다음 부분 ▶](checklists_part02.md) · [주차 인덱스](../../INDEX.md) · [전체 인덱스](../../INDEX.md)
 
 ---
-> ☐ 항목으로 된 자가 점검표. 각 차시 학습자료(요약본, 없으면 전체판)에서 자동 추출 · 생성일 2026-10-25 · [전체 인덱스](../../INDEX.md)
+> ☐ 항목으로 된 자가 점검표. 각 차시 학습자료(요약본, 없으면 전체판)에서 자동 추출 · 생성일 2026-12-12 · [전체 인덱스](../../INDEX.md)
 
 
 ## 1차시 (2026-09-02) — 과목 소개 · Chap1 Introduction · Chap2 Part I (Statistical Learning)

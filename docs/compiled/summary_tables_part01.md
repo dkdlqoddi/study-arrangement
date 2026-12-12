@@ -1,11 +1,11 @@
 <!-- 자동 생성 파일: tools/convert_sources.py 가 원본에서 변환. 직접 수정하지 말고 원본/스크립트를 고치세요. -->
-# 핵심 개념 한 장 요약표 모음 (1/3)
+# 핵심 개념 한 장 요약표 모음 (1/4)
 
-> 원본: `docs/week*/study_guide_*.md` · 변환 방식: compiled · 생성일: 2026-10-25 · 6개 차시
+> 원본: `docs/week*/study_guide_*.md` · 변환 방식: compiled · 생성일: 2026-12-12 · 11개 차시
 > [다음 부분 ▶](summary_tables_part02.md) · [주차 인덱스](../../INDEX.md) · [전체 인덱스](../../INDEX.md)
 
 ---
-> 질문/한 줄 답/출처 형식의 요약표. 시험 직전 복습용. 각 차시 학습자료(요약본, 없으면 전체판)에서 자동 추출 · 생성일 2026-10-25 · [전체 인덱스](../../INDEX.md)
+> 질문/한 줄 답/출처 형식의 요약표. 시험 직전 복습용. 각 차시 학습자료(요약본, 없으면 전체판)에서 자동 추출 · 생성일 2026-12-12 · [전체 인덱스](../../INDEX.md)
 
 
 ## 2차시 (2026-09-09) — Chap2 Part I 복습(f 추정, parametric/non-parametric, KNN·차원의 저주) · Chap2 Part II(MSE, Bias-Variance, Bayes classifier) · Efron 논문 발표

@@ -1,8 +1,8 @@
 # 전체 문서 인덱스 — 보건학을 위한 기계학습 (2026-2)
 
-> 자동 생성 2026-10-25 (`python3 tools/convert_sources.py --index-only`) · 공개 문서 53개 · 총 459,274 tokens · 파일 하나는 최대 12,000 tokens(ChatGPT 웹에서 한 번에 읽히는 크기) · 공개 범위: 시험대비 학습자료 **요약본**과 **모아보기**만 (전체판·강의노트·슬라이드·받아쓰기·논문과제는 비공개)
+> 자동 생성 2026-12-12 (`python3 tools/convert_sources.py --index-only`) · 공개 문서 82개 · 총 742,328 tokens · 파일 하나는 최대 12,000 tokens(ChatGPT 웹에서 한 번에 읽히는 크기) · 공개 범위: 시험대비 학습자료 **요약본**과 **모아보기**만 (전체판·강의노트·슬라이드·받아쓰기·논문과제는 비공개)
 
-> **ChatGPT에는 URL 하나만**: `https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/llms.txt` 를 주면 그 안의 색인을 보고 알맞은 문서를 찾아 읽습니다(README의 질문 템플릿 참고).
+> **ChatGPT에는 URL 하나만**: `https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/llms.txt` 를 주면 그 안의 색인을 보고 알맞은 문서를 찾아 읽습니다(README의 질문 템플릿 참고). 중간고사 범위(1~8차시)의 파트별 절 색인은 허브가 링크하는 [llms-midterm.txt](llms-midterm.txt)에 있습니다.
 
 ## 0. 모아보기 (학기 전체를 한 파일로)
 
@@ -12,10 +12,10 @@
 | **시험용 프롬프트 북 (P0 세션 설정·유형별 템플릿·코드·AI 사용 리포트)** | ChatGPT에 그대로 붙여 넣는 프롬프트: 세션 설정 P0, 유형별 템플릿 P1~P9, 예상 질문별 한 줄 프롬프트 Q1~Q42, 능형·라쏘 CV 코드 프롬프트(교수님 점검 항목 내장), AI 사용 리포트 템플릿, 문제 상황 대처. AI 정리본. | [prompt_book.md](docs/compiled/prompt_book.md) |
 | **답안 채점표와 모의고사 (평가 기준·AI 답 검증·모의고사 A/B)** | 서술형 10점 채점 기준과 감점 항목, 유형별 체크리스트, ChatGPT 답변 신뢰도 점검, 모의고사 A(이론 100점)·B(AI 실습 50점)와 채점 포인트, 채점 프롬프트, 기계 채점 도구 안내. AI 정리본. | [rubric.md](docs/compiled/rubric.md) |
 | **전 차시 강의 개요 모음** | 각 차시 학습자료의 '강의 개요' 절만 모았습니다. 학기 흐름을 한눈에 볼 때. | [목차](docs/compiled/overviews.md) · [1부](docs/compiled/overviews_part01.md) · [2부](docs/compiled/overviews_part02.md) |
-| **핵심 개념 한 장 요약표 모음** | 질문/한 줄 답/출처 형식의 요약표. 시험 직전 복습용. | [목차](docs/compiled/summary_tables.md) · [1부](docs/compiled/summary_tables_part01.md) · [2부](docs/compiled/summary_tables_part02.md) · [3부](docs/compiled/summary_tables_part03.md) |
-| **용어 정리 모음 (학기 용어집)** | 각 차시의 용어 정리 절을 모은 학기 용어집. | [목차](docs/compiled/glossary.md) · [1부](docs/compiled/glossary_part01.md) · [2부](docs/compiled/glossary_part02.md) |
-| **교수님이 강조한 포인트 모음** | 녹음·강의노트에서 교수님이 반복·강조한 내용(시험 관련 발언 포함). | [목차](docs/compiled/key_points.md) · [1부](docs/compiled/key_points_part01.md) · [2부](docs/compiled/key_points_part02.md) · [3부](docs/compiled/key_points_part03.md) · [4부](docs/compiled/key_points_part04.md) · [5부](docs/compiled/key_points_part05.md) |
-| **예상 시험 문제와 모범 답안 모음** | 객관식·단답·서술형 예상문제와 답. 근거 출처 표시 [노트]/[녹음]/[교재]/[추가]. | [목차](docs/compiled/exam_questions.md) · [1부](docs/compiled/exam_questions_part01.md) · [2부](docs/compiled/exam_questions_part02.md) · [3부](docs/compiled/exam_questions_part03.md) · [4부](docs/compiled/exam_questions_part04.md) · [5부](docs/compiled/exam_questions_part05.md) · [6부](docs/compiled/exam_questions_part06.md) · [7부](docs/compiled/exam_questions_part07.md) |
+| **핵심 개념 한 장 요약표 모음** | 질문/한 줄 답/출처 형식의 요약표. 시험 직전 복습용. | [목차](docs/compiled/summary_tables.md) · [1부](docs/compiled/summary_tables_part01.md) · [2부](docs/compiled/summary_tables_part02.md) · [3부](docs/compiled/summary_tables_part03.md) · [4부](docs/compiled/summary_tables_part04.md) |
+| **용어 정리 모음 (학기 용어집)** | 각 차시의 용어 정리 절을 모은 학기 용어집. | [목차](docs/compiled/glossary.md) · [1부](docs/compiled/glossary_part01.md) · [2부](docs/compiled/glossary_part02.md) · [3부](docs/compiled/glossary_part03.md) |
+| **교수님이 강조한 포인트 모음** | 녹음·강의노트에서 교수님이 반복·강조한 내용(시험 관련 발언 포함). | [목차](docs/compiled/key_points.md) · [1부](docs/compiled/key_points_part01.md) · [2부](docs/compiled/key_points_part02.md) · [3부](docs/compiled/key_points_part03.md) · [4부](docs/compiled/key_points_part04.md) · [5부](docs/compiled/key_points_part05.md) · [6부](docs/compiled/key_points_part06.md) |
+| **예상 시험 문제와 모범 답안 모음** | 객관식·단답·서술형 예상문제와 답. 근거 출처 표시 [노트]/[녹음]/[교재]/[추가]. | [목차](docs/compiled/exam_questions.md) · [1부](docs/compiled/exam_questions_part01.md) · [2부](docs/compiled/exam_questions_part02.md) · [3부](docs/compiled/exam_questions_part03.md) · [4부](docs/compiled/exam_questions_part04.md) · [5부](docs/compiled/exam_questions_part05.md) · [6부](docs/compiled/exam_questions_part06.md) · [7부](docs/compiled/exam_questions_part07.md) · [8부](docs/compiled/exam_questions_part08.md) · [9부](docs/compiled/exam_questions_part09.md) · [10부](docs/compiled/exam_questions_part10.md) · [11부](docs/compiled/exam_questions_part11.md) |
 | **셀프 체크리스트 모음** | ☐ 항목으로 된 자가 점검표. | [목차](docs/compiled/checklists.md) · [1부](docs/compiled/checklists_part01.md) · [2부](docs/compiled/checklists_part02.md) |
 | **핵심 수식 정리 (LaTeX)** | 수업에서 다룬 핵심 수식을 LaTeX로 정리하고 어느 차시 요약본 절에 나오는지 표시. AI 정리본(교수님 말씀 아님). | [formulas.md](docs/compiled/formulas.md) |
 
@@ -31,6 +31,11 @@
 | [6차시](docs/week06_20261007/README.md) | 2026-10-07 | 분류기 성능 심화(c-통계량=AUC 증명·discrimination vs calibration·PPV/NPV) · Naive Bayes 재정리 · Bootstrap(원리·CI·회귀·OOB) · Cross-Validation 시작(검증셋·k-fold·LOOCV) | [3부](docs/week06_20261007/study_guide_summary.md) | 31,487 |
 | [7차시](docs/week07_20261014/README.md) | 2026-10-14 | Cross-Validation 완결(k-fold·LOOCV 지름길·1-SE 규칙·올바른 CV) · Model Selection(subset selection·Cp/AIC/BIC/adjR²·AIC vs BIC 철학) · 축소법 시작(능형회귀·라쏘) | [5부](docs/week07_20261014/study_guide_summary.md) | 45,112 |
 | [8차시](docs/week08_20261022/README.md) | 2026-10-21 | AIC·BIC 유도(KL 발산·Laplace 근사) · 능형회귀·라쏘 심화(해 경로·표준화·sparse·oracle·soft thresholding) · elastic net·bridge·fused lasso · LLM으로 능형·라쏘 돌릴 때 시험 주의 (Ch7 자료 배포) | [7부](docs/week08_20261022/study_guide_summary.md) | 62,694 |
+| [9차시](docs/week09_20261104/README.md) | 2026-11-04 | 6.3 차원축소(PCA·PCR·PLS)와 6장 정리 · Ch7 Moving Beyond Linearity 도입(다항회귀 → 구간 다항식 → 스플라인 → 평활 스플라인) · 기말 형식(면담) 고심 발언 | 요약본 없음 (모아보기 참고) | — |
+| [10차시](docs/week10_20261111/README.md) | 2026-11-11 | Ch7 Moving Beyond Linearity(다항·계단·스플라인·평활 스플라인·국소회귀·GAM) · BKMR · DLM/DLNM · GAM 실습(mgcv) · Ch8 트리 기반 방법(트리·가지치기·배깅·RF·부스팅) | [5부](docs/week10_20261111/study_guide_summary.md) | 56,035 |
+| [11차시](docs/week11_20261118/README.md) | 2026-11-18 | Ch8 트리 기반 방법(회귀·분류 트리, 가지치기, 배깅·OOB, 랜덤포레스트, 부스팅, 변수 중요도·XAI) · Ch9 SVM 1부(초평면, maximal margin, support vector classifier, feature expansion) | [4부](docs/week11_20261118/study_guide_summary.md) | 37,218 |
+| [12차시](docs/week12_20261125/README.md) | 2026-11-25 | SVM 2부(primal → dual, 내적만 필요한 이유, KKT, 커널 트릭, 다중클래스, hinge loss + ridge) · Ch10 딥러닝(신경망·CNN·RNN·SGD·double descent) · Dropout·입력 잡음 = ridge 증명 | [6부](docs/week12_20261125/study_guide_summary.md) | 58,470 |
+| [13차시](docs/week13_20261202/README.md) | 2026-12-02 | Ch10 딥러닝 정리(신경망·CNN·RNN·역전파·정규화 요령·double descent) · Ch11 생존분석(중도절단, S(t)·h(t), Kaplan–Meier, log-rank, Cox PH, partial likelihood, C-index) · Ch13 다중검정(FWER·Bonferroni·Holm·FDR·BH·permutation) | [7부](docs/week13_20261202/study_guide_summary.md) | 58,513 |
 
 ## 2. 주차별 상세 (공개 파일)
 
@@ -124,6 +129,67 @@
 | 8차시 시험대비 학습자료 (요약본) | [study_guide_summary_part05.md](docs/week08_20261022/study_guide_summary_part05.md) | 8,336 |
 | 8차시 시험대비 학습자료 (요약본) | [study_guide_summary_part06.md](docs/week08_20261022/study_guide_summary_part06.md) | 8,269 |
 | 8차시 시험대비 학습자료 (요약본) | [study_guide_summary_part07.md](docs/week08_20261022/study_guide_summary_part07.md) | 6,065 |
+
+### 9차시 (2026-11-04) — 6.3 차원축소(PCA·PCR·PLS)와 6장 정리 · Ch7 Moving Beyond Linearity 도입(다항회귀 → 구간 다항식 → 스플라인 → 평활 스플라인) · 기말 형식(면담) 고심 발언
+
+키워드: 종합점수 Z = αᵀX, 차원축소의 비용(정보 손실) · PCA = 분산 최대화 = 공분산행렬의 첫 고유벡터(라그랑주) · 두 번째 주성분·설명 비율 90%·단위와 표준화 · PCR: 성분 수는 CV, 상관이 높을 때 효과적, Y를 보지 않는 본질적 문제 · PLS: Cor²(Y, αᵀX)·Var(αᵀX) — 목적함수가 알고리즘보다 중요 · 6장 정리: 제약 없이 쓰는 CV, 희소 → 라쏘 · 조밀 → 릿지, 라쏘 vs 오라클 시뮬레이션 · 비선형이 필요한 이유(기온–사망률, 환경역학) · 다항회귀·계단함수·구간 다항식·스플라인·평활 스플라인·국소회귀·GAM(B701–B718) · 기말고사 형식 미정 — 면담(구술) 고심, 중간고사 출제 방식(AI가 쉽게 푸는 문제 제외)  
+주차 인덱스: [docs/week09_20261104/README.md](docs/week09_20261104/README.md)
+
+공개 파일 없음(요약본 미작성). 모아보기 문서의 해당 차시 절을 보세요.
+
+### 10차시 (2026-11-11) — Ch7 Moving Beyond Linearity(다항·계단·스플라인·평활 스플라인·국소회귀·GAM) · BKMR · DLM/DLNM · GAM 실습(mgcv) · Ch8 트리 기반 방법(트리·가지치기·배깅·RF·부스팅)
+
+키워드: 기저함수 확장: 다항회귀(전역)·계단함수 · 구간 다항식·3차 스플라인(K+4)·절단 거듭제곱 기저·자연 스플라인 · R bs()·ns(), knot 배치와 자유도 · 평활 스플라인: 벌점 λ∫g''², 유효자유도 tr(S_λ), LOOCV 지름길 · 국소회귀(loess) · GAM: 가법 구조·backfitting·로지스틱 GAM · BKMR: 혼합 노출, 가우시안 커널, KMR = 혼합모형, spike-and-slab·계층적 변수선택(PIP) · DLM/DLNM: 지연효과, cross-basis, 노출-지연-반응 곡면 · mgcv: s()·te(), k 점검(gam.check), 포아송·음이항, AIC 선택 · 트리: 재귀적 이진 분할, 비용-복잡도 가지치기, Gini·교차엔트로피 · 배깅·OOB·랜덤포레스트·부스팅·변수 중요도 · 정형(tabular) 데이터에서 트리 앙상블 vs 딥러닝(TabPFN)  
+주차 인덱스: [docs/week10_20261111/README.md](docs/week10_20261111/README.md)
+
+| 문서 | 파일 | tokens |
+|---|---|---|
+| 10차시 학습자료 (HTML 학습자료 변환본) | [study_guide_summary_part01.md](docs/week10_20261111/study_guide_summary_part01.md) | 10,837 |
+| 10차시 학습자료 (HTML 학습자료 변환본) | [study_guide_summary_part02.md](docs/week10_20261111/study_guide_summary_part02.md) | 11,228 |
+| 10차시 학습자료 (HTML 학습자료 변환본) | [study_guide_summary_part03.md](docs/week10_20261111/study_guide_summary_part03.md) | 11,712 |
+| 10차시 학습자료 (HTML 학습자료 변환본) | [study_guide_summary_part04.md](docs/week10_20261111/study_guide_summary_part04.md) | 11,701 |
+| 10차시 학습자료 (HTML 학습자료 변환본) | [study_guide_summary_part05.md](docs/week10_20261111/study_guide_summary_part05.md) | 10,557 |
+
+### 11차시 (2026-11-18) — Ch8 트리 기반 방법(회귀·분류 트리, 가지치기, 배깅·OOB, 랜덤포레스트, 부스팅, 변수 중요도·XAI) · Ch9 SVM 1부(초평면, maximal margin, support vector classifier, feature expansion)
+
+키워드: 목적함수(loss + penalty) vs 알고리즘 구분 · 회귀 트리: RSS 최소화 박스, recursive binary splitting(top-down·greedy) · cost complexity pruning RSS + α|T|, α는 CV · 분류 트리: 오류율·Gini·cross-entropy · 트리 vs 선형 모형, 장단점 · 배깅: 평균은 분산을 줄인다, OOB 오차 · 랜덤포레스트: m ≈ √p로 트리 간 상관↓, Var = ρσ² + (1−ρ)σ²/B · 부스팅: 작은 트리·shrinkage λ·B·d · 변수 중요도·SHAP(예측 기여 ≠ 인과) · hyperplane, maximal margin classifier · support vector classifier: slack·budget C · feature expansion → kernel(예습), primal → dual 보충  
+주차 인덱스: [docs/week11_20261118/README.md](docs/week11_20261118/README.md)
+
+| 문서 | 파일 | tokens |
+|---|---|---|
+| 11차시 학습자료 (HTML 학습자료 변환본) | [study_guide_summary_part01.md](docs/week11_20261118/study_guide_summary_part01.md) | 11,647 |
+| 11차시 학습자료 (HTML 학습자료 변환본) | [study_guide_summary_part02.md](docs/week11_20261118/study_guide_summary_part02.md) | 11,871 |
+| 11차시 학습자료 (HTML 학습자료 변환본) | [study_guide_summary_part03.md](docs/week11_20261118/study_guide_summary_part03.md) | 11,736 |
+| 11차시 학습자료 (HTML 학습자료 변환본) | [study_guide_summary_part04.md](docs/week11_20261118/study_guide_summary_part04.md) | 1,964 |
+
+### 12차시 (2026-11-25) — SVM 2부(primal → dual, 내적만 필요한 이유, KKT, 커널 트릭, 다중클래스, hinge loss + ridge) · Ch10 딥러닝(신경망·CNN·RNN·SGD·double descent) · Dropout·입력 잡음 = ridge 증명
+
+키워드: MMC의 primal → Lagrangian → dual, 강쌍대성 · w = Σαᵢyᵢxᵢ, 해가 내적(Gram 행렬)에만 의존 · KKT 상보성: support vector만 αᵢ > 0 · 커널 트릭: 다항 커널(p=2, d=2 → 6차원), radial 커널(무한 차원, γ) · ROC·다중클래스(OVA vs OVO) · SVC = hinge loss + ridge penalty, 로지스틱과 비교 · 단층·다층 신경망, 활성함수(sigmoid → ReLU), MNIST 모수 수 · CNN(합성곱·풀링), 문서 분류(bag-of-words), RNN, 시계열(NYSE) · 경사하강·역전파·SGD, early stopping · Dropout = 데이터 가중 ridge, 입력 잡음 = ridge (증명) · Double descent, 최소 노름 해  
+주차 인덱스: [docs/week12_20261125/README.md](docs/week12_20261125/README.md)
+
+| 문서 | 파일 | tokens |
+|---|---|---|
+| 12차시 학습자료 (HTML 학습자료 변환본) | [study_guide_summary_part01.md](docs/week12_20261125/study_guide_summary_part01.md) | 9,597 |
+| 12차시 학습자료 (HTML 학습자료 변환본) | [study_guide_summary_part02.md](docs/week12_20261125/study_guide_summary_part02.md) | 11,775 |
+| 12차시 학습자료 (HTML 학습자료 변환본) | [study_guide_summary_part03.md](docs/week12_20261125/study_guide_summary_part03.md) | 11,320 |
+| 12차시 학습자료 (HTML 학습자료 변환본) | [study_guide_summary_part04.md](docs/week12_20261125/study_guide_summary_part04.md) | 11,252 |
+| 12차시 학습자료 (HTML 학습자료 변환본) | [study_guide_summary_part05.md](docs/week12_20261125/study_guide_summary_part05.md) | 10,541 |
+| 12차시 학습자료 (HTML 학습자료 변환본) | [study_guide_summary_part06.md](docs/week12_20261125/study_guide_summary_part06.md) | 3,985 |
+
+### 13차시 (2026-12-02) — Ch10 딥러닝 정리(신경망·CNN·RNN·역전파·정규화 요령·double descent) · Ch11 생존분석(중도절단, S(t)·h(t), Kaplan–Meier, log-rank, Cox PH, partial likelihood, C-index) · Ch13 다중검정(FWER·Bonferroni·Holm·FDR·BH·permutation)
+
+키워드: 신경망 = 선형결합 → 비선형 활성화, softmax·cross-entropy · CNN·RNN·단어 임베딩, RNN vs AR · 경사하강·역전파, 정규화 요령(dropout·증강·early stopping) · 언제 딥러닝을 쓰나(tabular·낮은 SNR), double descent · 중도절단(censoring) 종류, (Y, δ), 독립 중도절단 가정 · 생존함수 S(t)·위험함수 h(t) · Kaplan–Meier 추정량(risk set), log-rank 검정(Mantel–Haenszel) · LRT·Wald·Score 검정(log-rank = Cox의 score test) · Cox 비례위험 모형(semi-parametric), HR = e^β, partial likelihood · Cox 정규화(축소), C-index, immortal time bias · 다중검정: FWER, Bonferroni, Holm · FDR, Benjamini–Hochberg, permutation p-value, 재현성(RDR)  
+주차 인덱스: [docs/week13_20261202/README.md](docs/week13_20261202/README.md)
+
+| 문서 | 파일 | tokens |
+|---|---|---|
+| 13차시 학습자료 (HTML 학습자료 변환본) | [study_guide_summary_part01.md](docs/week13_20261202/study_guide_summary_part01.md) | 10,581 |
+| 13차시 학습자료 (HTML 학습자료 변환본) | [study_guide_summary_part02.md](docs/week13_20261202/study_guide_summary_part02.md) | 10,392 |
+| 13차시 학습자료 (HTML 학습자료 변환본) | [study_guide_summary_part03.md](docs/week13_20261202/study_guide_summary_part03.md) | 11,507 |
+| 13차시 학습자료 (HTML 학습자료 변환본) | [study_guide_summary_part04.md](docs/week13_20261202/study_guide_summary_part04.md) | 9,738 |
+| 13차시 학습자료 (HTML 학습자료 변환본) | [study_guide_summary_part05.md](docs/week13_20261202/study_guide_summary_part05.md) | 2,801 |
+| 13차시 학습자료 (HTML 학습자료 변환본) | [study_guide_summary_part06.md](docs/week13_20261202/study_guide_summary_part06.md) | 11,838 |
+| 13차시 학습자료 (HTML 학습자료 변환본) | [study_guide_summary_part07.md](docs/week13_20261202/study_guide_summary_part07.md) | 1,656 |
 
 ## 3. ChatGPT에 붙여 넣을 raw URL 규칙
 
