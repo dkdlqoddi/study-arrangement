@@ -1,7 +1,7 @@
 <!-- 자동 생성 파일: tools/convert_sources.py 가 원본에서 변환. 직접 수정하지 말고 원본/스크립트를 고치세요. -->
 # (지난 시험) 중간고사 프롬프트 북 (P0 세션 설정·유형별 템플릿·코드·AI 사용 리포트)
 
-> 원본: `tools/content/prompt_book.md` · 변환 방식: manual · 생성일: 2026-12-12
+> 원본: `tools/content/prompt_book.md` · 변환 방식: manual · 생성일: 2026-12-13
 > [주차 인덱스](../../INDEX.md) · [전체 인덱스](../../INDEX.md)
 
 ---

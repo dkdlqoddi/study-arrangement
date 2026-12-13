@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12",
+ "generated": "2026-12-13",
  "max_tokens": 12000,
  "scope": "public",
  "weeks": [
@@ -1093,8 +1093,8 @@
    "files": [
     {
      "path": "docs/compiled/final_predictions_part01.md",
-     "tokens": 9606,
-     "chars": 15242
+     "tokens": 9782,
+     "chars": 15508
     },
     {
      "path": "docs/compiled/final_predictions_part02.md",
@@ -1123,13 +1123,13 @@
     },
     {
      "path": "docs/compiled/final_predictions_part07.md",
-     "tokens": 3480,
-     "chars": 7860
+     "tokens": 7656,
+     "chars": 14870
     }
    ],
    "source": "tools/content/final_predictions.md",
    "method": "manual",
-   "note": "2026-12-16 기말고사 대비(형식 미정 — 면담 가능). 등급(A/B/C)별 예상 질문 45개와 각 질문의 답안 핵심·흔한 실수·근거 차시 §·면담 꼬리 질문·프롬프트 번호, 유형별 답안 틀, 4일 공부 순서, 자주 여는 URL. AI 정리본(교수님 말씀 아님).",
+   "note": "2026-12-16 기말고사 대비(형식 미정 — 면담 가능). 등급(A/B/C)별 예상 질문 45개와 각 질문의 답안 핵심·흔한 실수·근거 차시 §·면담 꼬리 질문·프롬프트 번호, 유형별 답안 틀, 4일 공부 순서, 자주 여는 URL, 그림·출력 읽기 점검표, A4 한 장 요약. AI 정리본(교수님 말씀 아님).",
    "stats": {},
    "public": true,
    "place": "front",
@@ -1146,13 +1146,13 @@
     },
     {
      "path": "docs/compiled/final_interview_part02.md",
-     "tokens": 5908,
-     "chars": 10692
+     "tokens": 7852,
+     "chars": 13638
     }
    ],
    "source": "tools/content/final_interview.md",
    "method": "manual",
-   "note": "면담형 기말 대비: 말하기 틀, 9~13차시 주제별 2~3분 설명 스크립트와 교수님이 이어 물을 꼬리 질문·답, 학기를 꿰는 질문, ChatGPT 면접관 연습 프롬프트, 자기 평가표. AI 정리본.",
+   "note": "면담형 기말 대비: 말하기 틀, 9~13차시 주제별 2~3분 설명 스크립트와 교수님이 이어 물을 꼬리 질문·답, 학기를 꿰는 질문, ChatGPT 면접관 연습 프롬프트, 자기 평가표, 조별 프로젝트 질문 틀, 칠판·종이 유도 연습. AI 정리본.",
    "stats": {},
    "public": true,
    "place": "front",
@@ -1160,22 +1160,27 @@
   },
   {
    "category": "compiled",
-   "title": "기말 프롬프트 북 (P0 세션 설정·템플릿·F1~F45·코드·면접관 모드·AI 사용 리포트)",
+   "title": "기말 프롬프트 북 (P0·템플릿·F1~F45·코드·면접관·AI 리포트·묶음 모드·당일 제한 조건)",
    "files": [
     {
      "path": "docs/compiled/final_prompt_book_part01.md",
-     "tokens": 6986,
-     "chars": 11518
+     "tokens": 7385,
+     "chars": 12148
     },
     {
      "path": "docs/compiled/final_prompt_book_part02.md",
-     "tokens": 7697,
-     "chars": 14408
+     "tokens": 11565,
+     "chars": 21190
+    },
+    {
+     "path": "docs/compiled/final_prompt_book_part03.md",
+     "tokens": 2922,
+     "chars": 4949
     }
    ],
    "source": "tools/content/final_prompt_book.md",
    "method": "manual",
-   "note": "AI 사용이 허용되면 그대로 붙여 넣는 프롬프트: 세션 설정 P0, 유형별 템플릿 P1~P9, 예상 질문별 한 줄 프롬프트 F1~F45, 스플라인·GAM·PCR/PLS·트리·RF·부스팅·SVM·생존분석·다중검정 코드 프롬프트(점검 항목 내장), AI 사용 리포트 템플릿, 문제 상황 대처, 전날·당일 점검표. AI 정리본.",
+   "note": "AI 사용이 허용되면 그대로 붙여 넣는 프롬프트: 세션 설정 P0, 유형별 템플릿 P1~P9, 예상 질문별 한 줄 프롬프트 F1~F45, 스플라인·GAM·PCR/PLS·트리·RF·부스팅·SVM·생존분석·다중검정 코드 프롬프트(점검 항목·R 실행 규칙 내장), AI 사용 리포트 템플릿, 문제 상황 대처, 전날·당일 점검표, 프롬프트 횟수 제한 때 쓰는 묶음 모드(PB0~PB4), 당일 제한 조건별 전환표, 업로드·오프라인 사용법. AI 정리본.",
    "stats": {},
    "public": true,
    "place": "front",
@@ -1187,13 +1192,13 @@
    "files": [
     {
      "path": "docs/compiled/final_rubric_part01.md",
-     "tokens": 9746,
-     "chars": 15281
+     "tokens": 9951,
+     "chars": 15593
     },
     {
      "path": "docs/compiled/final_rubric_part02.md",
-     "tokens": 3085,
-     "chars": 5364
+     "tokens": 3195,
+     "chars": 5559
     }
    ],
    "source": "tools/content/final_rubric.md",

@@ -511,6 +511,76 @@ def test_untouched_template_scores_zero(exam, tmp_path):
     assert all(eg.grade_item(it, ans[it["id"]])["score"] == 0 for it in data["items"])
 
 
+# ------------------------------------------------------------------ 당일 제한 조건 대비: 그림 읽기·A4 한 장·오프라인 묶음
+def test_figure_reading_refs_resolve():
+    """「기말 예상 질문」 13절 그림·출력 읽기 표의 근거 칸(N차시 §x.y · 10차시 「슬라이드 제목」)이 학습자료의 실제 제목을 가리킨다."""
+    sec = _read(EXAMS["final"]["pred"]).split("\n## 13.")[1].split("\n## 14.")[0]
+    rows = [ln for ln in sec.splitlines() if ln.startswith("| ") and not ln.startswith(("| 그림", "|---"))]
+    assert len(rows) >= 15
+    bad = []
+    for ln in rows:
+        refs = _section_refs(ln.rstrip(" |").rsplit("|", 1)[-1])
+        assert refs, ln
+        bad += [(w, s) for w, k, s in refs if not _heading_exists(w, s, k)]
+    assert not bad, bad
+
+
+def test_a4_summary_and_offline_bundles():
+    import make_offline as mo
+    a4 = mo.a4_markdown()
+    assert a4.startswith("## 14.") and "### 공식" in a4 and cs.tokens(a4) <= 4000  # 인쇄하면 A4 한 장
+    if not MANIFEST.exists():
+        pytest.skip("docs/manifest.json 없음")
+    files = mo.build()
+    assert list(files) == [b[0] for b in mo.BUNDLES]
+    for name, text in files.items():
+        p = ROOT / "offline" / name
+        assert p.exists() and _read(p) == text, f"{name}: 묶음이 docs/ 와 다르다 — python3 tools/make_offline.py"
+        assert "private/" not in text and cs.scrub_pii(text) == text, name
+        assert not re.search(r"\]\((?!https?://|mailto:|#)[^)\s]+\)", text), f"{name}: 상대 링크가 남아 있다"
+    assert "**F45 [" in files["01_final_exam_docs.md"] and "### 13.1" in files["04_week13.md"]
+
+
+# ------------------------------------------------------------------ 묶음 모드(프롬프트 입력 횟수 제한 대비)·실행 규칙
+def test_prompt_book_batch_mode_and_run_guard():
+    text = _read(EXAMS["final"]["prompts"])
+    p0 = re.findall(r"```\n(.*?)```", text, flags=re.S)[0]
+    assert "미실행" in p0 and "## [정리] 요약표" in p0 and "## 문항 n · F번호" in p0  # P0 규칙 4(g)·7
+    for label in ("**PB0 ", "**PB1 ", "**PB2 ", "**PB3 ", "**PB4 "):
+        assert label in text, label
+    pb0 = eg.batch_template()
+    assert cs.RAW_BASE + "llms.txt" in pb0 and "## [정리] 요약표" in pb0 and "미실행" in pb0
+    assert len(eg.BATCH_PLACEHOLDER.findall(pb0)) >= 2
+    # 3절 R 코드 프롬프트(P6-1~P6-7)마다 첫 줄에 실행 규칙: ChatGPT는 R을 실행하지 못하니 결과 숫자를 지어내지 말 것
+    sec3 = text.split("\n## 3.")[1].split("\n## 4.")[0]
+    blocks = re.findall(r"^#### (P6-\d).*?\n```\n(.*?)```", sec3, flags=re.S | re.M)
+    assert len(blocks) == 7 and all(b.startswith("[실행 규칙]") for _, b in blocks), [n for n, _ in blocks]
+
+
+def test_batch_prompt_fills_prediction_questions():
+    stems = eg.prediction_stems()
+    assert len(stems) == EXAMS["final"]["n"]
+    out = eg.batch_prompt(["F13", "F38"])
+    assert f"1. (F13) {stems['F13']}" in out and f"2. (F38) {stems['F38']}" in out
+    assert not eg.BATCH_PLACEHOLDER.search(out) and "## [정리] 요약표" in out
+    assert "(F13)" not in eg.batch_prompt(["F13"], hint=False)
+    with pytest.raises(KeyError):
+        eg.batch_prompt(["F99"])
+
+
+def test_parse_answers_batch_output(tmp_path):
+    """묶음 모드 출력: '## 문항 n · F번호 — 제목' 블록만 그 문항의 답이고, [정리] 절과 F 번호 없는 문항은 어느 답에도 들어가지 않는다."""
+    key38 = _answer_key("final", "F38")
+    f = tmp_path / "batch.md"
+    f.write_text("## [정리] 요약표\n| 문항 | F번호 | 결론 한 줄 |\n|---|---|---|\n| 1 | F38 | risk set 곱 |\n\n"
+                 f"### 문항 1 · F38 — Kaplan–Meier\n{key38}\n\n## 문항 2 · F없음 — 처음 보는 문제\nGini 엔트로피\n\n"
+                 "## **문항 3 · F13 — 평활 스플라인**\n벌점\n\n## [정리] 남은 일\nGreenwood 확인\n", encoding="utf-8")
+    ans = eg.parse_answers(f)
+    assert set(ans) == {"F38", "F13"} and ans["F38"] == key38 and ans["F13"] == "벌점"
+    item = next(it for it in _eval("final")["items"] if it["id"] == "F38")
+    assert eg.grade_item(item, ans["F38"])["coverage"] == 1.0
+
+
 @exam_names
 def test_hub_routing_terms_present(exam, hub):
     res = eg.routing_check(_eval(exam), eg.hub_bundle_text())

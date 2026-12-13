@@ -1,6 +1,6 @@
 # 보건학을 위한 기계학습 (서울대 보건대학원 2026-2) — 학습 문서 허브 (llms.txt)
 
-> 이 파일 하나만 알려 주면 AI 어시스턴트가 질문에 맞는 문서를 스스로 찾아 읽을 수 있게 만든 안내서입니다. 생성 2026-12-12 · 저장소 https://github.com/dkdlqoddi/study-arrangement · 모든 문서는 Markdown, 파일당 12,000 tokens 이하 · 모든 URL은 `https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/` 로 시작합니다.
+> 이 파일 하나만 알려 주면 AI 어시스턴트가 질문에 맞는 문서를 스스로 찾아 읽을 수 있게 만든 안내서입니다. 생성 2026-12-13 · 저장소 https://github.com/dkdlqoddi/study-arrangement · 모든 문서는 Markdown, 파일당 12,000 tokens 이하 · 모든 URL은 `https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/` 로 시작합니다.
 
 ## 0. AI 어시스턴트 사용 규칙
 
@@ -17,9 +17,9 @@
 - 시험: 범위(추정) 중간고사 이후 9~13차시(누적 여부·장소는 ETL) · **형식 미정** — 교수님이 면담(구술)으로 대신할지 고심(9차시 녹음 00:59 "면담으로 시험을 대신할까?", 01:09 "면담이 가장 정확한 평가 방식이 아닐까", 확정 아님) · AI 허용 여부 미정(중간고사는 허용 + AI 사용 리포트, AI가 잘 푸는 문제는 뺐다고 함) · 12/9(수) 조별 프로젝트 발표 다음 주 · 원문 9차시 요약본 §1·§5.1, 13차시 마지막 공지
 
 - 먼저 열 문서:
-  - **기말 예상 질문 Top 45 (9~13차시 · 답안 핵심·면담 꼬리 질문·근거·프롬프트)** — (1/7) §0–2 시험 정보와 형식별 …·학기를 꿰는 질문·차원축소 F1–F9 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_predictions_part01.md · (2/7) §3–4 비선형 모형·환경보건 응용 F10–F17 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_predictions_part02.md · (3/7) §5 트리와 앙상블 F18–F24 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_predictions_part03.md · (4/7) §6 서포트 벡터 머신 F25–F30 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_predictions_part04.md · (5/7) §7 딥러닝 F31–F35 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_predictions_part05.md · (6/7) §8–9 생존분석·다중검정 F36–F45 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_predictions_part06.md · (7/7) §10–12 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_predictions_part07.md
-  - **기말 면담(구술) 대비 — 주제별 2분 설명·꼬리 질문·연습법** — (1/2) §0–3 면담 대비 원칙·학기를 꿰는 설명·차원축소·비선형 모형…·트리·앙상블·서포트 … I1–I14 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_interview_part01.md · (2/2) §4–7 딥러닝·생존분석·다중…·함께 볼 질문 모음·ChatGPT를 면접…·자기 평가표 I15–I21 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_interview_part02.md
-  - **기말 프롬프트 북 (P0 세션 설정·템플릿·F1~F45·코드·면접관 모드·AI 사용 리포트)** — (1/2) §0–2 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_prompt_book_part01.md · (2/2) §3–6 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_prompt_book_part02.md
+  - **기말 예상 질문 Top 45 (9~13차시 · 답안 핵심·면담 꼬리 질문·근거·프롬프트)** — (1/7) §0–2 시험 정보와 형식별 …·학기를 꿰는 질문·차원축소 F1–F9 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_predictions_part01.md · (2/7) §3–4 비선형 모형·환경보건 응용 F10–F17 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_predictions_part02.md · (3/7) §5 트리와 앙상블 F18–F24 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_predictions_part03.md · (4/7) §6 서포트 벡터 머신 F25–F30 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_predictions_part04.md · (5/7) §7 딥러닝 F31–F35 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_predictions_part05.md · (6/7) §8–9 생존분석·다중검정 F36–F45 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_predictions_part06.md · (7/7) §10–14 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_predictions_part07.md
+  - **기말 면담(구술) 대비 — 주제별 2분 설명·꼬리 질문·연습법** — (1/2) §0–3 면담 대비 원칙·학기를 꿰는 설명·차원축소·비선형 모형…·트리·앙상블·서포트 … I1–I14 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_interview_part01.md · (2/2) §4–9 딥러닝·생존분석·다중…·함께 볼 질문 모음·ChatGPT를 면접…·자기 평가표·조별 프로젝트 질문 …·칠판·종이 유도 연습 I15–I21 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_interview_part02.md
+  - **기말 프롬프트 북 (P0·템플릿·F1~F45·코드·면접관·AI 리포트·묶음 모드·당일 제한 조건)** — (1/3) §0–2 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_prompt_book_part01.md · (2/3) §3–7 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_prompt_book_part02.md · (3/3) §8–9 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_prompt_book_part03.md
   - **기말 채점표와 모의고사 (서술 10점·면담 평가·모의고사 A/B·모의 면담 C)** — (1/2) §1–6 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_rubric_part01.md · (2/2) §7–10 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_rubric_part02.md
 - 바로 열 요약본 파트: 9차시 §3 요약표·§5 강조·평가 발언 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week09_20261104/study_guide_summary_part02.md · 13차시 강조 Top 14·던진 질문·계산 연습 1–18 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week13_20261202/study_guide_summary_part04.md · 12차시 §4-1~4-4 요약·강조·서술형 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week12_20261125/study_guide_summary_part05.md · 11차시 §3.1~3.4 공식·헷갈리는 포인트 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week11_20261118/study_guide_summary_part03.md
 
@@ -49,7 +49,7 @@
 
 - **기말 예상 질문 Top 45 (9~13차시 · 답안 핵심·면담 꼬리 질문·근거·프롬프트)** (7부) — 파트별 URL은 맨 위 「★ 시험 모드」 절
 - **기말 면담(구술) 대비 — 주제별 2분 설명·꼬리 질문·연습법** (2부) — 파트별 URL은 맨 위 「★ 시험 모드」 절
-- **기말 프롬프트 북 (P0 세션 설정·템플릿·F1~F45·코드·면접관 모드·AI 사용 리포트)** (2부) — 파트별 URL은 맨 위 「★ 시험 모드」 절
+- **기말 프롬프트 북 (P0·템플릿·F1~F45·코드·면접관·AI 리포트·묶음 모드·당일 제한 조건)** (3부) — 파트별 URL은 맨 위 「★ 시험 모드」 절
 - **기말 채점표와 모의고사 (서술 10점·면담 평가·모의고사 A/B·모의 면담 C)** (2부) — 파트별 URL은 맨 위 「★ 시험 모드」 절
 - **전 차시 강의 개요 모음** — 각 차시 학습자료의 '강의 개요' 절만 모았습니다. 학기 흐름을 한눈에 볼 때.
   - (1/2) 1·2·3·4·5·6·7차시 → https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/overviews_part01.md
@@ -93,21 +93,21 @@
 
 > 중간고사 범위(1~8차시)는 제목만 둡니다. 키워드와 파트별 절 제목·raw URL은 보조 색인 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/llms-midterm.txt 에 있습니다. 그 뒤 차시는 아래에 파트별 절 제목까지 있습니다.
 
-### 1차시 (2026-09-02) — 과목 소개 · Chap1 Introduction · Chap2 …
+### 1차시 (2026-09-02) — 과목 소개 · Chap1 Introduction …
 
-### 2차시 (2026-09-09) — Chap2 Part I 복습(f 추정, parametric/no…
+### 2차시 (2026-09-09) — Chap2 Part I 복습(f 추정, param…
 
-### 3차시 (2026-09-16) — Chap2 Part II 마무리 · Double descent …
+### 3차시 (2026-09-16) — Chap2 Part II 마무리 · Double …
 
-### 4차시 (2026-09-23) — 로지스틱 회귀 심화(우도·경사법·Newton–Raphson·od…
+### 4차시 (2026-09-23) — 로지스틱 회귀 심화(우도·경사법·Newton–Ra…
 
-### 5차시 (2026-09-30) — 판별분석(LDA, p=1 → p>1) · 다변량 정규분포 · N…
+### 5차시 (2026-09-30) — 판별분석(LDA, p=1 → p>1) · 다변량 …
 
-### 6차시 (2026-10-07) — 분류기 성능 심화(c-통계량=AUC 증명·discriminati…
+### 6차시 (2026-10-07) — 분류기 성능 심화(c-통계량=AUC 증명·disc…
 
-### 7차시 (2026-10-14) — Cross-Validation 완결(k-fold·LOOCV 지름…
+### 7차시 (2026-10-14) — Cross-Validation 완결(k-fold·…
 
-### 8차시 (2026-10-21) — AIC·BIC 유도(KL 발산·Laplace 근사) · 능형회귀…
+### 8차시 (2026-10-21) — AIC·BIC 유도(KL 발산·Laplace 근사…
 
 ### 9차시 (2026-11-04) — 6.3 차원축소(PCA·PCR·PLS)와 6장 정리 · Ch7 Moving Beyond Linearity 도입(다항회귀 → 구간 다항식 → 스플라인 → 평활 스플라인) · 기말 형식(면담) 고심 발언
 
@@ -127,54 +127,54 @@
 키워드: 기저함수 확장: 다항회귀(전역)·계단함수 · 구간 다항식·3차 스플라인(K+4)·절단 거듭제곱 기저·자연 스플라인 · R bs()·ns(), knot 배치와 자유도 · 평활 스플라인: 벌점 λ∫g''², 유효자유도 tr(S_λ), LOOCV 지름길 · 국소회귀(loess) · GAM: 가법 구조·backfitting·로지스틱 GAM · BKMR: 혼합 노출, 가우시안 커널, KMR = 혼합모형, spike-and-slab·계층적 변수선택(PIP) · DLM/DLNM: 지연효과, cross-basis, 노출-지연-반응 곡면 · mgcv: s()·te(), k 점검(gam.check), 포아송·음이항, AIC 선택 · 트리: 재귀적 이진 분할, 비용-복잡도 가지치기, Gini·교차엔트로피 · 배깅·OOB·랜덤포레스트·부스팅·변수 중요도 · 정형(tabular) 데이터에서 트리 앙상블 vs 딥러닝(TabPFN)
 
 - (1/5) https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week10_20261111/study_guide_summary_part01.md
-  절: 수업 진행 (기록 기준) · 한눈에 보기: 오늘 배운 것들의 연결 · Ch7. Moving Beyond Line… · 선형 가정이 충분하지 않을 때의 다섯 가지… · 다항회귀 · 다항 로지스틱 회귀와 주의점 · 계단함수 · 구간별 다항식 · 3차 스플라인과 절단 거듭제곱 기저 · 자연 3차 스플라인 · R로 스플라인 적합하기: bs()와 ns() · Knot 배치와 자유도: 14차 다항식 v… · 평활 스플라인: 목적함수 · λ 고르기: df 지정 또는 LOOCV 공식 · 국소회귀
+  절: 수업 진행 (기록 기준) · 한눈에 보기: 오늘 배운 것들의 연결 · Ch7. Moving Beyond … · 선형 가정이 충분하지 않을 때의 다… · 다항회귀 · 다항 로지스틱 회귀와 주의점 · 계단함수 · 구간별 다항식 · 3차 스플라인과 절단 거듭제곱 기저 · 자연 3차 스플라인 · R로 스플라인 적합하기: bs()와… · Knot 배치와 자유도: 14차 다… · 평활 스플라인: 목적함수 · λ 고르기: df 지정 또는 LOO… · 국소회귀
 
 - (2/5) https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week10_20261111/study_guide_summary_part02.md
-  절: 일반화 가법모형 (GAM) · GAM 세부사항: 적합과 비교 · 분류를 위한 GAM (로지스틱 GAM) · Bayesian Kernel Machine… · 왜 다중 노출을 걱정하는가? · 다중 노출 분석의 대표 방법들 · BKMR에 대한 연구자들의 평가 요약 · 핵심 논문 · 커널 머신 회귀(KMR) 개요 · KMR의 모형 틀 · 왜 커널 표현인가: 기저함수 대신 커널 · 가우시안 커널 · 가우시안 커널의 의미와 · 커널의 예 · KMR은 결국 혼합모형이다 · BKMR: 반모수적 방법 · BKMR의 두 가지 변수선택 · Component-wise 변수선택: sp… · 계층적 변수선택 · BKMR 전체 명세 · bkmr 패키지 · BKMR R 코드 (웹 튜토리얼) · 모형 적합과 MCMC 수렴 확인 · 단변량 노출-반응 곡선 · 이변량 노출-반응 곡면 · 다른 노출의 분위수별 곡선 · 혼합물 전체 효과 · 변분 근사를 이용한 빠른 BKMR · vbayesGP 패키지와 논문 · 계산 시간 비교
+  절: 일반화 가법모형 (GAM) · GAM 세부사항: 적합과 비교 · 분류를 위한 GAM (로지스틱 GA… · Bayesian Kernel Mac… · 왜 다중 노출을 걱정하는가? · 다중 노출 분석의 대표 방법들 · BKMR에 대한 연구자들의 평가 요약 · 핵심 논문 · 커널 머신 회귀(KMR) 개요 · KMR의 모형 틀 · 왜 커널 표현인가: 기저함수 대신 … · 가우시안 커널 · 가우시안 커널의 의미와 · 커널의 예 · KMR은 결국 혼합모형이다 · BKMR: 반모수적 방법 · BKMR의 두 가지 변수선택 · Component-wise 변수선택… · 계층적 변수선택 · BKMR 전체 명세 · bkmr 패키지 · BKMR R 코드 (웹 튜토리얼) · 모형 적합과 MCMC 수렴 확인 · 단변량 노출-반응 곡선 · 이변량 노출-반응 곡면 · 다른 노출의 분위수별 곡선 · 혼합물 전체 효과 · 변분 근사를 이용한 빠른 BKMR · vbayesGP 패키지와 논문 · 계산 시간 비교
 
 - (3/5) https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week10_20261111/study_guide_summary_part03.md
-  절: vbayesGP R 코드 · Distributed Lag Linear … · 노출-반응 관계는 비선형이다 · 왜 지연효과(lag)를 보는가 · 단일 노출 사건: 전향적 관점 · 여러 노출 사건: 후향적 관점 · 분포지연모형(DLM)의 기원과 목적 · 두 성분의 결합 = DLNM · 노출-지연-반응 곡면과 세 가지 요약 · Cross-basis 함수 · crosspred(): 예측과 해석 · 지연-반응 함수 비교: 제약 없는 DLM … · DLNM으로 확장: crossbasis()… · 모형 적합과 3차원 노출-지연-반응 그림 · 곡면 자르기: lag별·기온별 단면 · GAM in practice: the mg… · GAM: 선형회귀 적합 vs 가법모형 적합 · GAM의 기저 표현과 벌점 가능도 · mgcv 기본: s()로 평활하기 · 결과변수 분포에 따른 GAM: poisso… · s() 함수의 인자: x, bs, k · k 지정의 효과 · 평활함수(기저) 종류 비교 · 상호작용 평활: s(x1, x2) vs te · s() vs te() 비교표 · 상호작용 평활 결과 비교 (등고선) · AIC로 최종 모형 선택 · 예제 데이터: 시카고 · Step 1: Y 분포 확인 · Step 2: 관계 탐색 · Step 2: 포아송 모형 적합과 gam.… · Step 2: 기저 차원(k) 점검 읽는 법 · Step 3: k = 200으로 늘리기 · Step 3: k를 늘린 뒤의 점검 결과 · Step 3: 부분잔차 그림 · Step 3: 모든 변수에 평활항 적용 · Step 3: 평활항 그림 해석 · 변수 간 관계 탐색: 이상값의 정체 · Step 3: s(o3median, tmp… · Step 3: 상호작용 후에도 남은 이상값
+  절: vbayesGP R 코드 · Distributed Lag Lin… · 노출-반응 관계는 비선형이다 · 왜 지연효과(lag)를 보는가 · 단일 노출 사건: 전향적 관점 · 여러 노출 사건: 후향적 관점 · 분포지연모형(DLM)의 기원과 목적 · 두 성분의 결합 = DLNM · 노출-지연-반응 곡면과 세 가지 요약 · Cross-basis 함수 · crosspred(): 예측과 해석 · 지연-반응 함수 비교: 제약 없는 … · DLNM으로 확장: crossbas… · 모형 적합과 3차원 노출-지연-반응… · 곡면 자르기: lag별·기온별 단면 · GAM in practice: th… · GAM: 선형회귀 적합 vs 가법모… · GAM의 기저 표현과 벌점 가능도 · mgcv 기본: s()로 평활하기 · 결과변수 분포에 따른 GAM: po… · s() 함수의 인자: x, bs, k · k 지정의 효과 · 평활함수(기저) 종류 비교 · 상호작용 평활: s(x1, x2) … · s() vs te() 비교표 · 상호작용 평활 결과 비교 (등고선) · AIC로 최종 모형 선택 · 예제 데이터: 시카고 · Step 1: Y 분포 확인 · Step 2: 관계 탐색 · Step 2: 포아송 모형 적합과 … · Step 2: 기저 차원(k) 점검… · Step 3: k = 200으로 늘… · Step 3: k를 늘린 뒤의 점검… · Step 3: 부분잔차 그림 · Step 3: 모든 변수에 평활항 … · Step 3: 평활항 그림 해석 · 변수 간 관계 탐색: 이상값의 정체 · Step 3: s(o3median,… · Step 3: 상호작용 후에도 남은…
 
 - (4/5) https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week10_20261111/study_guide_summary_part04.md
-  절: Step 3: te(o3median, tm… · Step 3: 여전히 이상값 → 음이항으로 · Step 3: 음이항 모형 · Step 3: 음이항에서도 남는 이상값 →… · Step 4: AIC로 모형 선택 · Step 5: 선택된 모형 살펴보기 · Step 6: 모형 탐색 (계수, 공분산,… · Ch8. Tree-Based Methods · Tree-based Methods: 설명변… · Pros and Cons: 해석은 쉽지만 … · 결정 트리 기초: 야구 선수 연봉 트리 · Correspondence: 잎 = 공간의… · 결과 해석 · 트리 만드는 과정 · 목표: RSS를 최소화하는 상자(box) … · 재귀적 이진 분할: 하향식·탐욕적 · 분할 기준: 변수와 cut point 고르기 · 분할 그림 4종 · 가지치기가 필요한 이유 · 비용-복잡도 가지치기 · 최적 부분 트리 고르기 · 요약: 트리 알고리즘 · 분류 트리 · 분류 트리의 분할 기준: 분류 오류율 · 지니 지수와 교차엔트로피 · Heart 데이터: 분류 트리 예 · 트리 vs 선형모형
+  절: Step 3: te(o3median… · Step 3: 여전히 이상값 → 음… · Step 3: 음이항 모형 · Step 3: 음이항에서도 남는 이… · Step 4: AIC로 모형 선택 · Step 5: 선택된 모형 살펴보기 · Step 6: 모형 탐색 (계수, … · Ch8. Tree-Based Met… · Tree-based Methods:… · Pros and Cons: 해석은 … · 결정 트리 기초: 야구 선수 연봉 … · Correspondence: 잎 =… · 결과 해석 · 트리 만드는 과정 · 목표: RSS를 최소화하는 상자(b… · 재귀적 이진 분할: 하향식·탐욕적 · 분할 기준: 변수와 cut poin… · 분할 그림 4종 · 가지치기가 필요한 이유 · 비용-복잡도 가지치기 · 최적 부분 트리 고르기 · 요약: 트리 알고리즘 · 분류 트리 · 분류 트리의 분할 기준: 분류 오류율 · 지니 지수와 교차엔트로피 · Heart 데이터: 분류 트리 예 · 트리 vs 선형모형
 
 - (5/5) https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week10_20261111/study_guide_summary_part05.md
-  절: 트리의 장점과 단점 · 배깅 (Bagging = Bootstrap… · Heart 데이터 배깅: 트리 수에 따른 … · OOB 오차 추정 · 랜덤포레스트 · 결과: 유전자 발현 데이터 · 부스팅 · 회귀 트리를 위한 부스팅 알고리즘 · 부스팅의 아이디어: 천천히 배우기 · 부스팅의 튜닝 모수 세 가지 · 변수 중요도 · 시험 대비 종합 · 핵심 공식 모음 · 종합 예상 문제 · 용어집
+  절: 트리의 장점과 단점 · 배깅 (Bagging = Boots… · Heart 데이터 배깅: 트리 수에… · OOB 오차 추정 · 랜덤포레스트 · 결과: 유전자 발현 데이터 · 부스팅 · 회귀 트리를 위한 부스팅 알고리즘 · 부스팅의 아이디어: 천천히 배우기 · 부스팅의 튜닝 모수 세 가지 · 변수 중요도 · 시험 대비 종합 · 핵심 공식 모음 · 종합 예상 문제 · 용어집
 
 ### 11차시 (2026-11-18) — Ch8 트리 기반 방법(회귀·분류 트리, 가지치기, 배깅·OOB, 랜덤포레스트, 부스팅, 변수 중요도·XAI) · Ch9 SVM 1부(초평면, maximal margin, support vector classifier, feature expansion)
 
 키워드: 목적함수(loss + penalty) vs 알고리즘 구분 · 회귀 트리: RSS 최소화 박스, recursive binary splitting(top-down·greedy) · cost complexity pruning RSS + α|T|, α는 CV · 분류 트리: 오류율·Gini·cross-entropy · 트리 vs 선형 모형, 장단점 · 배깅: 평균은 분산을 줄인다, OOB 오차 · 랜덤포레스트: m ≈ √p로 트리 간 상관↓, Var = ρσ² + (1−ρ)σ²/B · 부스팅: 작은 트리·shrinkage λ·B·d · 변수 중요도·SHAP(예측 기여 ≠ 인과) · hyperplane, maximal margin classifier · support vector classifier: slack·budget C · feature expansion → kernel(예습), primal → dual 보충
 
 - (1/4) https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week11_20261118/study_guide_summary_part01.md
-  절: 0.2 오늘 강의 큰 그림 · 트리 기반 방법 Tree-based Met… · 1.1 트리 기반 방법이란? — 장점과 한계 · 1.2 회귀 트리의 기본 — 야구 연봉 예제 · 1.3 트리 만들기 — 목적함수와 재귀적 … · (1) 무엇을 최소화하는가 — 목적함수 · (2) 어떻게 푸는가 — recursive… · 1.4 가지치기 — cost complex… · 1.5 분류 트리 — 오류율, Gini, … · 1.6 트리 vs 선형 모형 · 1.7 Decision tree 정리 — … · 1.8 Bagging · 왜 필요한가 — 트리의 높은 variance · 핵심 아이디어 — 평균은 분산을 줄인다 · 1.9 Out-of-bag (OOB) 오차… · 1.10 Random forest — 트리… · Bagging의 아쉬움 — 트리들이 서로 … · 해결 — 분할마다 변수 일부만 후보로
+  절: 0.2 오늘 강의 큰 그림 · 트리 기반 방법 Tree-based… · 1.1 트리 기반 방법이란? — 장… · 1.2 회귀 트리의 기본 — 야구 … · 1.3 트리 만들기 — 목적함수와 … · (1) 무엇을 최소화하는가 — 목적… · (2) 어떻게 푸는가 — recur… · 1.4 가지치기 — cost com… · 1.5 분류 트리 — 오류율, Gi… · 1.6 트리 vs 선형 모형 · 1.7 Decision tree 정… · 1.8 Bagging · 왜 필요한가 — 트리의 높은 var… · 핵심 아이디어 — 평균은 분산을 줄… · 1.9 Out-of-bag (OOB… · 1.10 Random forest … · Bagging의 아쉬움 — 트리들이… · 해결 — 분할마다 변수 일부만 후보로
 
 - (2/4) https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week11_20261118/study_guide_summary_part02.md
-  절: 1.11 Boosting — 작은 트리로 … · 1.12 변수 중요도와 설명가능성(XAI) · 1.13 Ch8 요약 — 결국 "튜닝의 싸… · 서포트 벡터 머신 Support Vecto… · 2.0 SVM 들어가며 — 큰 흐름 · 2.1 Hyperplane과 separat… · 2.2 Maximal margin clas… · 2.3 분리 불가능하거나 noisy한 데이터 · 2.4 Support vector clas… · 2.5 선형 경계의 한계 → feature… · 2.6 Inner product와 kern… · 2.7 예제 — 시뮬레이션 데이터와 Hea…
+  절: 1.11 Boosting — 작은 … · 1.12 변수 중요도와 설명가능성(… · 1.13 Ch8 요약 — 결국 "튜… · 서포트 벡터 머신 Support V… · 2.0 SVM 들어가며 — 큰 흐름 · 2.1 Hyperplane과 sep… · 2.2 Maximal margin … · 2.3 분리 불가능하거나 noisy… · 2.4 Support vector … · 2.5 선형 경계의 한계 → fea… · 2.6 Inner product와 … · 2.7 예제 — 시뮬레이션 데이터와…
 
 - (3/4) https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week11_20261118/study_guide_summary_part03.md
-  절: 2.8 클래스가 3개 이상일 때 — OVA… · 2.9 SVM vs 로지스틱 회귀 — hi… · 2.10 보충 자료 — 왜 maximal … · 정리 · 비교 · 셀프 테스트 · 3.1 핵심 공식 한 장 정리 · 3.2 한눈에 비교 · 트리 앙상블 · SVM 계열 · 3.3 튜닝 파라미터와 R 함수 · 3.4 헷갈리기 쉬운 포인트 TOP 15
+  절: 2.8 클래스가 3개 이상일 때 —… · 2.9 SVM vs 로지스틱 회귀 … · 2.10 보충 자료 — 왜 maxi… · 정리 · 비교 · 셀프 테스트 · 3.1 핵심 공식 한 장 정리 · 3.2 한눈에 비교 · 트리 앙상블 · SVM 계열 · 3.3 튜닝 파라미터와 R 함수 · 3.4 헷갈리기 쉬운 포인트 TOP…
 
 - (4/4) https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week11_20261118/study_guide_summary_part04.md
-  절: 3.5 셀프 테스트 · A. O / X (개념 확인) · B. 계산 문제 · C. 서술형 · D. 교수님이 수업 중 던진 질문 · 판서 모아보기 · 녹음 타임라인 · A. 판서(노트사진) ①–⑩ 모아보기 · B. 강의 녹음 타임라인 · 녹음1 · 18:36 시작 · 약 55분 · 녹음2 · 19:41 시작 · 약 52분 · 녹음3 · 20:44 시작 · 약 37분
+  절: 3.5 셀프 테스트 · A. O / X (개념 확인) · B. 계산 문제 · C. 서술형 · D. 교수님이 수업 중 던진 질문 · 판서 모아보기 · 녹음 타임라인 · A. 판서(노트사진) ①–⑩ 모아보기 · B. 강의 녹음 타임라인 · 녹음1 · 18:36 시작 · 약 … · 녹음2 · 19:41 시작 · 약 … · 녹음3 · 20:44 시작 · 약 …
 
 ### 12차시 (2026-11-25) — SVM 2부(primal → dual, 내적만 필요한 이유, KKT, 커널 트릭, 다중클래스, hinge loss + ridge) · Ch10 딥러닝(신경망·CNN·RNN·SGD·double descent) · Dropout·입력 잡음 = ridge 증명
 
 키워드: MMC의 primal → Lagrangian → dual, 강쌍대성 · w = Σαᵢyᵢxᵢ, 해가 내적(Gram 행렬)에만 의존 · KKT 상보성: support vector만 αᵢ > 0 · 커널 트릭: 다항 커널(p=2, d=2 → 6차원), radial 커널(무한 차원, γ) · ROC·다중클래스(OVA vs OVO) · SVC = hinge loss + ridge penalty, 로지스틱과 비교 · 단층·다층 신경망, 활성함수(sigmoid → ReLU), MNIST 모수 수 · CNN(합성곱·풀링), 문서 분류(bag-of-words), RNN, 시계열(NYSE) · 경사하강·역전파·SGD, early stopping · Dropout = 데이터 가중 ridge, 입력 잡음 = ridge (증명) · Double descent, 최소 노름 해
 
 - (1/6) https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week12_20261125/study_guide_summary_part01.md
-  절: 사용법과 오늘 수업의 큰 그림 · 0-1. 강의 흐름 (녹음 타임라인) · Part 1. Support Vector … · 1-1. 복습: 초평면 → Maximal … · 1-2. Maximal Margin Cla…
+  절: 사용법과 오늘 수업의 큰 그림 · 0-1. 강의 흐름 (녹음 타임라인) · Part 1. Support Vec… · 1-1. 복습: 초평면 → Maxi… · 1-2. Maximal Margin…
 
 - (2/6) https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week12_20261125/study_guide_summary_part02.md
-  절: 1-3. 커널 트릭: 고차원으로 “보낸 척… · 1-4. 실제 데이터, 다중클래스, 그리고… · Part 2. Deep Learning · 2-1. 딥러닝 개요 · 2-2. Single Layer Neura…
+  절: 1-3. 커널 트릭: 고차원으로 “… · 1-4. 실제 데이터, 다중클래스,… · Part 2. Deep Learni… · 2-1. 딥러닝 개요 · 2-2. Single Layer N…
 
 - (3/6) https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week12_20261125/study_guide_summary_part03.md
-  절: 2-3. Multilayer Neural … · 2-4. Convolutional Neur… · 2-5. 문서 분류: IMDB 리뷰와 Ba… · 2-6. Recurrent Neural N…
+  절: 2-3. Multilayer Neu… · 2-4. Convolutional … · 2-5. 문서 분류: IMDB 리뷰… · 2-6. Recurrent Neur…
 
 - (4/6) https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week12_20261125/study_guide_summary_part04.md
-  절: 2-7. 시계열 예측: NYSE 데이터, … · 2-8. RNN 요약과 “언제 딥러닝을 쓰… · 2-9. 신경망 적합하기: 경사하강법, 역… · 2-10. Dropout과 데이터 증강 =… · 2-11. Double Descent: 과… · Part 3. 증명 — Dropout과 I… · 3-1. Dropout as a Ridge…
+  절: 2-7. 시계열 예측: NYSE 데… · 2-8. RNN 요약과 “언제 딥러… · 2-9. 신경망 적합하기: 경사하강… · 2-10. Dropout과 데이터 … · 2-11. Double Descen… · Part 3. 증명 — Dropou… · 3-1. Dropout as a R…
 
 - (5/6) https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week12_20261125/study_guide_summary_part05.md
-  절: 3-2. Input Noise as a R… · 3-3. 한눈에 비교 & 확인 문제 · Part 4. 시험 대비 · 4-1. 한 장 요약 노트 · 4-2. 교수님이 강조한 것 (녹음 근거) · 4-3. 서술형 예상문제 (모범답안 포함) · 4-4. 계산 문제
+  절: 3-2. Input Noise as… · 3-3. 한눈에 비교 & 확인 문제 · Part 4. 시험 대비 · 4-1. 한 장 요약 노트 · 4-2. 교수님이 강조한 것 (녹음… · 4-3. 서술형 예상문제 (모범답안… · 4-4. 계산 문제
 
 - (6/6) https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week12_20261125/study_guide_summary_part06.md
   절: 4-5. 객관식 퀴즈 · 4-6. 플래시카드
@@ -184,16 +184,16 @@
 키워드: 신경망 = 선형결합 → 비선형 활성화, softmax·cross-entropy · CNN·RNN·단어 임베딩, RNN vs AR · 경사하강·역전파, 정규화 요령(dropout·증강·early stopping) · 언제 딥러닝을 쓰나(tabular·낮은 SNR), double descent · 중도절단(censoring) 종류, (Y, δ), 독립 중도절단 가정 · 생존함수 S(t)·위험함수 h(t) · Kaplan–Meier 추정량(risk set), log-rank 검정(Mantel–Haenszel) · LRT·Wald·Score 검정(log-rank = Cox의 score test) · Cox 비례위험 모형(semi-parametric), HR = e^β, partial likelihood · Cox 정규화(축소), C-index, immortal time bias · 다중검정: FWER, Bonferroni, Holm · FDR, Benjamini–Hochberg, permutation p-value, 재현성(RDR)
 
 - (1/6) https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week13_20261202/study_guide_summary_part01.md
-  절: 한눈에 보는 세 챕터 · Deep Learning · 10.1 단일 은닉층 신경망 · 10.2 다층 신경망과 MNIST · 10.3 CNN · 10.4 문서 분류와 RNN · 10.5 시계열 예측: RNN vs AR · 10.6 언제 딥러닝을 써야 하나? · 10.7 신경망 적합: 경사하강법과 역전파 · 10.8 Tricks of the trad… · 10.9 Double descent · Survival Analysis & Cen… · 11.1 생존분석이란? · 11.2 생존시간·중도절단 시간과 데이터 …
+  절: 한눈에 보는 세 챕터 · Deep Learning · 10.1 단일 은닉층 신경망 · 10.2 다층 신경망과 MNIST · 10.3 CNN · 10.4 문서 분류와 RNN · 10.5 시계열 예측: RNN vs… · 10.6 언제 딥러닝을 써야 하나? · 10.7 신경망 적합: 경사하강법과… · 10.8 Tricks of the … · 10.9 Double descent · Survival Analysis &… · 11.1 생존분석이란? · 11.2 생존시간·중도절단 시간과 …
 
 - (2/6) https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week13_20261202/study_guide_summary_part02.md
-  절: 11.3 생존함수 S(t)와 위험함수 h(… · 11.4 Kaplan–Meier 생존곡선 · 11.5 Log-rank test (Man… · 11.6 가설검정 "3대장": LRT · … · 11.7 Cox 비례위험 모형 · 11.8 Partial likelihood · 11.9 Cox 결과 해석: BrainCa…
+  절: 11.3 생존함수 S(t)와 위험함… · 11.4 Kaplan–Meier 생… · 11.5 Log-rank test … · 11.6 가설검정 "3대장": LR… · 11.7 Cox 비례위험 모형 · 11.8 Partial likeli… · 11.9 Cox 결과 해석: Bra…
 
 - (3/6) https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week13_20261202/study_guide_summary_part03.md
-  절: 11.10 Cox 모형의 축소추정 · 11.11 모형 평가: 위험군 분류와 C-… · 11.12 추가 주제와 머신러닝 확장 · Multiple Testing · 13.1 가설검정 빠른 복습 · 13.2 다중검정의 문제와 FWER · 13.3 Bonferroni 보정 · 13.4 Holm의 방법 · 13.5 FDR과 Benjamini–Hoc… · 13.6 Re-sampling p-value · 13.7 연구 사례: 고차원 데이터의 발견… · 강의 흐름 & 교수님 강조 포인트 · 강의 타임라인
+  절: 11.10 Cox 모형의 축소추정 · 11.11 모형 평가: 위험군 분류… · 11.12 추가 주제와 머신러닝 확장 · Multiple Testing · 13.1 가설검정 빠른 복습 · 13.2 다중검정의 문제와 FWER · 13.3 Bonferroni 보정 · 13.4 Holm의 방법 · 13.5 FDR과 Benjamini… · 13.6 Re-sampling p-… · 13.7 연구 사례: 고차원 데이터… · 강의 흐름 & 교수님 강조 포인트 · 강의 타임라인
 
 - (4/6) https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week13_20261202/study_guide_summary_part04.md
-  절: 교수님이 특히 강조한 것 Top 14 · 교수님 말투로 보는 우선순위 · 교수님이 수업 중 던진 질문 — 스스로 답… · 공식 요약 & 자주 틀리는 포인트 · Ch10 Deep Learning · Ch11 Survival Analysis · Ch13 Multiple Testing · ⚠️ 자주 틀리는 포인트 · 계산 연습문제 (풀이 포함)
+  절: 교수님이 특히 강조한 것 Top 14 · 교수님 말투로 보는 우선순위 · 교수님이 수업 중 던진 질문 — 스… · 공식 요약 & 자주 틀리는 포인트 · Ch10 Deep Learning · Ch11 Survival Analy… · Ch13 Multiple Testi… · ⚠️ 자주 틀리는 포인트 · 계산 연습문제 (풀이 포함)
 
 - (5/6) https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/week13_20261202/study_guide_summary_part05.md
   절: 개념 퀴즈

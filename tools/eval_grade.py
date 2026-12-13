@@ -10,8 +10,11 @@
     python3 tools/eval_grade.py --routing               # 두 세트 모두 허브 라우팅 점검(라우팅 용어·근거 URL이 허브·보조 절 색인에 있는가)
     python3 tools/eval_grade.py --judge F7              # ChatGPT에 보낼 채점 프롬프트 출력(Q7이면 중간고사 세트)
     python3 tools/eval_grade.py --list [--set midterm]  # 문항 목록
+    python3 tools/eval_grade.py --batch F13,F27,F38     # 묶음 모드 연습: 기말 프롬프트 북 7절 PB0에 예상 질문을 채워 출력(--blind 면 F 번호 힌트 없이)
 
 답안 파일 형식: '## F1', '## F2' … 제목 아래에 답을 붙여 넣는다(JSON {"F1": "..."} 도 가능).
+묶음 모드 출력(프롬프트 북 7절)도 그대로 붙여 넣으면 된다: '## 문항 n · F19 — 제목' 은 F19 의 답으로 읽고,
+'## [정리] 요약표·남은 일·리포트' 절과 F 번호가 없는 '## 문항 n · F없음' 블록은 어느 문항의 답에도 넣지 않는다.
 키워드 채점은 핵심 용어의 포함 여부만 보는 거친 척도이므로, 사람이 채점표(docs/compiled/final_rubric.md,
 중간고사는 rubric.md)의 10점 기준으로 다시 본다.
 """
@@ -185,6 +188,10 @@ def grade_item(item: dict, answer: str) -> dict:
 
 
 TEMPLATE_QUESTION, TEMPLATE_PLACEHOLDER = "문제: ", "(여기에 답안)"  # write_template 이 쓰는 줄
+# 답안 제목 줄: '## F19', '## F19 — 제목', 묶음 모드의 '## 문항 1 · F19 — 제목' (ChatGPT가 ###·**굵게**로 바꿔 써도 읽는다)
+_ANSWER_HEAD = re.compile(r"^#{2,4}\s+(?:\*\*)?(?:문항\s*\d+\s*[·.:)\-–—]?\s*)?([QF]\d+)\b", re.I)
+_ITEM_HEAD = re.compile(r"^#{2,4}\s+(?:\*\*)?문항\s*\d+")        # F 번호가 없는 묶음 문항('F없음')
+_SUMMARY_HEAD = re.compile(r"^#{2,4}\s+(?:\*\*)?\[정리\]")      # 묶음 모드의 요약표·남은 일·리포트 절
 
 
 def parse_answers(path: Path) -> dict[str, str]:
@@ -196,16 +203,22 @@ def parse_answers(path: Path) -> dict[str, str]:
     answers: dict[str, str] = {}
     cur = None
     buf: list[str] = []
+    def close():
+        if cur:  # 같은 번호가 다시 나오면(PB3 보완·PB4 최종 정리) 나중 답을 쓴다
+            answers[cur] = "\n".join(buf).strip()
+
     for ln in text.splitlines():
-        m = re.match(r"^##\s+([QF]\d+)\b", ln.strip(), re.I)
+        s = ln.strip()
+        m = _ANSWER_HEAD.match(s)
         if m:
-            if cur:
-                answers[cur] = "\n".join(buf).strip()
+            close()
             cur, buf = m.group(1).upper(), []
-        elif cur and not (ln.strip() in questions or ln.strip() == TEMPLATE_PLACEHOLDER):
+        elif _SUMMARY_HEAD.match(s) or _ITEM_HEAD.match(s):
+            close()  # 요약표·남은 일·F 번호 없는 문항은 앞 문항의 답이 아니다(표 속 키워드로 점수가 부풀지 않게)
+            cur, buf = None, []
+        elif cur and not (s in questions or s == TEMPLATE_PLACEHOLDER):
             buf.append(ln)  # --template 이 넣은 문제 줄·자리표시는 답이 아니다(문제의 키워드로 점수가 부풀지 않게)
-    if cur:
-        answers[cur] = "\n".join(buf).strip()
+    close()
     return answers
 
 
@@ -216,6 +229,41 @@ def write_template(path: Path, data: dict) -> None:
         lines += [f"## {it['id']} — {it['topic']} ({it['grade']}급 · {it['points']}점)", "",
                   f"{TEMPLATE_QUESTION}{it['question']}", "", TEMPLATE_PLACEHOLDER, ""]
     path.write_text("\n".join(lines), encoding="utf-8")
+
+
+PROMPT_BOOK_FINAL = ROOT / "tools" / "content" / "final_prompt_book.md"
+PREDICTIONS_FINAL = ROOT / "tools" / "content" / "final_predictions.md"
+BATCH_LABEL = "**PB0 올인원"                     # 프롬프트 북 7절에서 PB0 코드 블록 바로 앞의 굵은 제목
+BATCH_PLACEHOLDER = re.compile(r"^\d+\. \(문항 \d+ 원문\)$", re.M)
+_PRED_STEM = re.compile(r"^\*\*(F\d+) \[[ABC]·[^\]]+\] (.+)\*\*$", re.M)
+
+
+def batch_template(book: Path = PROMPT_BOOK_FINAL) -> str:
+    """프롬프트 북 7절의 PB0(규칙 + 문항 자리) 코드 블록 원문."""
+    text = book.read_text(encoding="utf-8")
+    i = text.find(BATCH_LABEL)
+    m = re.search(r"```\n(.*?)```", text[i:], flags=re.S) if i >= 0 else None
+    if not m:
+        raise ValueError(f"{book.name} 에서 PB0 코드 블록을 찾지 못함")
+    return m.group(1)
+
+
+def prediction_stems(path: Path = PREDICTIONS_FINAL) -> dict[str, str]:
+    """기말 예상 질문의 문항 줄: {'F19': '분류 트리는 …'}."""
+    return {m.group(1): m.group(2).strip() for m in _PRED_STEM.finditer(path.read_text(encoding="utf-8"))}
+
+
+def batch_prompt(qids: list[str], hint: bool = True) -> str:
+    """PB0의 문항 자리에 예상 질문을 채운 묶음 모드 연습 프롬프트. hint=True 면 문항 앞에 (F19)를 붙인다."""
+    stems = prediction_stems()
+    missing = [q for q in qids if q not in stems]
+    if missing:
+        raise KeyError(f"기말 예상 질문에 없는 번호: {', '.join(missing)}")
+    body = BATCH_PLACEHOLDER.split(batch_template())
+    if len(body) < 2:
+        raise ValueError("PB0에 '1. (문항 1 원문)' 같은 문항 자리가 없음")
+    items = "\n".join(f"{k}. " + (f"({q}) " if hint else "") + stems[q] for k, q in enumerate(qids, 1))
+    return body[0] + items + "\n" + body[-1].lstrip("\n")  # 문항 자리 앞(규칙)과 뒤(있으면)는 그대로
 
 
 def hub_bundle_text() -> str:
@@ -263,7 +311,22 @@ def main() -> int:
     ap.add_argument("--list", action="store_true", help="문항 목록 출력")
     ap.add_argument("--set", choices=sorted(SETS), help="평가 세트(기본: 답안·문항 번호로 자동, 없으면 final)")
     ap.add_argument("--eval-set", metavar="PATH", help="평가 세트 JSON 경로를 직접 지정")
+    ap.add_argument("--batch", metavar="F1,F2,…", help="묶음 모드 연습 프롬프트(프롬프트 북 7절 PB0 + 예상 질문) 출력")
+    ap.add_argument("--blind", action="store_true", help="--batch 에서 문항 앞의 (F번호) 힌트를 빼기(실전처럼)")
     args = ap.parse_args()
+
+    if args.batch:
+        qids = [q.strip().upper() for q in args.batch.split(",") if q.strip()]
+        try:
+            print(batch_prompt(qids, hint=not args.blind), end="")
+        except (KeyError, ValueError) as e:
+            print(e.args[0], file=sys.stderr)
+            return 1
+        graded = {it["id"] for it in load_eval_set(EVAL_SET_FINAL)["items"]}
+        off = [q for q in qids if q not in graded]
+        print(f"\n[안내] ChatGPT 답을 Markdown 그대로 answers.md 에 저장한 뒤 python3 tools/eval_grade.py answers.md 로 채점."
+              + (f" {', '.join(off)} 은(는) 평가 세트에 없어 기계 채점에서 빠진다(--list)." if off else ""), file=sys.stderr)
+        return 0
 
     def pick(prefix: str | None = None) -> Path:
         if args.eval_set:

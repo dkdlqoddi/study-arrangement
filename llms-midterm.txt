@@ -1,6 +1,6 @@
 # 중간고사 범위(1~8차시) 절 색인 — 「보건학을 위한 기계학습」 허브의 보조 색인
 
-> 허브 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/llms.txt 의 3절에서 이 차시들은 제목만 두고, 키워드·파트별 raw URL·절 제목은 여기에 둡니다. 생성 2026-12-12 · 사용 규칙은 허브 0절과 같습니다(고른 파트를 끝까지 읽고 "N차시 요약본 §x.y"로 출처 표시).
+> 허브 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/llms.txt 의 3절에서 이 차시들은 제목만 두고, 키워드·파트별 raw URL·절 제목은 여기에 둡니다. 생성 2026-12-13 · 사용 규칙은 허브 0절과 같습니다(고른 파트를 끝까지 읽고 "N차시 요약본 §x.y"로 출처 표시).
 
 ## 중간고사(2026-10-28, 지난 시험) 대비 문서
 
