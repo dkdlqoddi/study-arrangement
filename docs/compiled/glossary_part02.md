@@ -1,8 +1,9 @@
 <!-- 자동 생성 파일: tools/convert_sources.py 가 원본에서 변환. 직접 수정하지 말고 원본/스크립트를 고치세요. -->
 # 용어 정리 모음 (학기 용어집) (2/3)
 
-> 원본: `docs/week*/study_guide_*.md` · 변환 방식: compiled · 생성일: 2026-12-13 · 12개 차시
+> 원본: `docs/week*/study_guide_*.md` · 변환 방식: compiled · 생성일: 2026-12-14 · 12개 차시
 > [◀ 이전 부분](glossary_part01.md) · [다음 부분 ▶](glossary_part03.md) · [주차 인덱스](../../INDEX.md) · [전체 인덱스](../../INDEX.md)
+> AI용 전체 URL — 이전 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/glossary_part01.md · 다음 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/glossary_part03.md · 허브 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/llms.txt
 
 ---
 ## 7차시 (2026-10-14) — Cross-Validation 완결(k-fold·LOOCV 지름길·1-SE 규칙·올바른 CV) · Model Selection(subset selection·Cp/AIC/BIC/adjR²·AIC vs BIC 철학) · 축소법 시작(능형회귀·라쏘)

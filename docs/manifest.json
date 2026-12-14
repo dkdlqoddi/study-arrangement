@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13",
+ "generated": "2026-12-14",
  "max_tokens": 12000,
  "scope": "public",
  "weeks": [
@@ -1093,43 +1093,43 @@
    "files": [
     {
      "path": "docs/compiled/final_predictions_part01.md",
-     "tokens": 9782,
-     "chars": 15508
+     "tokens": 9981,
+     "chars": 15983
     },
     {
      "path": "docs/compiled/final_predictions_part02.md",
-     "tokens": 9475,
-     "chars": 14708
+     "tokens": 9555,
+     "chars": 15030
     },
     {
      "path": "docs/compiled/final_predictions_part03.md",
-     "tokens": 7813,
-     "chars": 12237
+     "tokens": 7893,
+     "chars": 12559
     },
     {
      "path": "docs/compiled/final_predictions_part04.md",
-     "tokens": 7622,
-     "chars": 11721
+     "tokens": 7702,
+     "chars": 12043
     },
     {
      "path": "docs/compiled/final_predictions_part05.md",
-     "tokens": 6130,
-     "chars": 9846
+     "tokens": 6210,
+     "chars": 10168
     },
     {
      "path": "docs/compiled/final_predictions_part06.md",
-     "tokens": 11739,
-     "chars": 19693
+     "tokens": 11819,
+     "chars": 20015
     },
     {
      "path": "docs/compiled/final_predictions_part07.md",
-     "tokens": 7656,
-     "chars": 14870
+     "tokens": 7882,
+     "chars": 15294
     }
    ],
    "source": "tools/content/final_predictions.md",
    "method": "manual",
-   "note": "2026-12-16 기말고사 대비(형식 미정 — 면담 가능). 등급(A/B/C)별 예상 질문 45개와 각 질문의 답안 핵심·흔한 실수·근거 차시 §·면담 꼬리 질문·프롬프트 번호, 유형별 답안 틀, 4일 공부 순서, 자주 여는 URL, 그림·출력 읽기 점검표, A4 한 장 요약. AI 정리본(교수님 말씀 아님).",
+   "note": "2026-12-16 기말고사 대비(ChatGPT 사이트에 프롬프트만 입력하는 시험). 등급(A/B/C)별 예상 질문 45개와 각 질문의 답안 핵심·흔한 실수·근거 차시 §·면담 꼬리 질문·프롬프트 번호, 유형별 답안 틀, 4일 공부 순서, 자주 여는 URL, 그림·출력 읽기 점검표(그림을 글로 옮기는 법), 한 장 요약. AI 정리본(교수님 말씀 아님).",
    "stats": {},
    "public": true,
    "place": "front",
@@ -1141,13 +1141,13 @@
    "files": [
     {
      "path": "docs/compiled/final_interview_part01.md",
-     "tokens": 11165,
-     "chars": 18524
+     "tokens": 11220,
+     "chars": 18730
     },
     {
      "path": "docs/compiled/final_interview_part02.md",
-     "tokens": 7852,
-     "chars": 13638
+     "tokens": 7907,
+     "chars": 13844
     }
    ],
    "source": "tools/content/final_interview.md",
@@ -1160,27 +1160,27 @@
   },
   {
    "category": "compiled",
-   "title": "기말 프롬프트 북 (P0·템플릿·F1~F45·코드·면접관·AI 리포트·묶음 모드·당일 제한 조건)",
+   "title": "기말 프롬프트 북 (시험 프롬프트·명령어·템플릿·F1~F45·코드·AI 리포트)",
    "files": [
     {
      "path": "docs/compiled/final_prompt_book_part01.md",
-     "tokens": 7385,
-     "chars": 12148
+     "tokens": 7532,
+     "chars": 12443
     },
     {
      "path": "docs/compiled/final_prompt_book_part02.md",
-     "tokens": 11565,
-     "chars": 21190
+     "tokens": 11800,
+     "chars": 21463
     },
     {
      "path": "docs/compiled/final_prompt_book_part03.md",
-     "tokens": 2922,
-     "chars": 4949
+     "tokens": 513,
+     "chars": 1135
     }
    ],
    "source": "tools/content/final_prompt_book.md",
    "method": "manual",
-   "note": "AI 사용이 허용되면 그대로 붙여 넣는 프롬프트: 세션 설정 P0, 유형별 템플릿 P1~P9, 예상 질문별 한 줄 프롬프트 F1~F45, 스플라인·GAM·PCR/PLS·트리·RF·부스팅·SVM·생존분석·다중검정 코드 프롬프트(점검 항목·R 실행 규칙 내장), AI 사용 리포트 템플릿, 문제 상황 대처, 전날·당일 점검표, 프롬프트 횟수 제한 때 쓰는 묶음 모드(PB0~PB4), 당일 제한 조건별 전환표, 업로드·오프라인 사용법. AI 정리본.",
+   "note": "시험 중에는 ChatGPT에 프롬프트만 칠 수 있으므로 외울 것은 0절의 시험 프롬프트 한 줄(허브 URL + 「시험 모드 규칙대로」 + 문항)이고 답변 규칙은 허브가 갖고 있다. 짧은 명령어(이어서·보완·검증:·정리·채점:·면접관:), ChatGPT가 번호로 찾아 쓰는 유형별 틀 P1~P9·예상 질문별 한 줄 프롬프트 F1~F45·코드 프롬프트 P6(점검 항목·R 실행 규칙), AI 사용 리포트 템플릿, 문제 상황 대처, 전날·당일 점검표, 여러 문항과 횟수 제한, 제한 조건별 대처, 맞춤 지침 설정. AI 정리본.",
    "stats": {},
    "public": true,
    "place": "front",
@@ -1192,13 +1192,13 @@
    "files": [
     {
      "path": "docs/compiled/final_rubric_part01.md",
-     "tokens": 9951,
-     "chars": 15593
+     "tokens": 10125,
+     "chars": 15981
     },
     {
      "path": "docs/compiled/final_rubric_part02.md",
-     "tokens": 3195,
-     "chars": 5559
+     "tokens": 3260,
+     "chars": 5779
     }
    ],
    "source": "tools/content/final_rubric.md",
@@ -1215,13 +1215,13 @@
    "files": [
     {
      "path": "docs/compiled/overviews_part01.md",
-     "tokens": 9935,
-     "chars": 18188
+     "tokens": 9989,
+     "chars": 18388
     },
     {
      "path": "docs/compiled/overviews_part02.md",
-     "tokens": 11434,
-     "chars": 20828
+     "tokens": 11488,
+     "chars": 21028
     }
    ],
    "source": "각 차시 학습자료",
@@ -1239,23 +1239,23 @@
    "files": [
     {
      "path": "docs/compiled/summary_tables_part01.md",
-     "tokens": 8322,
-     "chars": 13950
+     "tokens": 8376,
+     "chars": 14155
     },
     {
      "path": "docs/compiled/summary_tables_part02.md",
-     "tokens": 10269,
-     "chars": 17081
+     "tokens": 10349,
+     "chars": 17397
     },
     {
      "path": "docs/compiled/summary_tables_part03.md",
-     "tokens": 9701,
-     "chars": 16200
+     "tokens": 9781,
+     "chars": 16516
     },
     {
      "path": "docs/compiled/summary_tables_part04.md",
-     "tokens": 6621,
-     "chars": 13340
+     "tokens": 6675,
+     "chars": 13545
     }
    ],
    "source": "각 차시 학습자료",
@@ -1273,18 +1273,18 @@
    "files": [
     {
      "path": "docs/compiled/glossary_part01.md",
-     "tokens": 10601,
-     "chars": 21809
+     "tokens": 10655,
+     "chars": 22008
     },
     {
      "path": "docs/compiled/glossary_part02.md",
-     "tokens": 10501,
-     "chars": 19289
+     "tokens": 10581,
+     "chars": 19593
     },
     {
      "path": "docs/compiled/glossary_part03.md",
-     "tokens": 3901,
-     "chars": 8161
+     "tokens": 3955,
+     "chars": 8360
     }
    ],
    "source": "각 차시 학습자료",
@@ -1302,33 +1302,33 @@
    "files": [
     {
      "path": "docs/compiled/key_points_part01.md",
-     "tokens": 11471,
-     "chars": 20354
+     "tokens": 11524,
+     "chars": 20555
     },
     {
      "path": "docs/compiled/key_points_part02.md",
-     "tokens": 9719,
-     "chars": 17768
+     "tokens": 9797,
+     "chars": 18076
     },
     {
      "path": "docs/compiled/key_points_part03.md",
-     "tokens": 7054,
-     "chars": 12739
+     "tokens": 7132,
+     "chars": 13047
     },
     {
      "path": "docs/compiled/key_points_part04.md",
-     "tokens": 10451,
-     "chars": 18270
+     "tokens": 10529,
+     "chars": 18578
     },
     {
      "path": "docs/compiled/key_points_part05.md",
-     "tokens": 11537,
-     "chars": 20340
+     "tokens": 11615,
+     "chars": 20648
     },
     {
      "path": "docs/compiled/key_points_part06.md",
-     "tokens": 6369,
-     "chars": 12146
+     "tokens": 6422,
+     "chars": 12347
     }
    ],
    "source": "각 차시 학습자료",
@@ -1346,58 +1346,58 @@
    "files": [
     {
      "path": "docs/compiled/exam_questions_part01.md",
-     "tokens": 10237,
-     "chars": 18411
+     "tokens": 10291,
+     "chars": 18616
     },
     {
      "path": "docs/compiled/exam_questions_part02.md",
-     "tokens": 11323,
-     "chars": 18538
+     "tokens": 11403,
+     "chars": 18854
     },
     {
      "path": "docs/compiled/exam_questions_part03.md",
-     "tokens": 7133,
-     "chars": 11242
+     "tokens": 7213,
+     "chars": 11558
     },
     {
      "path": "docs/compiled/exam_questions_part04.md",
-     "tokens": 11452,
-     "chars": 18301
+     "tokens": 11532,
+     "chars": 18617
     },
     {
      "path": "docs/compiled/exam_questions_part05.md",
-     "tokens": 8205,
-     "chars": 13713
+     "tokens": 8285,
+     "chars": 14029
     },
     {
      "path": "docs/compiled/exam_questions_part06.md",
-     "tokens": 8295,
-     "chars": 13164
+     "tokens": 8375,
+     "chars": 13480
     },
     {
      "path": "docs/compiled/exam_questions_part07.md",
-     "tokens": 11360,
-     "chars": 18535
+     "tokens": 11440,
+     "chars": 18851
     },
     {
      "path": "docs/compiled/exam_questions_part08.md",
-     "tokens": 10715,
-     "chars": 17648
+     "tokens": 10795,
+     "chars": 17964
     },
     {
      "path": "docs/compiled/exam_questions_part09.md",
-     "tokens": 11393,
-     "chars": 20193
+     "tokens": 11473,
+     "chars": 20509
     },
     {
      "path": "docs/compiled/exam_questions_part10.md",
-     "tokens": 5141,
-     "chars": 9081
+     "tokens": 5221,
+     "chars": 9397
     },
     {
      "path": "docs/compiled/exam_questions_part11.md",
-     "tokens": 8536,
-     "chars": 15640
+     "tokens": 8590,
+     "chars": 15845
     }
    ],
    "source": "각 차시 학습자료",
@@ -1415,13 +1415,13 @@
    "files": [
     {
      "path": "docs/compiled/checklists_part01.md",
-     "tokens": 10072,
-     "chars": 18228
+     "tokens": 10125,
+     "chars": 18429
     },
     {
      "path": "docs/compiled/checklists_part02.md",
-     "tokens": 6427,
-     "chars": 11094
+     "tokens": 6480,
+     "chars": 11295
     }
    ],
    "source": "각 차시 학습자료",
@@ -1439,13 +1439,13 @@
    "files": [
     {
      "path": "docs/compiled/exam_predictions_part01.md",
-     "tokens": 11484,
-     "chars": 17816
+     "tokens": 11538,
+     "chars": 18023
     },
     {
      "path": "docs/compiled/exam_predictions_part02.md",
-     "tokens": 9467,
-     "chars": 15517
+     "tokens": 9521,
+     "chars": 15724
     }
    ],
    "source": "tools/content/exam_predictions.md",
@@ -1462,8 +1462,8 @@
    "files": [
     {
      "path": "docs/compiled/prompt_book.md",
-     "tokens": 8363,
-     "chars": 14134
+     "tokens": 8391,
+     "chars": 14228
     }
    ],
    "source": "tools/content/prompt_book.md",
@@ -1479,8 +1479,8 @@
    "files": [
     {
      "path": "docs/compiled/rubric.md",
-     "tokens": 4154,
-     "chars": 6750
+     "tokens": 4182,
+     "chars": 6844
     }
    ],
    "source": "tools/content/rubric.md",
@@ -1496,8 +1496,8 @@
    "files": [
     {
      "path": "docs/compiled/formulas.md",
-     "tokens": 5227,
-     "chars": 9431
+     "tokens": 5255,
+     "chars": 9525
     }
    ],
    "source": "tools/content/formulas.md",

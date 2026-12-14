@@ -1,8 +1,9 @@
 <!-- 자동 생성 파일: tools/convert_sources.py 가 원본에서 변환. 직접 수정하지 말고 원본/스크립트를 고치세요. -->
 # 예상 시험 문제와 모범 답안 모음 (9/11)
 
-> 원본: `docs/week*/study_guide_*.md` · 변환 방식: compiled · 생성일: 2026-12-13 · 13개 차시
+> 원본: `docs/week*/study_guide_*.md` · 변환 방식: compiled · 생성일: 2026-12-14 · 13개 차시
 > [◀ 이전 부분](exam_questions_part08.md) · [다음 부분 ▶](exam_questions_part10.md) · [주차 인덱스](../../INDEX.md) · [전체 인덱스](../../INDEX.md)
+> AI용 전체 URL — 이전 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/exam_questions_part08.md · 다음 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/exam_questions_part10.md · 허브 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/llms.txt
 
 ---
 #### B. 계산 문제

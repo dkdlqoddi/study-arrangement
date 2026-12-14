@@ -1,8 +1,9 @@
 <!-- 자동 생성 파일: tools/convert_sources.py 가 원본에서 변환. 직접 수정하지 말고 원본/스크립트를 고치세요. -->
 # (지난 시험) 중간고사 채점표와 모의고사 (평가 기준·AI 답 검증·모의고사 A/B)
 
-> 원본: `tools/content/rubric.md` · 변환 방식: manual · 생성일: 2026-12-13
+> 원본: `tools/content/rubric.md` · 변환 방식: manual · 생성일: 2026-12-14
 > [주차 인덱스](../../INDEX.md) · [전체 인덱스](../../INDEX.md)
+> AI용 전체 URL — 허브 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/llms.txt
 
 ---
 ## 답안 평가 기준(채점표)과 모의고사 — 2026-10-28 중간고사 대비

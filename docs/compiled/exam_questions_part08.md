@@ -1,8 +1,9 @@
 <!-- 자동 생성 파일: tools/convert_sources.py 가 원본에서 변환. 직접 수정하지 말고 원본/스크립트를 고치세요. -->
 # 예상 시험 문제와 모범 답안 모음 (8/11)
 
-> 원본: `docs/week*/study_guide_*.md` · 변환 방식: compiled · 생성일: 2026-12-13 · 13개 차시
+> 원본: `docs/week*/study_guide_*.md` · 변환 방식: compiled · 생성일: 2026-12-14 · 13개 차시
 > [◀ 이전 부분](exam_questions_part07.md) · [다음 부분 ▶](exam_questions_part09.md) · [주차 인덱스](../../INDEX.md) · [전체 인덱스](../../INDEX.md)
+> AI용 전체 URL — 이전 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/exam_questions_part07.md · 다음 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/exam_questions_part09.md · 허브 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/llms.txt
 
 ---
 ## 9차시 (2026-11-04) — 6.3 차원축소(PCA·PCR·PLS)와 6장 정리 · Ch7 Moving Beyond Linearity 도입(다항회귀 → 구간 다항식 → 스플라인 → 평활 스플라인) · 기말 형식(면담) 고심 발언

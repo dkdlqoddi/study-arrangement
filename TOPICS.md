@@ -202,14 +202,14 @@
 |---|---|---|
 | **기말(2026-12-16) 예상 질문 Top 45 — 답안 핵심·면담 꼬리 질문·근거 §·프롬프트 번호, 형식별 전략** | 9~13 | [docs/compiled/final_predictions.md](docs/compiled/final_predictions.md) |
 | **기말 면담(구술) 대비 — 주제별 2분 설명 I1~I21·꼬리 질문·말하기 틀·ChatGPT 면접관 프롬프트** | 9~13 | [docs/compiled/final_interview.md](docs/compiled/final_interview.md) |
-| **기말 프롬프트 북 — P0 세션 설정, 템플릿 P1~P9(면접관 모드), F1~F45, 스플라인·트리·SVM·생존·다중검정 코드, AI 사용 리포트** | 9~13 | [docs/compiled/final_prompt_book.md](docs/compiled/final_prompt_book.md) |
+| **기말 프롬프트 북 — 시험 프롬프트 P0(한 줄)·짧은 명령어(이어서·보완·검증·정리·채점·면접관), 템플릿 P1~P9, F1~F45, 스플라인·트리·SVM·생존·다중검정 코드, AI 사용 리포트** | 9~13 | [docs/compiled/final_prompt_book.md](docs/compiled/final_prompt_book.md) |
 | **기말 채점표·모의고사 — 서술 10점·면담 평가 5항목·모의고사 A/B·모의 면담 C·채점 프롬프트** | 9~13 | [docs/compiled/final_rubric.md](docs/compiled/final_rubric.md) |
-| 프롬프트 입력 횟수 제한 대비 — 묶음 모드(여러 문항을 한 번에 → 요약표·문항별 답·남은 일), PB0~PB4, 횟수별 배분표 | 9~13 | [기말 프롬프트 북 §7](docs/compiled/final_prompt_book.md) |
-| 시험 당일 추가 제한 조건별 전환표(AI 금지·Edu만·문항별 AI 표시·로그 제출·웹 금지·A4 한 장·손글씨·그림 해석·면담)와 당일 판단 순서 | 9~13 | [기말 프롬프트 북 §8](docs/compiled/final_prompt_book.md) |
-| URL을 열 수 없을 때 — 파일 업로드(PB0-업로드)·오프라인 묶음 사본 | 9~13 | [기말 프롬프트 북 §9](docs/compiled/final_prompt_book.md) · [offline 폴더](offline/README.md) |
-| R 코드 실행 규칙(ChatGPT는 R을 실행하지 못함 — 결과 숫자를 지어내지 않게), 시험 랩탑의 R·패키지 점검 | 9~13 | [기말 프롬프트 북 §3, §6](docs/compiled/final_prompt_book.md) |
-| 그림·출력 읽기 점검표(CV 곡선·validationplot·gam.check·RF 오차 곡선·SVM 히트맵·ROC·KM·cox.zph·BH 그림) | 9~13 | [기말 예상 질문 §13](docs/compiled/final_predictions.md) |
-| A4 한 장 요약(목적함수·조절모수 표, 핵심 공식, 흔한 실수, 그림 읽기) — 종이 한 장만 허용될 때 | 9~13 | [기말 예상 질문 §14](docs/compiled/final_predictions.md) |
+| 프롬프트 입력 횟수 제한 대비 — 여러 문항을 한 번에(요약표 → 문항별 답 → 남은 일), 횟수별 배분표, 로그 평가용 첫 프롬프트 | 9~13 | [기말 프롬프트 북 §7](docs/compiled/final_prompt_book.md) |
+| 시험 당일 조건별 대처(프롬프트만 입력·횟수 제한·문항별 AI 표시·로그 제출·웹 검색 꺼짐·AI 금지 문항·손글씨·그림 해석·면담)와 당일 판단 순서 | 9~13 | [기말 프롬프트 북 §8](docs/compiled/final_prompt_book.md) |
+| ChatGPT가 URL을 열지 못하거나 파트를 안 열 때 — 문제 상황별 대처, 링크 따라가기 리허설(카나리 질문), 맞춤 지침(선택) | 9~13 | [기말 프롬프트 북 §5, §6, §9](docs/compiled/final_prompt_book.md) |
+| R 코드 실행 규칙(실행하지 않은 숫자는 '미실행', 손계산은 'Python 검산', 주어진 출력만 해석) | 9~13 | [기말 프롬프트 북 §3](docs/compiled/final_prompt_book.md) |
+| 그림·출력 읽기 점검표와 그림을 글로 옮기는 틀(CV 곡선·validationplot·gam.check·RF 오차 곡선·SVM 히트맵·ROC·KM·cox.zph·BH 그림) | 9~13 | [기말 예상 질문 §13](docs/compiled/final_predictions.md) |
+| 한 장 요약(목적함수·조절모수 표, 핵심 공식, 흔한 실수, 그림 읽기) — 시험 직전 훑어보기 | 9~13 | [기말 예상 질문 §14](docs/compiled/final_predictions.md) |
 | 조별 프로젝트 면담 질문 틀, 칠판·종이 유도 연습(PCA 라그랑주·SVM dual·KM 표) | 9~13 | [기말 면담 대비 §8, §9](docs/compiled/final_interview.md) |
 | (지난 시험) 중간고사(2026-10-28) 예상 질문 Top 42 — 답안 핵심·근거 §·프롬프트 번호 | 1~8 | [docs/compiled/exam_predictions.md](docs/compiled/exam_predictions.md) |
 | (지난 시험) 중간고사 프롬프트 북 — P0 세션 설정, 유형별 템플릿, 능형·라쏘 CV 코드, AI 사용 리포트 템플릿 | 1~8 | [docs/compiled/prompt_book.md](docs/compiled/prompt_book.md) |

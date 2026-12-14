@@ -1,8 +1,9 @@
 <!-- 자동 생성 파일: tools/convert_sources.py 가 원본에서 변환. 직접 수정하지 말고 원본/스크립트를 고치세요. -->
 # 기말 채점표와 모의고사 (서술 10점·면담 평가·모의고사 A/B·모의 면담 C) (2/2)
 
-> 원본: `tools/content/final_rubric.md` · 변환 방식: manual · 생성일: 2026-12-13
+> 원본: `tools/content/final_rubric.md` · 변환 방식: manual · 생성일: 2026-12-14
 > [◀ 이전 부분](final_rubric_part01.md) · [주차 인덱스](../../INDEX.md) · [전체 인덱스](../../INDEX.md)
+> AI용 전체 URL — 이전 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_rubric_part01.md · 허브 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/llms.txt
 
 ---
 ### 7. 모의 면담 C — 15분, 질문 5개(각 첫 질문 + 꼬리 질문 2개)
@@ -51,7 +52,7 @@
 
 - `tools/eval/eval_set_final.json` — 기말 예상 질문 중 28문항에 대해 **반드시 들어가야 할 키워드**(동의어는 `|`로 구분), 근거 파트 URL, 허브에서 찾아갈 때 보이는 라우팅 용어, 배점을 적어 둔 평가 세트(중간고사 세트는 `eval_set.json`).
 - `python3 tools/eval_grade.py --template answers.md` → 답안 틀(`## F번호`)을 만들고, ChatGPT 답(또는 내 답)을 붙여 넣은 뒤 `python3 tools/eval_grade.py answers.md` → 문항별 키워드 커버리지·출처 인용 여부·점수를 표로 출력(총점 100 환산). `--routing`은 허브(llms.txt)와 보조 색인만으로 각 문항의 근거 파트를 찾을 수 있는지 점검한다(두 세트 모두). `--judge F7`은 8절과 같은 틀의 채점 프롬프트에 그 문항의 문제·근거 절·필수 키워드를 채워 출력한다.
-- 묶음 모드 연습: `python3 tools/eval_grade.py --batch F13,F27,F38`이 프롬프트 북 7절 PB0에 예상 질문을 채워 출력한다. ChatGPT의 묶음 답(「## 문항 n · F번호 — 제목」 블록)을 그대로 붙여 넣어 채점하면 문항별로 나눠 보고, [정리] 절(요약표·남은 일·리포트)은 점수에 넣지 않는다.
+- 여러 문항 연습: `python3 tools/eval_grade.py --batch F13,F27,F38`이 프롬프트 북 0절 시험 프롬프트에 예상 질문 세 문항을 붙여 출력한다. ChatGPT의 답(「## 문항 n · F번호 — 제목」 블록)을 그대로 붙여 넣어 채점하면 문항별로 나눠 보고, [정리] 절(요약표·남은 일·리포트)과 `연 문서:` 줄은 점수에 넣지 않는다.
 - 키워드 채점은 "핵심 용어가 들어갔는가"만 보는 거친 척도다. 키워드 점수가 배점의 70% 이상이어도 사람이 1절 기준으로 다시 본다.
 
 ### 10. 자기 채점 기록표

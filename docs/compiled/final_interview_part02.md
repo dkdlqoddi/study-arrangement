@@ -1,8 +1,9 @@
 <!-- 자동 생성 파일: tools/convert_sources.py 가 원본에서 변환. 직접 수정하지 말고 원본/스크립트를 고치세요. -->
 # 기말 면담(구술) 대비 — 주제별 2분 설명·꼬리 질문·연습법 (2/2)
 
-> 원본: `tools/content/final_interview.md` · 변환 방식: manual · 생성일: 2026-12-13
+> 원본: `tools/content/final_interview.md` · 변환 방식: manual · 생성일: 2026-12-14
 > [◀ 이전 부분](final_interview_part01.md) · [주차 인덱스](../../INDEX.md) · [전체 인덱스](../../INDEX.md)
+> AI용 전체 URL — 이전 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_interview_part01.md · 허브 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/llms.txt
 
 ---
 ### 4. 딥러닝·생존분석·다중검정 (I15~I21, 12~13차시)

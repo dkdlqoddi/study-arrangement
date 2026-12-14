@@ -1,7 +1,7 @@
 <!-- 자동 생성 목차 파일: tools/convert_sources.py -->
 # 11차시 학습자료 (HTML 학습자료 변환본) — 목차
 
-> 이 문서는 4부로 나뉘어 있습니다(파일당 최대 12,000 tokens). 아래 표에서 필요한 절이 들어 있는 부를 고르세요. ChatGPT에는 raw URL 열의 주소를 그대로 붙여 넣으면 됩니다. 원본: `machine_learning_for_health_science/20261118/ML4HS_20261118_study_guide.html` · 생성일 2026-12-13 · [전체 인덱스](../../INDEX.md)
+> 이 문서는 4부로 나뉘어 있습니다(파일당 최대 12,000 tokens). 아래 표에서 필요한 절이 들어 있는 부를 고르세요. ChatGPT에는 raw URL 열의 주소를 그대로 붙여 넣으면 됩니다. 원본: `machine_learning_for_health_science/20261118/ML4HS_20261118_study_guide.html` · 생성일 2026-12-14 · [전체 인덱스](../../INDEX.md)
 
 | 부 | 포함된 절(제목) | tokens | raw URL |
 |---|---|---|---|

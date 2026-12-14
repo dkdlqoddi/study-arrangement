@@ -1,6 +1,6 @@
 # 중간고사 범위(1~8차시) 절 색인 — 「보건학을 위한 기계학습」 허브의 보조 색인
 
-> 허브 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/llms.txt 의 3절에서 이 차시들은 제목만 두고, 키워드·파트별 raw URL·절 제목은 여기에 둡니다. 생성 2026-12-13 · 사용 규칙은 허브 0절과 같습니다(고른 파트를 끝까지 읽고 "N차시 요약본 §x.y"로 출처 표시).
+> 허브 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/llms.txt 의 3절에서 이 차시들은 제목만 두고, 키워드·파트별 raw URL·절 제목은 여기에 둡니다. 생성 2026-12-14 · 사용 규칙은 허브 0절과 같습니다(고른 파트를 끝까지 읽고 "N차시 요약본 §x.y"로 출처 표시).
 
 ## 중간고사(2026-10-28, 지난 시험) 대비 문서
 
@@ -13,6 +13,27 @@
   - https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/prompt_book.md
 - **(지난 시험) 중간고사 채점표와 모의고사 (평가 기준·AI 답 검증·모의고사 A/B)** — 서술형 10점 채점 기준과 감점 항목, 유형별 체크리스트, ChatGPT 답변 신뢰도 점검, 모의고사 A(이론 100점)·B(AI 실습 50점)와 채점 포인트, 채점 프롬프트, 기계 채점 도구 안내. AI 정리본.
   - https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/rubric.md
+
+## 중간고사 범위(1~8차시) 모아보기 파트 (허브 2절에서 옮김)
+
+허브 2절에는 9~13차시가 든 파트만 둡니다. 1~8차시만 든 모아보기 파트는 여기서 고릅니다.
+
+- 전 차시 강의 개요 모음 (1/2) 1·2·3·4·5·6·7차시 → https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/overviews_part01.md
+- 핵심 개념 한 장 요약표 모음 (1/4) 2·4·5차시 → https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/summary_tables_part01.md
+- 핵심 개념 한 장 요약표 모음 (2/4) 6·7차시 → https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/summary_tables_part02.md
+- 용어 정리 모음 (학기 용어집) (1/3) 1·2·3·4·5·6차시 → https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/glossary_part01.md
+- 교수님이 강조한 포인트 모음 (1/6) 1·2·3·4·5차시 → https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/key_points_part01.md
+- 교수님이 강조한 포인트 모음 (2/6) 6·7차시 → https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/key_points_part02.md
+- 교수님이 강조한 포인트 모음 (3/6) 7·8차시 → https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/key_points_part03.md
+- 교수님이 강조한 포인트 모음 (4/6) 8차시 → https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/key_points_part04.md
+- 예상 시험 문제와 모범 답안 모음 (1/11) 1·2·3차시 → https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/exam_questions_part01.md
+- 예상 시험 문제와 모범 답안 모음 (2/11) 3·4·5차시 → https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/exam_questions_part02.md
+- 예상 시험 문제와 모범 답안 모음 (3/11) 5·6차시 → https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/exam_questions_part03.md
+- 예상 시험 문제와 모범 답안 모음 (4/11) 6·7차시 → https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/exam_questions_part04.md
+- 예상 시험 문제와 모범 답안 모음 (5/11) 7·8차시 → https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/exam_questions_part05.md
+- 예상 시험 문제와 모범 답안 모음 (6/11) 8차시 → https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/exam_questions_part06.md
+- 예상 시험 문제와 모범 답안 모음 (7/11) 8차시 → https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/exam_questions_part07.md
+- 셀프 체크리스트 모음 (1/2) 1·2·3·4·5·6차시 → https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/checklists_part01.md
 
 ## 차시별 요약본 절 색인
 

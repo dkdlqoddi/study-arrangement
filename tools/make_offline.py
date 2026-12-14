@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """
-웹(URL)이 막힌 시험에 대비한 오프라인 묶음을 만든다. 공개 문서(기말 문서 4종 + 9~13차시 학습자료)를 Markdown 4개로
-합쳐 offline/ 에 쓴다. ChatGPT에 파일로 올리거나(기말 프롬프트 북 9절의 PB0-업로드) 메모장에서 검색해 쓴다.
+(선택, 공부용) 공개 문서(기말 문서 4종 + 9~13차시 학습자료)를 Markdown 4개로 합친 로컬 사본을 private/offline/ 에 만든다.
+private/ 는 git 에서 빠지므로 공개 저장소에는 올라가지 않는다. 기말은 ChatGPT 사이트에 프롬프트만 입력하는 시험이라
+(다른 탭·파일 업로드 불가, 2026-12-14 확인) 시험 중에는 쓰지 않고, 공부할 때 ChatGPT Projects에 올리거나 한 파일에서 검색할 때 쓴다.
+(2026-12-13에 만든 공개 offline/ 폴더는 2026-12-14 프롬프트만 입력하는 시험으로 바뀌면서 저장소에서 뺐다.)
 
-    python3 tools/make_offline.py          # offline/*.md 다시 만들기 (문서를 고치고 convert_sources.py --index-only 를 돌린 뒤)
-    python3 tools/make_offline.py --check  # 커밋된 묶음이 docs/ 와 같은지 확인(다르면 종료 코드 1)
-    python3 tools/make_offline.py --pdf    # 「기말 예상 질문」 14절 A4 한 장 요약을 offline/a4_summary.pdf 로(인쇄용, *.pdf 는 커밋 안 함)
+    python3 tools/make_offline.py          # private/offline/*.md 다시 만들기 (문서를 고치고 convert_sources.py --index-only 를 돌린 뒤)
+    python3 tools/make_offline.py --check  # 로컬 사본이 docs/ 와 같은지 확인(다르면 종료 코드 1)
+    python3 tools/make_offline.py --pdf    # 「기말 예상 질문」 14절 한 장 요약을 private/offline/a4_summary.pdf 로
 
 묶음은 docs/manifest.json 이 가리키는 공개 파트 파일만 쓴다(비공개 private/ 는 읽지 않는다). 파트 머리말(자동 생성 안내·이동 링크)은
 떼고, 상대 링크는 글자만 남긴다(묶음 파일은 다른 폴더에 있어 링크가 깨지므로). 파트 경계에는 원본 경로를 HTML 주석으로 남긴다.
@@ -20,12 +22,12 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "offline"
+OUT = ROOT / "private" / "offline"   # 로컬 전용(git 제외)
 MANIFEST = ROOT / "docs" / "manifest.json"
 RAW_BASE = "https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/"
 FINAL_DOCS = ["final_predictions.md", "final_interview.md", "final_prompt_book.md", "final_rubric.md"]
 PREDICTIONS_SRC = ROOT / "tools" / "content" / "final_predictions.md"
-A4_HEADING = "## 14."          # 「기말 예상 질문」의 A4 한 장 요약 절(원본 기준 제목 단계)
+A4_HEADING = "## 14."          # 「기말 예상 질문」의 한 장 요약 절(원본 기준 제목 단계)
 
 # (파일 이름, 제목, 내용 설명, 문서 목록: "final" 또는 차시 번호들)
 BUNDLES = [
@@ -70,7 +72,7 @@ def build() -> dict[str, str]:
         lines = [f"# 오프라인 묶음 {k}/{len(BUNDLES)} — {title} ({desc})", "",
                  f"> 「보건학을 위한 기계학습」(서울대 보건대학원 2026-2) 공개 학습 문서를 웹 없이 쓰려고 합친 사본입니다. "
                  f"문서 생성 {date} · 원본은 저장소 docs/ (허브 {RAW_BASE}llms.txt) · 다시 만들기 `python3 tools/make_offline.py` · "
-                 "쓰는 법은 offline/README.md 와 기말 프롬프트 북 9절.",
+                 "공부용 로컬 사본(시험 중에는 쓰지 않음).",
                  "> 들어 있는 문서: " + " · ".join(f"({i}) {t} — {len(parts)}부" for i, (t, parts) in enumerate(docs, 1)), ""]
         for i, (doc_title, parts) in enumerate(docs, 1):
             lines += ["", f"# ({i}) {doc_title}", ""]
@@ -82,18 +84,18 @@ def build() -> dict[str, str]:
 
 
 def a4_markdown() -> str:
-    """「기말 예상 질문」 14절(A4 한 장 요약) 원문 — 다음 '## ' 절 앞까지."""
+    """「기말 예상 질문」 14절(한 장 요약) 원문 — 다음 '## ' 절 앞까지."""
     text = PREDICTIONS_SRC.read_text(encoding="utf-8")
     i = text.find("\n" + A4_HEADING)
     if i < 0:
-        raise SystemExit("「기말 예상 질문」에 14절(A4 한 장 요약)이 없음")
+        raise SystemExit("「기말 예상 질문」에 14절(한 장 요약)이 없음")
     body = text[i + 1:]
     j = body.find("\n## ", 1)
     return body if j < 0 else body[:j + 1]
 
 
 def make_pdf(path: Path) -> int:
-    """A4 한 장 요약을 2단 인쇄용 PDF로. 한글 글꼴(맑은 고딕·나눔고딕)을 찾아 넣는다. 쪽 수를 돌려준다."""
+    """한 장 요약을 A4 2단 PDF로. 한글 글꼴(맑은 고딕·나눔고딕)을 찾아 넣는다. 쪽 수를 돌려준다."""
     try:
         import pymupdf as fitz
     except ImportError:  # 옛 판(1.24 이전)
@@ -107,7 +109,6 @@ def make_pdf(path: Path) -> int:
         raise SystemExit("한글 글꼴(malgun.ttf·NanumGothic.ttf)을 찾지 못함")
     md = a4_markdown()
     md = re.sub(r"^## 14\..*$", "## 보건학을 위한 기계학습 기말(2026-12-16, 9~13차시) — 한 장 요약", md, count=1, flags=re.M)
-    md = re.sub(r"^인쇄용 PDF는.*\n", "", md, flags=re.M)  # 이 PDF를 만드는 법 안내는 인쇄본에 필요 없다
     html = markdown.markdown(md, extensions=["tables"])
     page = fitz.paper_rect("a4")
     m, gap = 22, 12
@@ -154,15 +155,15 @@ def make_pdf(path: Path) -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--check", action="store_true", help="offline/ 묶음이 최신인지 확인만")
-    ap.add_argument("--pdf", action="store_true", help="A4 한 장 요약 PDF(offline/a4_summary.pdf)도 만든다")
+    ap.add_argument("--check", action="store_true", help="private/offline/ 사본이 최신인지 확인만")
+    ap.add_argument("--pdf", action="store_true", help="한 장 요약 PDF(private/offline/a4_summary.pdf)도 만든다")
     args = ap.parse_args()
     files = build()
     if args.check:
         stale = [n for n, t in files.items() if not (OUT / n).exists() or (OUT / n).read_text(encoding="utf-8") != t]
         print("오프라인 묶음: " + ("최신" if not stale else "다시 만들어야 함 — " + ", ".join(stale)))
         return 1 if stale else 0
-    OUT.mkdir(exist_ok=True)
+    OUT.mkdir(parents=True, exist_ok=True)
     for name, text in files.items():
         (OUT / name).write_text(text, encoding="utf-8")
         print(f"{name}: {len(text):,}자")

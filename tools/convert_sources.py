@@ -561,8 +561,10 @@ def apply_errata(body: str, errata: list[tuple[str, str]], week: int) -> str:
 
 
 def write_doc(md: str, out_path: Path, title: str, source_rel: str, method: str, week_readme: str,
-              note: str = "", max_tokens: int = MAX_TOKENS, extra_meta: str = "") -> list[dict]:
-    """md 를 분할하여 out_path(또는 out_path 의 _partNN 변형)로 저장하고 파일 목록(+토큰 수) 반환."""
+              note: str = "", max_tokens: int = MAX_TOKENS, extra_meta: str = "", raw_nav: bool = False) -> list[dict]:
+    """md 를 분할하여 out_path(또는 out_path 의 _partNN 변형)로 저장하고 파일 목록(+토큰 수) 반환.
+    raw_nav=True(공개 모아보기): 머리말에 이전·다음 파트와 허브의 전체 raw URL 한 줄을 더한다 — raw 텍스트로 읽는 ChatGPT는
+    상대 링크를 따라가지 못하므로(시험 중에는 사람이 URL을 대신 칠 수도 없다)."""
     md = scrub_pii(md)
     parts = split_md(md, max_tokens - HEADER_RESERVE)  # 파트 머리말(제목·출처·링크) 토큰 여유
     total = len(parts)
@@ -594,6 +596,10 @@ def write_doc(md: str, out_path: Path, title: str, source_rel: str, method: str,
         if note:
             head.append(f"> ⚠️ {note}")
         head.append("> " + " · ".join(nav))
+        if raw_nav:
+            rn = ([f"이전 {RAW_BASE}{rel(paths[k-1])}"] if total > 1 and k > 0 else []) \
+                + ([f"다음 {RAW_BASE}{rel(paths[k+1])}"] if total > 1 and k < total - 1 else []) + [f"허브 {RAW_BASE}llms.txt"]
+            head.append("> AI용 전체 URL — " + " · ".join(rn))
         head.append("")
         head.append("---")
         head.append("")
@@ -976,11 +982,11 @@ HEADING_RE = re.compile(r"^(#{2,4})\s+(.*)$")
 #   위치 ""       : 일반 모아보기(자동 모아보기 뒤)
 MANUAL_COMPILED = [
     ("final_predictions.md", "기말 예상 질문 Top 45 (9~13차시 · 답안 핵심·면담 꼬리 질문·근거·프롬프트)", "tools/content/final_predictions.md",
-     "2026-12-16 기말고사 대비(형식 미정 — 면담 가능). 등급(A/B/C)별 예상 질문 45개와 각 질문의 답안 핵심·흔한 실수·근거 차시 §·면담 꼬리 질문·프롬프트 번호, 유형별 답안 틀, 4일 공부 순서, 자주 여는 URL, 그림·출력 읽기 점검표, A4 한 장 요약. AI 정리본(교수님 말씀 아님).", "front"),
+     "2026-12-16 기말고사 대비(ChatGPT 사이트에 프롬프트만 입력하는 시험). 등급(A/B/C)별 예상 질문 45개와 각 질문의 답안 핵심·흔한 실수·근거 차시 §·면담 꼬리 질문·프롬프트 번호, 유형별 답안 틀, 4일 공부 순서, 자주 여는 URL, 그림·출력 읽기 점검표(그림을 글로 옮기는 법), 한 장 요약. AI 정리본(교수님 말씀 아님).", "front"),
     ("final_interview.md", "기말 면담(구술) 대비 — 주제별 2분 설명·꼬리 질문·연습법", "tools/content/final_interview.md",
      "면담형 기말 대비: 말하기 틀, 9~13차시 주제별 2~3분 설명 스크립트와 교수님이 이어 물을 꼬리 질문·답, 학기를 꿰는 질문, ChatGPT 면접관 연습 프롬프트, 자기 평가표, 조별 프로젝트 질문 틀, 칠판·종이 유도 연습. AI 정리본.", "front"),
-    ("final_prompt_book.md", "기말 프롬프트 북 (P0·템플릿·F1~F45·코드·면접관·AI 리포트·묶음 모드·당일 제한 조건)", "tools/content/final_prompt_book.md",
-     "AI 사용이 허용되면 그대로 붙여 넣는 프롬프트: 세션 설정 P0, 유형별 템플릿 P1~P9, 예상 질문별 한 줄 프롬프트 F1~F45, 스플라인·GAM·PCR/PLS·트리·RF·부스팅·SVM·생존분석·다중검정 코드 프롬프트(점검 항목·R 실행 규칙 내장), AI 사용 리포트 템플릿, 문제 상황 대처, 전날·당일 점검표, 프롬프트 횟수 제한 때 쓰는 묶음 모드(PB0~PB4), 당일 제한 조건별 전환표, 업로드·오프라인 사용법. AI 정리본.", "front"),
+    ("final_prompt_book.md", "기말 프롬프트 북 (시험 프롬프트·명령어·템플릿·F1~F45·코드·AI 리포트)", "tools/content/final_prompt_book.md",
+     "시험 중에는 ChatGPT에 프롬프트만 칠 수 있으므로 외울 것은 0절의 시험 프롬프트 한 줄(허브 URL + 「시험 모드 규칙대로」 + 문항)이고 답변 규칙은 허브가 갖고 있다. 짧은 명령어(이어서·보완·검증:·정리·채점:·면접관:), ChatGPT가 번호로 찾아 쓰는 유형별 틀 P1~P9·예상 질문별 한 줄 프롬프트 F1~F45·코드 프롬프트 P6(점검 항목·R 실행 규칙), AI 사용 리포트 템플릿, 문제 상황 대처, 전날·당일 점검표, 여러 문항과 횟수 제한, 제한 조건별 대처, 맞춤 지침 설정. AI 정리본.", "front"),
     ("final_rubric.md", "기말 채점표와 모의고사 (서술 10점·면담 평가·모의고사 A/B·모의 면담 C)", "tools/content/final_rubric.md",
      "서술형 10점 채점 기준과 감점 항목, 면담 답변 평가 기준, ChatGPT 답 검증 기준, 모의고사 A(이론 100점)·B(AI 실습 50점)·모의 면담 C와 채점 포인트, 채점 프롬프트, 기계 채점 도구 안내. AI 정리본.", "front"),
     ("exam_predictions.md", "(지난 시험) 중간고사 예상 질문 Top 42 (답안 핵심·근거·프롬프트)", "tools/content/exam_predictions.md",
@@ -1061,7 +1067,7 @@ def compile_sections(weeks: list[dict], max_tokens: int) -> list[dict]:
             chunks.extend(sec + "\n" for sec in secs)
         if found_weeks == 0:
             continue
-        files = write_doc("\n".join(chunks), cdir / fname, title, "docs/week*/study_guide_*.md", "compiled", "../INDEX.md",
+        files = write_doc("\n".join(chunks), cdir / fname, title, "docs/week*/study_guide_*.md", "compiled", "../INDEX.md", raw_nav=True,
                           max_tokens=max_tokens, extra_meta=f"{found_weeks}개 차시")
         entries.append(dict(category="compiled", title=title, files=files, source="각 차시 학습자료", method="compiled",
                             note=desc, stats={"weeks": found_weeks}, public=True))
@@ -1081,7 +1087,7 @@ def compile_sections(weeks: list[dict], max_tokens: int) -> list[dict]:
                 ln = re.sub(r"^(#{1,5})\s", lambda m: "#" * (len(m.group(1)) + 1) + " ", ln)
             out_lines.append(ln)
         body = "".join(out_lines)
-        files = write_doc(body, cdir / fname, title, src_rel, "manual", "../INDEX.md", max_tokens=max_tokens)
+        files = write_doc(body, cdir / fname, title, src_rel, "manual", "../INDEX.md", max_tokens=max_tokens, raw_nav=True)
         entry = dict(category="compiled", title=title, files=files, source=src_rel, method="manual",
                      note=desc, stats={}, public=True, place=place)
         (front if place == "front" else entries).append(entry)
@@ -1249,7 +1255,7 @@ def write_index(weeks: list[dict], common: list[dict], compiled: list[dict]):
     (PRIV / "INDEX.md").write_text(scrub_pii("\n".join(out) + "\n"), encoding="utf-8")
 
 
-HUB_BUDGET_TOKENS = 11000   # 허브 파일 자체가 한 번에 읽히도록(문서 한도 12,000보다 작게). 시험 모드 블록 때문에 10,000 → 11,000
+HUB_BUDGET_TOKENS = 12000   # 허브 파일 자체가 한 번에 읽히도록(문서 한도 이하). 시험 모드 블록 때문에 10,000 → 11,000, 2026-12-14 시험 모드 규칙 전체를 허브가 들고 있게 되어 11,000 → 12,000(문서 한도와 같음)
 # 13차시가 되자 차시별 절 색인 전체가 허브 한도를 넘어(2026-12-12 측정 15,800 tokens), 지난 시험 범위의 자세한 절 색인은
 # 보조 색인 파일로 옮긴다. 허브에는 그 차시들의 제목·키워드와 보조 색인 링크만 남는다.
 SPLIT_INDEX = dict(file="llms-midterm.txt", weeks=set(range(1, 9)), label="중간고사 범위(1~8차시)")
@@ -1274,16 +1280,45 @@ MIDTERM_EXAM_MODE = dict(
            ("docs/week08_20261022/study_guide_summary_part02.md", "점검표 §2.16"),
            ("docs/week08_20261022/study_guide_summary_part07.md", "실습형 6-4")],
 )
-# 2026-12-16 기말고사 설정(2026-12-12 작성). 형식이 미정이라(면담 가능성) 필기·AI 사용·면담 세 경우를 모두 안내한다.
-# ETL 공지로 형식·범위가 정해지면 facts 와 final_predictions.md 0절 표를 고치고 --index-only.
+# 2026-12-16 기말고사 설정(2026-12-12 작성, 2026-12-14 개편). 시험 중에는 ChatGPT 사이트에 프롬프트만 입력할 수 있다
+# (다른 탭·파일 업로드 불가, 이미지도 불가로 가정 — 사용자 확인 2026-12-14). 사람은 짧은 시험 프롬프트(허브 URL + "시험 모드 규칙대로"
+# + 문항)만 치므로 답변 규칙·여러 문항 정리 형식·짧은 명령은 모두 rules 에 두고 허브가 들고 있게 한다(프롬프트 북 0절이 이 규칙을 가리킨다).
+#   rules     : 허브 시험 모드 블록의 번호 규칙(0절 사용 규칙보다 우선)
+#   doc_notes : docs 의 문서마다 "언제 여는가" — 문항마다 모든 문서를 열지 않게
+# ETL 공지로 범위·형식이 정해지면 facts 와 final_predictions.md 0절 표를 고치고 --index-only.
 FINAL_EXAM_MODE = dict(
     title="2026-12-16(수) 기말고사",
-    facts=("범위(추정) 중간고사 이후 9~13차시(누적 여부·장소는 ETL) · **형식 미정** — 교수님이 면담(구술)으로 대신할지 고심(9차시 녹음 00:59 \"면담으로 시험을 대신할까?\", 01:09 \"면담이 가장 정확한 평가 방식이 아닐까\", 확정 아님) · "
-           "AI 허용 여부 미정(중간고사는 허용 + AI 사용 리포트, AI가 잘 푸는 문제는 뺐다고 함) · 12/9(수) 조별 프로젝트 발표 다음 주 · 원문 9차시 요약본 §1·§5.1, 13차시 마지막 공지"),
-    docs=["final_predictions.md", "final_interview.md", "final_prompt_book.md", "final_rubric.md"],
-    rule=("시험 질문을 받으면 ① 「기말 예상 질문」에서 같은 F의 **답안 핵심**을 빠짐없이 넣되 ② 결론 한 줄 뒤 **목적함수(무엇을 최소화·최대화하나)와 왜**를 쓰고, 근거 §의 학습자료 파트를 열어 교수님 표현을 인용하며 "
-          "③ 코드 요청이면 기말 프롬프트 북의 점검 항목(튜닝 격자 끝·CV·표준화·seed·패키지 모수 방향)을 지키고 확인 결과를 끝에 적는다 "
-          "④ \"면접관:\"으로 시작하면 면담 대비 문서처럼 질문을 하나씩 하고 꼬리 질문을 이어 가며, \"채점:\"이면 기말 채점표 기준으로 채점."),
+    facts=("ChatGPT(서울대 Edu) 사이트에 **프롬프트만 입력**하는 시험 — 다른 탭·파일 업로드 불가, 이미지 첨부도 불가로 가정(사용자 확인 2026-12-14), "
+           "프롬프트 입력 횟수 제한 가능 · 범위(추정) 중간고사 이후 9~13차시(누적 여부는 ETL) · 면담 병행 여부는 미정(9차시 녹음 00:59 \"면담으로 시험을 대신할까?\") · "
+           "원문 9차시 요약본 §1·§5.1, 13차시 마지막 공지"),
+    rules=[
+        "사용자는 시험 중이라 이 대화에 프롬프트만 입력할 수 있다(다른 탭·파일 업로드·이미지 첨부 불가, 입력 횟수 제한 가능). "
+        "되묻거나 확인을 구하지 말고 한 번에 끝까지 답하며, 필요한 문서는 바로 연다. 문서는 이 허브에 적힌 전체 raw URL로 연다(문서 안의 상대 링크 대신).",
+        "문항마다 ① 아래 「기말 예상 질문」에서 같은 주제의 F가 든 파트를 열어 그 F의 **답안 핵심**을 빠짐없이 넣고 "
+        "② 그 F의 '근거' §가 든 학습자료 파트(3절 색인)를 열어 교수님 표현을 인용한다. 맞는 F가 없으면 1·3절 색인과 키워드 색인으로 찾는다.",
+        "답 순서: 결론 한 줄 → 목적함수(무엇을 최소화·최대화하나, 조절모수)와 그 이유 → 근거(유도는 단계별, 계산은 중간값 표와 극한·특수 경우 검산) "
+        "→ 수업 표현 인용 → 한계·가정 → 출처(\"N차시 §x.y\", 10차시는 「슬라이드 제목」).",
+        "자료에 없으면 \"자료에 없음\"이라고 밝히고 문장 앞에 [일반]을 붙여 일반 지식으로 보충한다(0절 4번 대신 — 답을 비워 두지 않는다).",
+        "코드는 R로 쓰되 실행하지 않은 결과 숫자는 지어내지 말고 \"미실행\"이라고 쓴다. 숫자가 꼭 필요하면 Python 도구로 같은 계산을 실제로 하고 "
+        "\"Python 검산\"이라고 표시하며, 문제에 출력이 주어지면 그 출력만 근거로 해석한다. 점검 항목(손실·벌점, 조절모수 격자와 CV — 최적값이 격자 끝이면 확대, "
+        "표준화, seed, 패키지 모수 방향 — e1071 cost는 ISLR의 C와 반대, 생존분석 δ 코딩·PH 가정)은 「기말 프롬프트 북」 3절의 해당 P6를 따른다.",
+        "그림·출력 문항은 사용자가 글로 옮긴 축·범례·값을 근거로 「기말 예상 질문」 13절 순서대로 읽고, 모자란 정보는 가정을 밝히고 답한다.",
+        "문항이 2개 이상이면 이 순서로 정리한다: 맨 앞 `## [정리] 요약표`(| 문항 | F번호(없으면 F없음) | 결론 한 줄 | 키워드 3~5개 | 출처 | 확신도 상·중·하 |) "
+        "→ 문항마다 `## 문항 n · F번호 — 제목` 아래 3번 순서의 답 → `## [정리] 남은 일`(확신도 하·자료에 없음·검산할 숫자). "
+        "문항당 분량은 4개 이하 25줄, 5~8개 15줄, 9개 이상 8줄 이내(계산 중간값 표는 줄이지 않는다). "
+        "끊길 것 같으면 요약표와 앞 문항부터 완성하고 마지막 줄에 \"완료: 문항 …, 남은 문항: …\"을 적는다.",
+        "답 끝에 `연 문서:` 한 줄로 이번 답에서 실제로 연 파트(예: 예상 질문 6/7, 13차시 2/6)와 열지 못한 URL을 적는다.",
+        "짧은 명령: `이어서` = 끊긴 곳부터 같은 형식으로 · `보완 n` = 문항 n의 근거 파트를 더 열어 빠진 핵심·목적함수·한계를 채움 · "
+        "`검증:` + 내 답 = `## [정리] 판정표`(| 문항 | F번호 | 맞음·보완·틀림 | 빠진 핵심 | 출처 |) 뒤 문항별로 틀린 문장 → 고친 답(내 문장을 살려서) · "
+        "`정리` = 문항별 제출용 답안(결론 → 목적함수 → 이유 → 한계) + `## [정리] AI 사용 리포트`(「기말 프롬프트 북」 4절 형식, 내가 판단할 부분은 [ ]) · "
+        "`채점:` + 내 답 = 「기말 채점표」 1~4절 기준 10점 · `면접관:` + 주제 = 「기말 면담 대비」처럼 질문 하나씩·꼬리 질문·평가 · "
+        "`F38`처럼 F 번호 = 그 예상 질문을 「기말 프롬프트 북」 2절 한 줄 프롬프트대로.",
+    ],
+    docs=["final_predictions.md", "final_prompt_book.md", "final_rubric.md", "final_interview.md"],
+    doc_notes={"final_predictions.md": "문항마다 먼저 — 같은 주제의 F가 든 파트 하나",
+               "final_prompt_book.md": "코드 문항(3절 P6)·유형별 틀(1절 P1~P9)·F 한 줄 프롬프트(2절)·AI 사용 리포트(4절)가 필요할 때",
+               "final_rubric.md": "`채점:`일 때(1~4절 기준)",
+               "final_interview.md": "`면접관:`일 때"},
     links=[("docs/week09_20261104/study_guide_summary_part02.md", "9차시 §3 요약표·§5 강조·평가 발언"),
            ("docs/week13_20261202/study_guide_summary_part04.md", "13차시 강조 Top 14·던진 질문·계산 연습 1–18"),
            ("docs/week12_20261125/study_guide_summary_part05.md", "12차시 §4-1~4-4 요약·강조·서술형"),
@@ -1379,6 +1414,15 @@ def _part_span(path: str) -> str:
     return " ".join(out + ids_out)
 
 
+def _split_only_parts(e: dict, coverage: list[str]) -> set[int]:
+    """시험 모드일 때 허브 2절 대신 보조 색인에 둘 모아보기 파트 번호(1부터): 1~8차시(SPLIT_INDEX)만 든 자동 모아보기 파트.
+    허브 분량을 시험 모드 규칙에 쓰기 위해서다 — 1~8차시 문항이면 허브 → 보조 색인 → 파트로 한 번 더 간다."""
+    if not EXAM_MODE or e.get("method") == "manual":
+        return set()
+    split_w = {str(n) for n in SPLIT_INDEX["weeks"]}
+    return {k for k, cov in enumerate(coverage, 1) if cov and set(re.findall(r"\d+", cov)) <= split_w}
+
+
 def _manual_doc_lines(e: dict) -> list[str]:
     """수동 모아보기 문서 하나: 제목 — 설명 + 파트별 raw URL."""
     n = len(e["files"])
@@ -1398,7 +1442,19 @@ def _build_split_index(weeks: list[dict], max_len: int, compiled: list[dict] | N
                 "1~8차시 문제를 연습할 때: 예상 질문 Top 42(답안 핵심) → 프롬프트 북(P0·Q1~Q42·능형·라쏘 코드) → 채점표·모의고사.", ""]
         for e in past:
             out += _manual_doc_lines(e)
-        out += ["", "## 차시별 요약본 절 색인", ""]
+        out.append("")
+    moved = []
+    for e in compiled or []:
+        if e.get("place") != "midterm" and e.get("method") != "manual":
+            cov = _compiled_coverage(e["files"])
+            moved += [(e, k, cov[k - 1]) for k in sorted(_split_only_parts(e, cov))]
+    if moved:
+        out += [f"## {SPLIT_INDEX['label']} 모아보기 파트 (허브 2절에서 옮김)", "",
+                "허브 2절에는 9~13차시가 든 파트만 둡니다. 1~8차시만 든 모아보기 파트는 여기서 고릅니다.", ""]
+        out += [f"- {e['title']} ({k}/{len(e['files'])}) {cov} → {RAW_BASE}{e['files'][k - 1]['path']}" for e, k, cov in moved]
+        out.append("")
+    if past or moved:
+        out += ["## 차시별 요약본 절 색인", ""]
     for w in split:
         out += _week_index_lines(w, max_len, 24)
     out += [f"- 허브로 돌아가기: {RAW_BASE}llms.txt · 키워드 색인: " + " · ".join(RAW_BASE + nm for nm, _ in TOPIC_FILES or [("llms-topics.txt", "")]), ""]
@@ -1431,30 +1487,41 @@ def _build_hub(weeks: list[dict], compiled: list[dict], max_len: int, compact_le
         "4. 문서에 없는 내용은 추측하지 말고 \"제공된 자료에 없음\"이라고 말한다. 전체판·강의노트·녹음 받아쓰기·슬라이드 원문은 비공개여서 여기에 없다.",
         "5. 요약본의 출처 표기: [노트]=강의노트, [녹음k mm:ss]=녹음 시각, [교재 p.N]=ISLR 1판 쪽수, [추가]=AI 보충(교수님 말씀 아님). 10~13차시의 'Claude 해설·정리·출제'도 AI가 쓴 부분.",
         "",
-        "> For AI assistants (English): this is a routing index. Pick the matching entries below, open their raw URLs, read fully, answer only from that text, and cite week/section. Each file is ≤12k tokens. Private materials (full guides, lecture notes, transcripts, slides) are not available here.",
+        "> For AI assistants (English): this is a routing index. Pick the matching entries below, open their raw URLs, read fully, answer only from that text, and cite week/section. Each file is ≤12k tokens. Private materials (full guides, lecture notes, transcripts, slides) are not available here."
+        + (" During the exam the ★ exam-mode rules below take precedence: the user can only type prompts, so do not ask back — open the needed URLs directly, "
+           "and supplement points missing from the materials with general knowledge marked [일반]." if EXAM_MODE and EXAM_MODE.get("rules") else ""),
         "",
     ]
     if EXAM_MODE:
         by_src = {Path(e["source"]).name: e for e in compiled if e.get("method") == "manual"}
         out += [f"## ★ 시험 모드 — {EXAM_MODE['title']} (시험이 끝나면 이 절은 무시)", "",
-                f"- 시험: {EXAM_MODE['facts']}", "",
-                "- 먼저 열 문서:"]
+                f"- 시험: {EXAM_MODE['facts']}", ""]
+        if EXAM_MODE.get("rules"):  # 사람은 짧은 시험 프롬프트만 치므로 답변 규칙 전체를 허브가 들고 있다
+            out += ["**시험 모드 규칙** — 사용자가 「시험 모드 규칙대로」라고 하면 0절보다 이 규칙이 우선한다.", ""]
+            out += [f"{k}. {r}" for k, r in enumerate(EXAM_MODE["rules"], 1)] + [""]
+        notes = EXAM_MODE.get("doc_notes", {})
+        out.append("- 시험 문서(한 줄에 파트 하나 — 필요한 파트만 연다):" if notes else "- 먼저 열 문서:")
         for fname in EXAM_MODE["docs"]:
             e = by_src.get(fname)
             if not e:
                 continue
             n = len(e["files"])
-            urls = " · ".join((f"({k}/{n}) {_part_span(f['path'])} " if n > 1 else "") + RAW_BASE + f["path"]
-                              for k, f in enumerate(e["files"], 1))
-            out.append(f"  - **{e['title']}** — {urls}")
-        out += ["- 바로 열 요약본 파트: " + " · ".join(f"{label} {RAW_BASE}{path}" for path, label in EXAM_MODE["links"]), "",
-                f"- {EXAM_MODE['rule']}", ""]
+            out.append(f"  - **{e['title']}**" + (f" — {notes[fname]}" if fname in notes else ""))
+            out += ["    - " + (f"({k}/{n}) {_part_span(f['path'])} " if n > 1 else "") + RAW_BASE + f["path"]
+                    for k, f in enumerate(e["files"], 1)]
+        out.append("- 바로 열 요약본 파트:")
+        out += [f"  - {label} {RAW_BASE}{path}" for path, label in EXAM_MODE["links"]]
+        out.append("")
+        if EXAM_MODE.get("rule"):
+            out += [f"- {EXAM_MODE['rule']}", ""]
     out += [
         "## 1. 질문 유형별 안내",
         "",
         "| 질문이 이런 경우 | 먼저 열 문서 |",
         "|---|---|",
-        ("| 기말 시험 문제·면담 연습: 예상 질문·답안 핵심·꼬리 질문·프롬프트·채점 기준 | ★ 시험 모드 절의 네 문서(예상 질문 → 면담 대비 → 프롬프트 북 → 채점표) |"
+        (("| 기말 시험 문제: 예상 질문·답안 핵심·꼬리 질문·코드·채점 기준 | ★ 시험 모드 규칙 2번 — 「기말 예상 질문」의 같은 F 파트 → 근거 학습자료 파트(코드는 프롬프트 북 3절, "
+          "`채점:`·`면접관:`이면 채점표·면담 대비) |" if EXAM_MODE.get("rules") else
+          "| 기말 시험 문제·면담 연습: 예상 질문·답안 핵심·꼬리 질문·프롬프트·채점 기준 | ★ 시험 모드 절의 네 문서(예상 질문 → 면담 대비 → 프롬프트 북 → 채점표) |")
          if EXAM_MODE else
          "| 기말(9~13차시) 대비 예상 질문·면담 연습·프롬프트·채점 기준 | 2절 맨 앞의 기말 문서(예상 질문 → 면담 대비 → 프롬프트 북 → 채점표) |"),
         f"| 중간고사(1~8차시) 예상 질문 Top 42·프롬프트 북·능형/라쏘 코드·채점표(지난 시험) | 보조 색인 {RAW_BASE}{SPLIT_INDEX['file']} 맨 앞 |"
@@ -1490,9 +1557,13 @@ def _build_hub(weeks: list[dict], compiled: list[dict], max_len: int, compact_le
             # 시험 모드 절에 파트별 URL·범위가 있으므로 여기서는 이름만(허브 분량 절약)
             out.append(f"- **{e['title']}** ({len(e['files'])}부) — 파트별 URL은 맨 위 「★ 시험 모드」 절")
             continue
-        out.append(f"- **{e['title']}** — {e['note']}")
         coverage = _compiled_coverage(e["files"])
+        moved = _split_only_parts(e, coverage)
+        out.append(f"- **{e['title']}** — {e['note']}"
+                   + (f" (1~8차시만 든 파트 {len(moved)}개는 보조 색인 {SPLIT_INDEX['file']})" if moved else ""))
         for k, f in enumerate(e["files"], 1):
+            if k in moved:
+                continue
             cov = coverage[k - 1]
             tag = f"({k}/{len(e['files'])}) " if len(e["files"]) > 1 else ""
             out.append(f"  - {tag}{cov + ' → ' if cov else ''}{RAW_BASE}{f['path']}")

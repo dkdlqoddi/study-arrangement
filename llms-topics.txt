@@ -1,6 +1,6 @@
 # 키워드 색인 (AI용) — 보건학을 위한 기계학습 2026-2 (1/2)
 
-> AI 어시스턴트용: 키워드 행을 찾아 괄호 안 raw URL을 열어 읽고 답하세요. '§2.3'은 그 문서의 2.3절입니다. '(비공개)' 자료는 열 수 없습니다. 허브: https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/llms.txt · 생성 2026-12-13
+> AI 어시스턴트용: 키워드 행을 찾아 괄호 안 raw URL을 열어 읽고 답하세요. '§2.3'은 그 문서의 2.3절입니다. '(비공개)' 자료는 열 수 없습니다. 허브: https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/llms.txt · 생성 2026-12-14
 > 이 색인은 2부입니다: (1/2) 1~11절 통계적 학습의 기초 ~ 생존분석 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/llms-topics.txt · (2/2) 12~15절 다중검정 ~ 자료 유형으로 찾기 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/llms-topics-2.txt
 
 표기: `요약본 §2.3` = 해당 주차 `study_guide_summary.md`의 2.3절 · `전체판` = `study_guide_full/` · `S0xx/M0x/B0x/T0x/V0x/AB0x/OP0x` = 전체판의 슬라이드 번호(S=Ch.4, M=Ch.6 ModelSelection, B=Binary classifier, T=Bootstrap, V=CV, AB=AIC/BIC, OP=Other penalties)

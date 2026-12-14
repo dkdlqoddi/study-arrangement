@@ -1,8 +1,9 @@
 <!-- 자동 생성 파일: tools/convert_sources.py 가 원본에서 변환. 직접 수정하지 말고 원본/스크립트를 고치세요. -->
 # 기말 예상 질문 Top 45 (9~13차시 · 답안 핵심·면담 꼬리 질문·근거·프롬프트) (7/7)
 
-> 원본: `tools/content/final_predictions.md` · 변환 방식: manual · 생성일: 2026-12-13
+> 원본: `tools/content/final_predictions.md` · 변환 방식: manual · 생성일: 2026-12-14
 > [◀ 이전 부분](final_predictions_part06.md) · [주차 인덱스](../../INDEX.md) · [전체 인덱스](../../INDEX.md)
+> AI용 전체 URL — 이전 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_predictions_part06.md · 허브 https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/llms.txt
 
 ---
 ### 10. 유형별 답안 틀
@@ -19,11 +20,11 @@
 - **D-4 (12/12 토)**: 1절(F1–F4)을 읽고 면담 대비 문서 I1–I3을 소리 내어 한 번씩. 9차시 요약본을 읽고 2절(F5–F9) — PCA 라그랑주 유도(F5)를 손으로.
 - **D-3 (12/13 일)**: 3~4절(F10–F17) — 3차 스플라인 모수 세기·평활 스플라인 λ의 극한을 손으로. 5절(F18–F24) — Gini 계산, 배깅 분산 식 ρσ² + (1 − ρ)σ²/B 유도.
 - **D-2 (12/14 월)**: 6절(F25–F30) — dual에서 w = Σαᵢyᵢxᵢ까지, p = 2·d = 2 다항 커널 = 6차원 φ의 내적을 손으로. 7절(F31–F35) — dropout·입력 잡음 = ridge 전개.
-- **D-1 (12/15 화)**: 8~9절(F36–F45) — KM 표, Bonferroni·Holm·BH를 손으로. 저녁에 채점표 7절 모의 면담 C를 ChatGPT 면접관(프롬프트 북 P8)으로 한 번, 모의고사 A 중 5문항 자기 채점.
-- **당일 아침**: ETL 공지(형식·범위·장소·AI 허용 여부) 확인. 추가 제한 조건(프롬프트 횟수·웹·자료·문항별 AI 표시 등)이 있으면 프롬프트 북 8절 전환표에서 해당 행을 찾는다. AI 허용이면 프롬프트 북 P0·PB0·AI 사용 리포트 템플릿을 메모장에, 랩탑 충전. 면담이면 I1·I2(목적함수·정규화)를 한 번 더 말해 보기.
+- **D-1 (12/15 화)**: 8~9절(F36–F45) — KM 표, Bonferroni·Holm·BH를 손으로. 저녁에 ChatGPT Edu에서 링크 따라가기 리허설(프롬프트 북 6절 — 시험 프롬프트 첫 줄을 외워서 쳐 본다), 채점표 7절 모의 면담 C를 `면접관:`으로 한 번, 모의고사 A 중 5문항 자기 채점.
+- **당일 아침**: ETL 공지(범위·장소·프롬프트 횟수·로그·리포트) 확인. 시험 프롬프트 첫 줄을 보지 않고 한 번 쳐 본다(프롬프트 북 0절). 그 밖의 조건은 프롬프트 북 8절에서 해당 행을 찾는다. 면담이 병행되면 I1·I2(목적함수·정규화)를 한 번 더 말해 보기.
 - **출제 확률이 낮다고 본 것(AI 판단)**: vbayesGP·mgcv 출력의 세부 숫자, BKMR·DLNM 논문의 세부 수식, CNN 필터 크기·층 구성 세부, 유전체 연구 역사의 연도. 단 IMDB(lasso 88% ≥ LSTM 87%)·NYSE(AR(5) 0.41 ≈ RNN 0.42)는 '딥러닝이 늘 이기지는 않는다'의 근거 수치로 외워 둔다(12차시 §2-8). "왜 쓰나·무엇을 최적화하나"는 어느 주제든 나올 수 있다.
 
-### 12. 자주 여는 문서의 raw URL (ChatGPT에 바로 붙여 넣기)
+### 12. 자주 여는 문서의 raw URL (ChatGPT가 다른 문서로 갈 때 쓰는 표)
 
 | 내용 | URL |
 |---|---|
@@ -59,15 +60,15 @@
 | 강조 포인트 모음 6부(11·12·13차시) | https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/key_points_part06.md |
 | 기말 면담(구술) 대비 1부(형식·답변 틀·I1–I14) | https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_interview_part01.md |
 | 기말 면담(구술) 대비 2부(I15–I21·연습 프롬프트·자기 평가표·프로젝트 질문 틀·칠판 유도 연습) | https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_interview_part02.md |
-| 기말 프롬프트 북 1부(P0 세션 설정·P1~P9 템플릿·F1~F45 한 줄 프롬프트) | https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_prompt_book_part01.md |
-| 기말 프롬프트 북 2부(실습 코드 P6·AI 사용 리포트 템플릿·상황별 대처·점검표·묶음 모드 PB0~PB4) | https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_prompt_book_part02.md |
-| 기말 프롬프트 북 3부(당일 제한 조건별 전환표·판단 순서·업로드용 PB0·오프라인 사본) | https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_prompt_book_part03.md |
+| 기말 프롬프트 북 1부(시험 프롬프트 P0·짧은 명령어·P1~P9 템플릿·F1~F45 한 줄 프롬프트) | https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_prompt_book_part01.md |
+| 기말 프롬프트 북 2부(실습 코드 P6·AI 사용 리포트 템플릿·상황별 대처·점검표·여러 문항과 횟수 제한·조건별 대처) | https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_prompt_book_part02.md |
+| 기말 프롬프트 북 3부(맞춤 지침 — 시험 규정이 허용할 때만) | https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_prompt_book_part03.md |
 | 기말 채점표 1부(1~6절: 채점 기준·면담 평가 기준·모의고사 A·B) | https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_rubric_part01.md |
 | 기말 채점표 2부(7~10절: 모의 면담 C·ChatGPT 채점 프롬프트·기계 채점 도구·기록표) | https://raw.githubusercontent.com/dkdlqoddi/study-arrangement/main/docs/compiled/final_rubric_part02.md |
 
 ### 13. 그림·출력 읽기 점검표 (그림을 주고 해석하라는 문항 대비)
 
-학습자료 변환본에는 그림이 빠지고 설명만 남아 있으므로, 시험에 그림·R 출력이 나오면 아래 순서로 읽는다. 공통 원칙: **축과 단위 → 최솟값·교차·꺾임 위치 → 그 위치가 격자·범위의 끝인지 → 학습 자료인지 검증 자료인지 → 한 줄 결론**.
+학습자료 변환본에는 그림이 빠지고 설명만 남아 있으므로, 시험에 그림·R 출력이 나오면 아래 순서로 읽는다. **시험 중에는 이미지를 붙일 수 없으므로 그림을 글로 옮겨 친다**: `그림: [종류 — 예: CV 오차 곡선] · x축 [이름·범위·로그 여부] · y축 [이름·범위] · 모양 [예: U자, 최솟값은 x = 0.01 근처이고 격자 끝] · 범례·색 [그룹] · 눈에 띄는 값 [교차점·꺾임·표의 숫자] · 질문 [원문]`. ChatGPT는 허브 시험 모드 규칙 6번에 따라 이 글을 아래 표의 순서로 읽는다. 공통 원칙: **축과 단위 → 최솟값·교차·꺾임 위치 → 그 위치가 격자·범위의 끝인지 → 학습 자료인지 검증 자료인지 → 한 줄 결론**.
 
 | 그림·출력 | 먼저 볼 것 | 이렇게 읽는다 | 근거 |
 |---|---|---|---|
@@ -94,9 +95,9 @@
 
 **말로 할 때** — "이 그림에서 ① 최솟값이 ○○에 있고 ② 그것이 격자 끝이 아니므로(끝이면 넓혀 다시) ③ ○○를 고른다. ④ 학습 자료가 아니라 CV·검정 자료로 본 것이다." 순서로 말하면 면담의 꼬리 질문("격자는 어떻게 정했나?", "학습 오차로 고르면?")에도 바로 이어진다.
 
-### 14. A4 한 장 요약 (종이 한 장만 허용될 때 인쇄)
+### 14. 한 장 요약 (목적함수·공식·흔한 실수 — 시험 직전에 훑어보기)
 
-인쇄용 PDF는 `python3 tools/make_offline.py --pdf`(offline/a4_summary.pdf, 저장소에는 올리지 않음). 자세한 식과 유도는 각 F의 답안 핵심.
+시험 직전에 훑어보는 한 장 요약이다(ChatGPT도 이 절을 근거로 쓸 수 있다). 자세한 식과 유도는 각 F의 답안 핵심.
 
 #### 목적함수와 조절모수
 

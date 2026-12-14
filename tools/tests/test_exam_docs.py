@@ -151,14 +151,28 @@ def test_prompts_point_to_hub_and_rubric(exam):
     assert blocks, "P0 코드 블록이 없다"
     p0 = blocks[0]
     assert cs.RAW_BASE + "llms.txt" in p0
-    assert cfg["rubric"].stem in p0  # 채점표(여러 부면 그 본문 파트)
-    for term in cfg["p0_terms"]:  # 교수님 점검 항목·기말 답변 원칙
-        assert term in p0, term
     _assert_body_urls(p0)
     if exam == "midterm":
+        assert cfg["rubric"].stem in p0  # 채점표(여러 부면 그 본문 파트)
+        for term in cfg["p0_terms"]:  # 교수님 점검 항목
+            assert term in p0, term
         assert cs.RAW_BASE + "docs/compiled/formulas.md" in text
-    else:
-        assert cs.RAW_BASE + "docs/compiled/final_interview_part01.md" in p0
+        return
+    # 기말: 시험 중에는 프롬프트만 칠 수 있어 P0는 외워서 치는 짧은 줄이고, 답변 규칙·채점표·면담 문서는 허브 시험 모드 블록이 든다
+    assert "시험 모드 규칙" in p0 and len(p0.splitlines()[0]) <= 160, p0.splitlines()[0]
+    if not HUB.exists():
+        pytest.skip("llms.txt 없음")
+    block = _exam_block(_read(HUB))
+    for term in cfg["p0_terms"]:  # 교수님 점검 항목·기말 답변 원칙
+        assert term in block, term
+    assert cs.RAW_BASE + "docs/compiled/final_rubric_part01.md" in block
+    assert cs.RAW_BASE + "docs/compiled/final_interview_part01.md" in block
+
+
+def _exam_block(hub: str) -> str:
+    """허브의 「★ 시험 모드」 절(다음 '## ' 절 앞까지)."""
+    assert "## ★ 시험 모드" in hub
+    return hub.split("## ★ 시험 모드", 1)[1].split("\n## ", 1)[0]
 
 
 TOC_MARK = "<!-- 자동 생성 목차 파일"
@@ -225,7 +239,9 @@ def test_manual_compiled_order_final_first_midterm_kept():
     assert places["formulas.md"] == ""
     for mode in (cs.EXAM_MODE, cs.MIDTERM_EXAM_MODE, cs.FINAL_EXAM_MODE):  # 모든 시험 모드 설정은 등록된 문서만 가리킨다
         assert not mode or set(mode["docs"]) <= set(names)
-    assert cs.FINAL_EXAM_MODE["docs"] == FINAL_DOCS
+    # 허브 시험 문서 목록은 시험 중 여는 순서(예상 질문 먼저), 모아보기 순서와 같은 네 문서
+    assert set(cs.FINAL_EXAM_MODE["docs"]) == set(FINAL_DOCS) and cs.FINAL_EXAM_MODE["docs"][0] == "final_predictions.md"
+    assert set(cs.FINAL_EXAM_MODE.get("doc_notes", {})) <= set(FINAL_DOCS)
 
 
 def test_interview_scripts_complete():
@@ -300,10 +316,12 @@ def test_hub_exam_mode_block_matches_setting(manifest, hub):
 def test_exam_mode_configs_kept_for_reuse():
     # 중간고사 설정은 다음 시험 모드의 틀로 남겨 두고, 기말 설정은 지금 켜져 있다(문서·링크가 존재해야 함)
     for m in (cs.MIDTERM_EXAM_MODE, cs.FINAL_EXAM_MODE):
-        assert {"title", "facts", "docs", "links", "rule"} <= set(m)
+        assert {"title", "facts", "docs", "links"} <= set(m) and ("rule" in m or "rules" in m)
         for path, _ in m["links"]:
             assert (ROOT / path).exists(), path
-    assert "면담" in cs.FINAL_EXAM_MODE["facts"] and "미정" in cs.FINAL_EXAM_MODE["facts"]
+    facts = cs.FINAL_EXAM_MODE["facts"]
+    assert "면담" in facts and "미정" in facts and "프롬프트만" in facts
+    assert len(cs.FINAL_EXAM_MODE["rules"]) >= 8
 
 
 def test_split_index_linked_and_keeps_full_headings(manifest, hub):
@@ -511,7 +529,7 @@ def test_untouched_template_scores_zero(exam, tmp_path):
     assert all(eg.grade_item(it, ans[it["id"]])["score"] == 0 for it in data["items"])
 
 
-# ------------------------------------------------------------------ 당일 제한 조건 대비: 그림 읽기·A4 한 장·오프라인 묶음
+# ------------------------------------------------------------------ 당일 제한 조건 대비: 그림 읽기·한 장 요약·로컬 사본
 def test_figure_reading_refs_resolve():
     """「기말 예상 질문」 13절 그림·출력 읽기 표의 근거 칸(N차시 §x.y · 10차시 「슬라이드 제목」)이 학습자료의 실제 제목을 가리킨다."""
     sec = _read(EXAMS["final"]["pred"]).split("\n## 13.")[1].split("\n## 14.")[0]
@@ -525,36 +543,71 @@ def test_figure_reading_refs_resolve():
     assert not bad, bad
 
 
-def test_a4_summary_and_offline_bundles():
+def test_one_page_summary_and_local_bundles():
+    """한 장 요약(예상 질문 14절)은 짧게 유지하고, 합본 사본은 공부용 로컬 사본이라 private/offline/ 에만 쓴다
+    (시험은 프롬프트만 입력 — 업로드할 수 없어 2026-12-14에 공개 offline/ 폴더를 뺐다)."""
+    import subprocess
     import make_offline as mo
     a4 = mo.a4_markdown()
-    assert a4.startswith("## 14.") and "### 공식" in a4 and cs.tokens(a4) <= 4000  # 인쇄하면 A4 한 장
+    assert a4.startswith("## 14.") and "### 공식" in a4 and cs.tokens(a4) <= 4000
+    assert mo.OUT.relative_to(ROOT).parts[0] == "private"
+    tracked = subprocess.run(["git", "ls-files", "offline"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    assert not tracked, f"공개 저장소에 offline/ 파일이 남아 있다: {tracked}"
     if not MANIFEST.exists():
         pytest.skip("docs/manifest.json 없음")
     files = mo.build()
     assert list(files) == [b[0] for b in mo.BUNDLES]
     for name, text in files.items():
-        p = ROOT / "offline" / name
-        assert p.exists() and _read(p) == text, f"{name}: 묶음이 docs/ 와 다르다 — python3 tools/make_offline.py"
         assert "private/" not in text and cs.scrub_pii(text) == text, name
         assert not re.search(r"\]\((?!https?://|mailto:|#)[^)\s]+\)", text), f"{name}: 상대 링크가 남아 있다"
     assert "**F45 [" in files["01_final_exam_docs.md"] and "### 13.1" in files["04_week13.md"]
 
 
-# ------------------------------------------------------------------ 묶음 모드(프롬프트 입력 횟수 제한 대비)·실행 규칙
-def test_prompt_book_batch_mode_and_run_guard():
+# ------------------------------------------------------------------ 프롬프트만 입력하는 시험: 시험 프롬프트·허브 규칙·실행 규칙
+def test_prompt_book_exam_prompt_and_run_guard():
     text = _read(EXAMS["final"]["prompts"])
     p0 = re.findall(r"```\n(.*?)```", text, flags=re.S)[0]
-    assert "미실행" in p0 and "## [정리] 요약표" in p0 and "## 문항 n · F번호" in p0  # P0 규칙 4(g)·7
-    for label in ("**PB0 ", "**PB1 ", "**PB2 ", "**PB3 ", "**PB4 "):
-        assert label in text, label
-    pb0 = eg.batch_template()
-    assert cs.RAW_BASE + "llms.txt" in pb0 and "## [정리] 요약표" in pb0 and "미실행" in pb0
-    assert len(eg.BATCH_PLACEHOLDER.findall(pb0)) >= 2
-    # 3절 R 코드 프롬프트(P6-1~P6-7)마다 첫 줄에 실행 규칙: ChatGPT는 R을 실행하지 못하니 결과 숫자를 지어내지 말 것
+    first = p0.splitlines()[0]
+    # 외워서 치는 첫 줄: 허브 URL + 「그 안의 시험 모드 규칙대로」(웹 문서 속 규칙은 사용자 지시보다 약하므로 사용자가 맡긴다)
+    assert first.startswith(cs.RAW_BASE + "llms.txt ") and "시험 모드 규칙대로" in first and len(first) <= 160, first
+    assert len(eg.BATCH_PLACEHOLDER.findall(p0)) >= 2 and eg.batch_template() == p0
+    for old in ("**PB0 ", "**PB1 ", "**PB4 ", "PB0-업로드"):  # 긴 묶음 프롬프트는 칠 수 없어 짧은 명령어로 바꿨다
+        assert old not in text, old
+    for cmd in ("`이어서`", "`보완 2`", "`검증:`", "`정리`", "`채점:`", "`면접관:`"):
+        assert cmd in text, cmd
+    # 3절 R 코드 프롬프트(P6-1~P6-7)마다 첫 줄에 실행 규칙: 시험 중에는 R을 돌릴 곳이 없으니 결과 숫자를 지어내지 말 것
     sec3 = text.split("\n## 3.")[1].split("\n## 4.")[0]
     blocks = re.findall(r"^#### (P6-\d).*?\n```\n(.*?)```", sec3, flags=re.S | re.M)
     assert len(blocks) == 7 and all(b.startswith("[실행 규칙]") for _, b in blocks), [n for n, _ in blocks]
+    assert all("미실행" in b and "Python 검산" in b and "내 컴퓨터" not in b for _, b in blocks)
+
+
+def test_hub_exam_rules_complete(hub):
+    """프롬프트만 입력하는 시험: 답변 규칙·여러 문항 형식·명령어를 허브 시험 모드 블록이 모두 갖고 있어야 한다.
+    한 줄에 raw URL은 하나만(긴 줄 속 URL을 ChatGPT가 놓치지 않게)."""
+    if not (cs.EXAM_MODE and cs.EXAM_MODE.get("rules")):
+        pytest.skip("규칙 목록이 있는 시험 모드가 꺼져 있음")
+    block = _exam_block(hub)
+    assert "시험 모드 규칙" in block and "0절보다 이 규칙이 우선" in block
+    for need in ("프롬프트만", "되묻", "이미지", "자료에 없음", "[일반]", "미실행", "Python 검산", "`## [정리] 요약표`",
+                 "`## 문항 n · F번호 — 제목`", "`## [정리] 남은 일`", "완료: 문항", "`연 문서:`", "`이어서`", "`보완 n`",
+                 "`검증:`", "`정리`", "`채점:`", "`면접관:`", "13절"):
+        assert need in block, need
+    for ln in block.splitlines():
+        assert len(re.findall(re.escape(cs.RAW_BASE), ln)) <= 1, ln[:120]
+
+
+def test_final_docs_are_prompt_only():
+    """기말 문서·허브·README 기말 절에 시험 중에는 쓸 수 없는 방법(업로드용 프롬프트·오프라인 사본·랩탑의 R·인쇄)이 남지 않는다."""
+    texts = {p.name: _read(p) for p in (CONTENT / n for n in FINAL_DOCS)}
+    readme = _read(ROOT / "README.md")
+    texts["README 기말 절"] = readme.split("## 기말고사", 1)[1].split("\n## ", 1)[0]
+    if HUB.exists():
+        texts["llms.txt"] = _read(HUB)
+    banned = ("offline/", "offline 폴더", "PB0", "PB4", "업로드용", "내 컴퓨터에서 실행", "랩탑", "RStudio", "install.packages",
+              "메모장", "인쇄", "A4 한 장")
+    bad = [(name, w) for name, text in texts.items() for w in banned if w in text]
+    assert not bad, bad
 
 
 def test_batch_prompt_fills_prediction_questions():
@@ -562,19 +615,20 @@ def test_batch_prompt_fills_prediction_questions():
     assert len(stems) == EXAMS["final"]["n"]
     out = eg.batch_prompt(["F13", "F38"])
     assert f"1. (F13) {stems['F13']}" in out and f"2. (F38) {stems['F38']}" in out
-    assert not eg.BATCH_PLACEHOLDER.search(out) and "## [정리] 요약표" in out
+    assert not eg.BATCH_PLACEHOLDER.search(out) and out.startswith(cs.RAW_BASE + "llms.txt ") and "시험 모드 규칙대로" in out
     assert "(F13)" not in eg.batch_prompt(["F13"], hint=False)
     with pytest.raises(KeyError):
         eg.batch_prompt(["F99"])
 
 
 def test_parse_answers_batch_output(tmp_path):
-    """묶음 모드 출력: '## 문항 n · F번호 — 제목' 블록만 그 문항의 답이고, [정리] 절과 F 번호 없는 문항은 어느 답에도 들어가지 않는다."""
+    """여러 문항 답: '## 문항 n · F번호 — 제목' 블록만 그 문항의 답이고, [정리] 절·F 번호 없는 문항·'연 문서:' 줄은 어느 답에도 들어가지 않는다."""
     key38 = _answer_key("final", "F38")
     f = tmp_path / "batch.md"
     f.write_text("## [정리] 요약표\n| 문항 | F번호 | 결론 한 줄 |\n|---|---|---|\n| 1 | F38 | risk set 곱 |\n\n"
                  f"### 문항 1 · F38 — Kaplan–Meier\n{key38}\n\n## 문항 2 · F없음 — 처음 보는 문제\nGini 엔트로피\n\n"
-                 "## **문항 3 · F13 — 평활 스플라인**\n벌점\n\n## [정리] 남은 일\nGreenwood 확인\n", encoding="utf-8")
+                 "## **문항 3 · F13 — 평활 스플라인**\n벌점\n\n**연 문서:** 예상 질문 2/7, 10차시 1/5\n\n## [정리] 남은 일\nGreenwood 확인\n"
+                 "연 문서: 예상 질문 6/7, 13차시 2/6\n", encoding="utf-8")
     ans = eg.parse_answers(f)
     assert set(ans) == {"F38", "F13"} and ans["F38"] == key38 and ans["F13"] == "벌점"
     item = next(it for it in _eval("final")["items"] if it["id"] == "F38")
